@@ -87,7 +87,7 @@ function parseZonedTime(query: string): Row[] | null {
 
 export default definePlugin({
     name: "BetterTimeMention",
-    description: "Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00.",
+    description: "@time で「24m」や「2 hours」のような期間指定や、「UTC 02:45」「0300 GMT+2」「Europe/Berlin 15:00」のようなタイムゾーン付き時刻を指定できるようにします。",
     authors: [Devs.creations],
     tags: ["Chat", "Utility"],
 

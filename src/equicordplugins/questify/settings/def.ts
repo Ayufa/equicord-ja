@@ -129,23 +129,23 @@ export const allQuestTaskTypes = [
 
 export const questRewardTypeLabels = {
     [QuestRewardType.VIRTUAL_CURRENCY]: "Orbs",
-    [QuestRewardType.FRACTIONAL_PREMIUM]: "Nitro Codes",
-    [QuestRewardType.REWARD_CODE]: "Reward Codes",
-    [QuestRewardType.IN_GAME]: "In Game Items",
-    [QuestRewardType.COLLECTIBLE]: "Profile Collectibles",
+    [QuestRewardType.FRACTIONAL_PREMIUM]: "Nitroコード",
+    [QuestRewardType.REWARD_CODE]: "報酬コード",
+    [QuestRewardType.IN_GAME]: "ゲーム内アイテム",
+    [QuestRewardType.COLLECTIBLE]: "プロフィールコレクティブル",
 } as const satisfies Record<QuestRewardType, string>;
 
 export const questTaskTypeLabels = {
-    [QuestTaskType.WATCH_VIDEO]: "Watch Video",
-    [QuestTaskType.WATCH_VIDEO_ON_MOBILE]: "Watch Video on Mobile",
-    [QuestTaskType.ACHIEVEMENT_IN_ACTIVITY]: "Achievement in Activity",
-    [QuestTaskType.ACHIEVEMENT_IN_GAME]: "Achievement in Game",
-    [QuestTaskType.PLAY_ACTIVITY]: "Play Activity",
-    [QuestTaskType.PLAY_ON_DESKTOP]: "Play on Desktop",
-    [QuestTaskType.PLAY_ON_DESKTOP_V2]: "Play on Desktop V2",
-    [QuestTaskType.STREAM_ON_DESKTOP]: "Stream on Desktop",
-    [QuestTaskType.PLAY_ON_PLAYSTATION]: "Play on PlayStation",
-    [QuestTaskType.PLAY_ON_XBOX]: "Play on Xbox",
+    [QuestTaskType.WATCH_VIDEO]: "動画を視聴",
+    [QuestTaskType.WATCH_VIDEO_ON_MOBILE]: "モバイルで動画を視聴",
+    [QuestTaskType.ACHIEVEMENT_IN_ACTIVITY]: "アクティビティでの実績",
+    [QuestTaskType.ACHIEVEMENT_IN_GAME]: "ゲームでの実績",
+    [QuestTaskType.PLAY_ACTIVITY]: "アクティビティをプレイ",
+    [QuestTaskType.PLAY_ON_DESKTOP]: "デスクトップでプレイ",
+    [QuestTaskType.PLAY_ON_DESKTOP_V2]: "デスクトップでプレイ V2",
+    [QuestTaskType.STREAM_ON_DESKTOP]: "デスクトップで配信",
+    [QuestTaskType.PLAY_ON_PLAYSTATION]: "PlayStationでプレイ",
+    [QuestTaskType.PLAY_ON_XBOX]: "Xboxでプレイ",
 } as const satisfies Record<QuestTaskType, string>;
 
 export type QuestCombinationKey = `${QuestRewardType}:${QuestTaskType}` | `${QuestTaskType}:${QuestRewardType}`;

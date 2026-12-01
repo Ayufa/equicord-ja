@@ -14,7 +14,7 @@ import { useQuestCombinationSelectProps } from "./questCombinationSelect";
 import { SettingsCard, SettingsComboSelect, SettingsDescription, SettingsHeader, SettingsSubheader, SettingsTextInput } from "./shared";
 
 const TERMS_DEBOUNCE_MS = 400;
-const TERMS_TOOLTIP_TEXT = "Separate terms with commas. Matching is case-insensitive."
+const TERMS_TOOLTIP_TEXT = "語句はカンマで区切ってください。大文字と小文字は区別されません。"
     + "\n\nOptional strict prefixes narrow a term to one field:"
     + "\nname: or quest: matches Quest name."
     + "\ngame: or title: matches game title."
@@ -107,22 +107,22 @@ export function QuestRelevancySetting(): JSX.Element {
 
     return (
         <SettingsCard>
-            <SettingsHeader> Quest Relevancy </SettingsHeader>
-            <SettingsDescription> Filter which Quests are eligible for various Questify settings. Quests that are queued, auto-completing, completed, or have any user progress are exempt from these filters. </SettingsDescription>
-            <SettingsSubheader> Prevent Notifications </SettingsSubheader>
+            <SettingsHeader> クエストの関連性 </SettingsHeader>
+            <SettingsDescription> Questify の各種設定の対象となる Quest を絞り込みます。キュー待ち、自動完了中、完了済み、またはユーザーの進捗があるクエストは、これらのフィルターの対象外です。 </SettingsDescription>
+            <SettingsSubheader> 通知を防ぐ </SettingsSubheader>
             <SettingsComboSelect
-                label="Quests matching selected reward and task combinations will be ignored by Quest Button visibility, badge count, and new Quest alerts."
+                label="選択した報酬とタスクの組み合わせに一致するクエストは、Quest ボタンの表示、バッジ数、新しい Quest のアラートで無視されます。"
                 disabled={disabled}
                 maxOptionsVisible={7}
-                placeholder="Search reward and task combinations..."
+                placeholder="報酬とタスクの組み合わせを検索..."
                 {...preventNotificationComboProps}
             />
             <SettingsTextInput
                 className="margin-top-9"
-                label="Quests whose Quest name, game title, or publisher contains any of these terms will be ignored by Quest Button visibility, badge count, and new Quest alerts."
+                label="クエスト名、ゲームタイトル、パブリッシャーにこれらの語句のいずれかが含まれるクエストは、Quest ボタンの表示、バッジ数、新しい Quest のアラートで無視されます。"
                 value={preventTermsInput}
                 disabled={disabled}
-                placeholder="Separate terms with commas. Matching is case-insensitive."
+                placeholder="語句をカンマで区切って入力。大文字と小文字は区別されません。"
                 onChange={setPreventTermsInput}
                 onBlur={() => commitPreventNotificationTerms(preventTermsInput)}
                 onKeyDown={event => {
@@ -136,20 +136,20 @@ export function QuestRelevancySetting(): JSX.Element {
                     text: TERMS_TOOLTIP_TEXT
                 }}
             />
-            <SettingsSubheader> Hide Quests </SettingsSubheader>
+            <SettingsSubheader> クエストを隠す </SettingsSubheader>
             <SettingsComboSelect
-                label="Quests matching selected reward and task combinations will be hidden from the Quests page and ignored by all Questify settings, including alerts and auto-completion."
+                label="選択した報酬とタスクの組み合わせに一致するクエストは、Quests ページから隠され、アラートや自動完了を含む Questify のすべての設定で無視されます。"
                 disabled={disabled}
                 maxOptionsVisible={7}
-                placeholder="Search reward and task combinations..."
+                placeholder="報酬とタスクの組み合わせを検索..."
                 {...hiddenQuestComboProps}
             />
             <SettingsTextInput
                 className="margin-top-9"
-                label="Quests whose Quest name, game title, or publisher contains any of these terms will be hidden from the Quests page and ignored by all Questify settings, including alerts and auto-completion."
+                label="クエスト名、ゲームタイトル、パブリッシャーにこれらの語句のいずれかが含まれるクエストは、Quests ページから隠され、アラートや自動完了を含む Questify のすべての設定で無視されます。"
                 value={hiddenTermsInput}
                 disabled={disabled}
-                placeholder="Separate terms with commas. Matching is case-insensitive."
+                placeholder="語句をカンマで区切って入力。大文字と小文字は区別されません。"
                 onChange={setHiddenTermsInput}
                 onBlur={() => commitHiddenQuestTerms(hiddenTermsInput)}
                 onKeyDown={event => {

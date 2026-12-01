@@ -291,13 +291,13 @@ export function QuestFeaturesSetting(): JSX.Element {
                     <SettingsSubtleSwitch
                         disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
                         checked={questFeatures.staggerSequentialAutoCompletes}
-                        label="Stagger sequentially auto-completing Quests with 5s-3m delays:"
+                        label="順番に自動完了する Quest の間隔を5秒〜3分ずらす："
                         onChange={checked => updateModifyValue("staggerSequentialAutoCompletes", checked)}
                         bottomSpacing="5"
                         tooltip={{
                             position: "top",
-                            text: "Waits a random delay between 5 seconds and 3 minutes after a Quest finishes before starting the next queued Quest."
-                                + "\n\nThis setting applies only to sequential auto-completion and has no effect when simultaneous completion is enabled below."
+                            text: "クエストが完了した後、次のキュー待ちクエストを開始する前に、5秒から3分の間でランダムに待ちます。"
+                                + "\n\nこの設定は順番に自動完了する場合にのみ適用され、下の同時完了が有効なときは効果がありません。"
                         }}
                     />
                     <SettingsSubtleSwitch

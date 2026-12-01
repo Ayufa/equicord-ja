@@ -20,10 +20,10 @@ const cl = classNameFactory("vc-editUsers-");
 const requireColorPicker = extractAndLoadChunksLazy(['type:"USER_SETTINGS_MODAL_OPEN"']);
 
 const tabs = [
-    { id: "name", label: "Display Name" },
-    { id: "avatar", label: "Avatar" },
-    { id: "banner", label: "Banner" },
-    { id: "profile", label: "Profile" },
+    { id: "name", label: "表示名" },
+    { id: "avatar", label: "アバター" },
+    { id: "banner", label: "バナー" },
+    { id: "profile", label: "プロフィール" },
 ] as const;
 
 type Tab = typeof tabs[number]["id"];
@@ -35,12 +35,12 @@ const guildOptions = {
 } as const;
 
 const tagOptions = [
-    { label: "Default", value: "" },
-    { label: "App", value: "BOT" },
-    { label: "Official", value: "OFFICIAL" },
-    { label: "Server", value: "SERVER" },
-    { label: "Original Poster", value: "ORIGINAL_POSTER" },
-    { label: "Hide tag", value: "NONE" },
+    { label: "デフォルト", value: "" },
+    { label: "アプリ", value: "BOT" },
+    { label: "公式", value: "OFFICIAL" },
+    { label: "サーバー", value: "SERVER" },
+    { label: "投稿者", value: "ORIGINAL_POSTER" },
+    { label: "タグを隠す", value: "NONE" },
 ] satisfies { label: string; value: UserTag; }[];
 
 function errorMessage(error: unknown) {
@@ -103,7 +103,7 @@ function ColorField({ label, value, disabled, onChange }: {
                     </ErrorBoundary>
                 </div>
                 <Paragraph size="sm" className={cl("colourValue", !value && "description")}>
-                    {value ? `#${value.toUpperCase()}` : "Default"}
+                    {value ? `#${value.toUpperCase()}` : "デフォルト"}
                 </Paragraph>
                 <Button variant="secondary" disabled={disabled || !value} onClick={() => onChange("")}>
                     Reset Colour
@@ -140,7 +140,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
         : url.trim() || placeholder;
     const buttons = (
         <Flex gap="8px">
-            <FileButton label="Choose Image" accept={imageTypes} disabled={disabled} onSelect={onFile} />
+            <FileButton label="画像を選択" accept={imageTypes} disabled={disabled} onSelect={onFile} />
             <Button variant="secondary" disabled={disabled || (!image && !url)} onClick={onReset}>
                 Reset Image
             </Button>
@@ -149,7 +149,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
 
     return (
         <section className={cl("section")}>
-            <Heading>{kind === "avatar" ? "Avatar Image" : "Banner Image"}</Heading>
+            <Heading>{kind === "avatar" ? "アバター画像" : "バナー画像"}</Heading>
             {kind === "avatar" ? (
                 <div className={cl("avatarRow")}>
                     {src && <img key={src} src={src} className={cl("preview", "avatar")} alt="avatar preview" />}
@@ -167,7 +167,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
             )}
             <TextInput
                 aria-label={`${kind} image URL`}
-                placeholder={`Optional ${kind} URL`}
+                placeholder={`任意の ${kind} URL`}
                 value={url}
                 disabled={disabled || Boolean(image)}
                 onChange={onUrl}
@@ -242,7 +242,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             const key = kind === "avatar" ? "avatarUrl" : "bannerUrl";
             const url = next[key];
             if (url && url !== original.current[key] && !/^https?:\/\//i.test(url)) {
-                setError({ tab: kind, message: "Image URLs must start with http:// or https://." });
+                setError({ tab: kind, message: "画像 URL は http:// または https:// で始まる必要があります。" });
                 setTab(kind);
                 return false;
             }
@@ -257,7 +257,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
 
             saveUserOverride(user.id, next);
             modalProps.onClose();
-            showToast({ text: "User edits saved.", variant: "success" });
+            showToast({ text: "ユーザーの編集を保存しました。", variant: "success" });
             return true;
         } catch (error) {
             logger.error("Could not save user edits", error);
@@ -274,23 +274,23 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Display Name</Heading>
+                            <Heading>表示名</Heading>
                             <TextInput
-                                aria-label="Display name"
+                                aria-label="表示名"
                                 placeholder={user.globalName || user.username}
                                 value={override.username}
                                 onChange={value => setField("username", value)}
                             />
                         </section>
                         <ColorField
-                            label="Username Colour"
+                            label="ユーザー名の色"
                             value={override.usernameColor}
                             disabled={busy}
                             onChange={value => setField("usernameColor", value)}
                         />
                         <FormSwitch
-                            title="Override server role colours"
-                            description="Use the custom username colour even when the user has a coloured role."
+                            title="サーバーのロール色を上書き"
+                            description="ユーザーに色付きのロールがある場合でも、カスタムのユーザー名の色を使います。"
                             disabled={!override.usernameColor}
                             value={hasFlag(override.flags, OverrideFlags.OverrideRoleColor)}
                             onChange={value => toggleFlag(OverrideFlags.OverrideRoleColor, value)}
@@ -313,15 +313,15 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     <>
                         {useDefault ? (
                             <section className={cl("section")}>
-                                <Heading>Avatar Image</Heading>
+                                <Heading>アバター画像</Heading>
                                 <div className={cl("avatarRow")}>
                                     <img
                                         className={cl("preview", "avatar")}
                                         src={IconUtils.getDefaultAvatarURL(user.id, user.discriminator)}
-                                        alt="Default avatar preview"
+                                        alt="デフォルトアバターのプレビュー"
                                     />
                                     <Paragraph size="sm" className={cl("description")}>
-                                        Using Discord's default avatar.
+                                        Discord のデフォルトアバターを使用中。
                                     </Paragraph>
                                 </div>
                             </section>
@@ -345,8 +345,8 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         )}
                         {tab === "avatar" ? (
                             <FormSwitch
-                                title="Use Discord’s default avatar"
-                                description="Show the default Discord avatar for this user in every server and DM."
+                                title="Discord のデフォルトアバターを使う"
+                                description="このユーザーには、すべてのサーバーと DM で Discord のデフォルトアバターを表示します。"
                                 disabled={busy}
                                 value={useDefault}
                                 onChange={value => {
@@ -357,7 +357,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             />
                         ) : (
                             <ColorField
-                                label="Banner Colour"
+                                label="バナーの色"
                                 value={override.bannerColor}
                                 disabled={busy}
                                 onChange={value => setField("bannerColor", value)}
@@ -370,10 +370,10 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Pronouns</Heading>
+                            <Heading>代名詞</Heading>
                             <TextInput
-                                aria-label="Pronouns"
-                                placeholder="Enter pronouns"
+                                aria-label="代名詞"
+                                placeholder="代名詞を入力"
                                 value={override.pronouns}
                                 onChange={value => setField("pronouns", value)}
                             />
@@ -395,13 +395,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         </ErrorBoundary>
                         <Divider />
                         <section className={cl("section")}>
-                            <Heading>Message Tag</Heading>
+                            <Heading>メッセージタグ</Heading>
                             <Select
                                 options={tagOptions}
                                 serialize={String}
                                 select={tag => setField("tag", tag)}
                                 isSelected={tag => tag === override.tag}
-                                placeholder="Message tag"
+                                placeholder="メッセージタグ"
                                 closeOnSelect
                             />
                         </section>
@@ -419,7 +419,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
     return (
         <Modal
             {...modalProps}
-            title={`Edit User ${user.username}`}
+            title={`${user.username} を編集`}
             size="lg"
             notice={notice}
             input={
@@ -439,7 +439,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             }
             actions={[
                 {
-                    text: "Reset All",
+                    text: "すべてリセット",
                     variant: "critical-primary",
                     disabled: busy,
                     onClick: () => {
@@ -449,7 +449,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     }
                 },
                 {
-                    text: "Save",
+                    text: "保存",
                     variant: "primary",
                     disabled: busy,
                     onClick: save
@@ -513,15 +513,15 @@ export function ImageBackup() {
 
     return (
         <div className={cl("backup")}>
-            <Paragraph>Back up local avatars and banners. Import replaces matching images by user ID.</Paragraph>
+            <Paragraph>ローカルのアバターとバナーをバックアップします。インポートすると、ユーザー ID が一致する画像が置き換わります。</Paragraph>
             <Flex>
                 <FileButton
-                    label="Import Images"
+                    label="画像をインポート"
                     accept=".json,application/json"
                     disabled={busy}
                     onSelect={file => run(async () => {
                         const count = await importImages(file);
-                        showToast({ text: `Imported images for ${count} ${count === 1 ? "user" : "users"}.`, variant: "success" });
+                        showToast({ text: `${count} 人のユーザーの画像をインポートしました。`, variant: "success" });
                     })}
                 />
                 <Button
@@ -529,7 +529,7 @@ export function ImageBackup() {
                     disabled={busy}
                     onClick={() => run(async () => saveFile(await exportImages()))}
                 >
-                    Export Images
+                    画像をエクスポート
                 </Button>
             </Flex>
         </div>
