@@ -11,24 +11,79 @@ import { OptionType } from "@utils/types";
 import { QuestButtonSetting } from "../components/questButtonSettings";
 import { QuestFeaturesSetting } from "../components/questFeaturesSetting";
 import { QuestNotificationsSetting } from "../components/questNotificationsSetting";
+import { QuestRelevancySetting } from "../components/questRelevancySetting";
 import { QuestTilesSetting } from "../components/questTilesSetting";
 import { ReorderQuestsSetting } from "../components/reorderQuestsSetting";
 import { SettingsSearch } from "../components/settingsSearch";
-import { defaultAcknowledgedNotices, defaultAllowChangingDangerousSettings, defaultAutoCompleteQuests, defaultAutoCompleteQuestsSimultaneously, defaultAutoCompleteQuestTypes, defaultAutoEnrollQuests, defaultClaimedSubsort, defaultCompleteVideoQuestsQuicker, defaultDisableAccountPanelPromo, defaultDisableAccountPanelQuestProgress, defaultDisableFriendsListPromo, defaultDisableMembersListPromo, defaultDisableOrbsAndQuestsBadges, defaultDisableQuestsEverything, defaultDisableRelocationNotices, defaultDisableSponsoredBanner, defaultExpiredSubsort, defaultHiddenQuestStatuses, defaultHideNonAutoCompletableQuests, defaultIgnoredQuestIDs, defaultIgnoredSubsort, defaultIsOnQuestsPage, defaultLastQuestPageFilters, defaultLastQuestPageSort, defaultLeftClickAction, defaultMakeMobileVideoQuestsDesktopCompatible, defaultMiddleClickAction, defaultNewExcludedQuestAlertSound, defaultNewExcludedQuestAlertVolume, defaultNewQuestAlertSound, defaultNewQuestAlertVolume, defaultNotifyOnNewExcludedQuests, defaultNotifyOnNewQuests, defaultNotifyOnQuestComplete, defaultPreventVideoQuestsPausing, defaultQuestButtonBadgeColor, defaultQuestButtonBadgeCount, defaultQuestButtonDisplay, defaultQuestButtonIncludedTypes, defaultQuestButtonIndicator, defaultQuestCompletedAlertSound, defaultQuestCompletedAlertVolume, defaultQuestFetchInterval, defaultQuestOrder, defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSetting, defaultQuestTileGradient, defaultQuestTileIgnoredColorSetting, defaultQuestTilePreload, defaultQuestTileUnclaimedColorSetting, defaultRememberQuestPageFilters, defaultRememberQuestPageSort, defaultResumeInterruptedQuests, defaultResumeQuestIDs, defaultRightClickAction, defaultUnclaimedSubsort, type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIncludedTypes, type QuestButtonIndicatorMode, type QuestOrderStatus } from "./def";
+import { allQuestRewardTypes, allQuestTaskTypes, autoCompleteQuestTaskTypes, defaultAcknowledgedNotices, defaultAllowChangingDangerousSettings, defaultAutoCompleteQuestCombinations, defaultAutoCompleteQuests, defaultAutoCompleteQuestsSimultaneously, defaultAutoEnrollQuests, defaultClaimedSubsort, defaultCompleteVideoQuestsQuicker, defaultDisableAccountPanelPromo, defaultDisableAccountPanelQuestProgress, defaultDisableFriendsListPromo, defaultDisableMembersListPromo, defaultDisableOrbsAndQuestsBadges, defaultDisableQuestsEverything, defaultDisableSponsoredBanner, defaultExpiredSubsort, defaultHiddenQuestCombinations, defaultHiddenQuestStatuses, defaultHiddenQuestTerms, defaultHideNonAutoCompletableQuests, defaultIgnoredQuestIDs, defaultIgnoredSubsort, defaultIsOnQuestsPage, defaultLastQuestPageFilters, defaultLastQuestPageSort, defaultLeftClickAction, defaultMakeMobileVideoQuestsDesktopCompatible, defaultMiddleClickAction, defaultNewExcludedQuestAlertSound, defaultNewExcludedQuestAlertVolume, defaultNewQuestAlertSound, defaultNewQuestAlertVolume, defaultNotifyOnNewExcludedQuests, defaultNotifyOnNewQuests, defaultNotifyOnQuestComplete, defaultPreventNotificationCombinations, defaultPreventNotificationTerms, defaultPreventVideoQuestsPausing, defaultQuestButtonBadgeColor, defaultQuestButtonBadgeCount, defaultQuestButtonDisplay, defaultQuestButtonIndicator, defaultQuestCompletedAlertSound, defaultQuestCompletedAlertVolume, defaultQuestFetchInterval, defaultQuestOrder, defaultQuestTileClaimedColorSetting, defaultQuestTileExpiredColorSetting, defaultQuestTileGradient, defaultQuestTileIgnoredColorSetting, defaultQuestTilePreload, defaultQuestTileUnclaimedColorSetting, defaultRememberQuestPageFilters, defaultRememberQuestPageSort, defaultResumeInterruptedQuests, defaultResumeQuestIDs, defaultRightClickAction, defaultStaggerSequentialAutoCompletes, defaultUnclaimedSubsort, getQuestCombinationKey, type QuestButtonAction, type QuestButtonDisplayMode, type QuestButtonIndicatorMode, type QuestCombinationKey, type QuestOrderStatus } from "./def";
 
-const MIGRATION_TARGET = 1;
-const CURRENT_SETTINGS = PlainSettings.plugins.Questify;
+const MIGRATION_TARGET = 2;
 
-if (CURRENT_SETTINGS) {
-    let migrationVersion = CURRENT_SETTINGS.migrationVersion ?? 0;
+if (PlainSettings.plugins.Questify) {
+    let currentSettings = PlainSettings.plugins.Questify;
+    const initialMigrationVersion = currentSettings.migrationVersion;
+    let migrationVersion = initialMigrationVersion ?? 0;
 
     // 0 -> 1: Reset Settings
     if (migrationVersion === 0) {
-        PlainSettings.plugins.Questify = { enabled: CURRENT_SETTINGS.enabled, migrationVersion: 1 };
+        currentSettings = { enabled: currentSettings.enabled, migrationVersion: 1 };
+        PlainSettings.plugins.Questify = currentSettings;
         migrationVersion = 1;
     }
 
-    if (migrationVersion !== CURRENT_SETTINGS.migrationVersion) {
+    // 1 -> 2: Migrate included reward/task maps to combination lists
+    if (migrationVersion === 1) {
+        const oldIncludedTypes = currentSettings.questButtonIncludedTypes && typeof currentSettings.questButtonIncludedTypes === "object"
+            ? currentSettings.questButtonIncludedTypes as Record<string | number, unknown>
+            : null;
+        const oldAutoCompleteTypes = currentSettings.autoCompleteQuestTypes && typeof currentSettings.autoCompleteQuestTypes === "object"
+            ? currentSettings.autoCompleteQuestTypes as Record<string, unknown>
+            : null;
+
+        if (oldIncludedTypes) {
+            const excludedCombinations: QuestCombinationKey[] = [];
+
+            for (const rewardType of allQuestRewardTypes) {
+                const rewardIncluded = oldIncludedTypes[rewardType] !== false;
+
+                for (const taskType of allQuestTaskTypes) {
+                    const taskIncluded = oldIncludedTypes[taskType] !== false;
+
+                    if (!(rewardIncluded && taskIncluded)) {
+                        excludedCombinations.push(getQuestCombinationKey(rewardType, taskType));
+                    }
+                }
+            }
+
+            currentSettings.preventNotificationCombinations = excludedCombinations;
+        }
+
+        if (oldAutoCompleteTypes) {
+            const enabledTasks = autoCompleteQuestTaskTypes.filter(taskType =>
+                oldAutoCompleteTypes[taskType] === true
+                && (!oldIncludedTypes || oldIncludedTypes[taskType] !== false)
+            );
+            const allowedRewards = oldIncludedTypes
+                ? allQuestRewardTypes.filter(rewardType => oldIncludedTypes[rewardType] !== false)
+                : Array.from(allQuestRewardTypes);
+            const autoCompleteCombinations: QuestCombinationKey[] = [];
+
+            for (const rewardType of allowedRewards) {
+                for (const taskType of enabledTasks) {
+                    autoCompleteCombinations.push(getQuestCombinationKey(rewardType, taskType));
+                }
+            }
+
+            currentSettings.autoCompleteQuestCombinations = autoCompleteCombinations;
+        }
+
+        delete currentSettings.questButtonIncludedTypes;
+        delete currentSettings.autoCompleteQuestTypes;
+        currentSettings.migrationVersion = 2;
+        migrationVersion = 2;
+    }
+
+    if (migrationVersion !== initialMigrationVersion) {
         SettingsStore.markAsChanged();
     }
 }
@@ -63,25 +118,16 @@ export const settings = definePluginSettings({
         restartNeeded: true,
         hidden: true,
     },
-    disableRelocationNotices: {
-        type: OptionType.BOOLEAN,
-        description: "Discovery ページの Quest 移動通知を無効にします。",
-        default: defaultDisableRelocationNotices,
-        restartNeeded: true,
-        hidden: true,
-    },
     disableSponsoredBanner: {
         type: OptionType.BOOLEAN,
         description: "Quest ページのスポンサーバナーを無効にします。",
         default: defaultDisableSponsoredBanner,
-        restartNeeded: true,
         hidden: true,
     },
     disableAccountPanelPromo: {
         type: OptionType.BOOLEAN,
         description: "アカウントパネルの上にある宣伝用 Quest ポップアップを無効にします。",
         default: defaultDisableAccountPanelPromo,
-        restartNeeded: true,
         hidden: true,
     },
     disableAccountPanelQuestProgress: {
@@ -150,6 +196,12 @@ export const settings = definePluginSettings({
         default: defaultAutoCompleteQuests,
         hidden: true,
     },
+    staggerSequentialAutoCompletes: {
+        type: OptionType.BOOLEAN,
+        description: "順番に自動完了する Quest の間隔を5秒〜3分ずらします。",
+        default: defaultStaggerSequentialAutoCompletes,
+        hidden: true,
+    },
     autoCompleteQuestsSimultaneously: {
         type: OptionType.BOOLEAN,
         description: "Quest を順番ではなく同時に完了します。",
@@ -171,11 +223,40 @@ export const settings = definePluginSettings({
         restartNeeded: true,
         hidden: true,
     },
-    autoCompleteQuestTypes: {
+    autoCompleteQuestCombinations: {
         type: OptionType.CUSTOM,
-        description: "バックグラウンドで自動完了する Quest のタイプ。",
-        default: defaultAutoCompleteQuestTypes,
+        description: "自動完了する報酬とタスクの組み合わせ。",
+        default: Array.from(defaultAutoCompleteQuestCombinations),
         restartNeeded: true,
+        hidden: true,
+    },
+    questRelevancy: {
+        type: OptionType.COMPONENT,
+        component: ErrorBoundary.wrap(QuestRelevancySetting) as any,
+        description: "Questify の各種設定の対象となる Quest を絞り込みます。",
+    },
+    preventNotificationCombinations: {
+        type: OptionType.CUSTOM,
+        description: "Quest ボタンの表示、バッジ数、新しい Quest のアラートで無視される報酬とタスクの組み合わせ。",
+        default: Array.from(defaultPreventNotificationCombinations),
+        hidden: true,
+    },
+    preventNotificationTerms: {
+        type: OptionType.STRING,
+        description: "Quest ボタンの表示、バッジ数、新しい Quest のアラートで無視される、カンマ区切りの語句。",
+        default: defaultPreventNotificationTerms,
+        hidden: true,
+    },
+    hiddenQuestCombinations: {
+        type: OptionType.CUSTOM,
+        description: "Quests ページから隠され、Questify のすべての設定で無視される報酬とタスクの組み合わせ。",
+        default: Array.from(defaultHiddenQuestCombinations),
+        hidden: true,
+    },
+    hiddenQuestTerms: {
+        type: OptionType.STRING,
+        description: "Quests ページから隠され、Questify のすべての設定で無視される、カンマ区切りの語句。",
+        default: defaultHiddenQuestTerms,
         hidden: true,
     },
     questButton: {
@@ -188,12 +269,6 @@ export const settings = definePluginSettings({
         description: "サーバーリストの Quest ボタンに使う表示タイプ。",
         default: defaultQuestButtonDisplay as QuestButtonDisplayMode,
         restartNeeded: true,
-        hidden: true,
-    },
-    questButtonIncludedTypes: {
-        type: OptionType.CUSTOM,
-        description: "Quest ボタンに Quest 数を表示するときに含める報酬タイプと Quest タイプ。",
-        default: defaultQuestButtonIncludedTypes as QuestButtonIncludedTypes,
         hidden: true,
     },
     questButtonIndicator: {

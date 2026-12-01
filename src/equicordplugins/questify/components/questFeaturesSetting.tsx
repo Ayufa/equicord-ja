@@ -4,15 +4,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { QuestTaskType } from "@vencord/discord-types/enums";
+import { useCallback, useMemo } from "@webpack/common";
 import type { JSX } from "react";
 
 import { getQuestifySettings, useQuestifySettings } from "../settings/access";
 import { resetDangerousSettings } from "../settings/dangerous";
-import { autoCompleteQuestTaskTypes, defaultAutoCompleteQuestTypes, isAutoCompleteCompatible } from "../settings/def";
+import { autoCompleteQuestTaskTypes, isAutoCompleteCompatible, type QuestCombinationKey } from "../settings/def";
 import { validateIgnoredQuests } from "../settings/ignoredQuests";
+import { flushPendingAutoCompleteStagger } from "../utils/completion";
 import { Alerts, q } from "../utils/ui";
-import { ManaButton, type ManaSelectOption, SettingsCard, SettingsDescription, SettingsHeader, SettingsNotice, SettingsParagraph, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
+import { useQuestCombinationSelectProps } from "./questCombinationSelect";
+import { ManaButton, type ManaSelectOption, SettingsCard, SettingsComboSelect, SettingsDescription, SettingsHeader, SettingsNotice, SettingsParagraph, SettingsSelect, SettingsSubheader, SettingsSubtleSwitch } from "./shared";
 
 type QuestDisableSettingKey =
     | "disableAccountPanelPromo"
@@ -20,12 +22,12 @@ type QuestDisableSettingKey =
     | "disableFriendsListPromo"
     | "disableMembersListPromo"
     | "disableOrbsAndQuestsBadges"
-    | "disableRelocationNotices"
     | "disableSponsoredBanner";
 
 type QuestModifySettingKey =
     | "autoEnrollQuests"
     | "autoCompleteQuests"
+    | "staggerSequentialAutoCompletes"
     | "autoCompleteQuestsSimultaneously"
     | "resumeInterruptedQuests"
     | "completeVideoQuestsQuicker"
@@ -42,10 +44,6 @@ const disableFeatureOptions = [
     {
         key: "disableSponsoredBanner",
         label: "スポンサー付きバナー",
-    },
-    {
-        key: "disableRelocationNotices",
-        label: "移転のお知らせ",
     },
     {
         key: "disableFriendsListPromo",
@@ -75,33 +73,10 @@ const disableManaOptions: ManaSelectOption[] = disableFeatureOptions.map(({ key,
     value: key,
 }));
 
-const autoCompleteQuestTypeLabels = {
-    [QuestTaskType.WATCH_VIDEO]: "動画を視聴",
-    [QuestTaskType.WATCH_VIDEO_ON_MOBILE]: "モバイルで動画を視聴",
-    [QuestTaskType.ACHIEVEMENT_IN_ACTIVITY]: "アクティビティの実績",
-    [QuestTaskType.PLAY_ACTIVITY]: "アクティビティをプレイ",
-    [QuestTaskType.PLAY_ON_DESKTOP]: "デスクトップでプレイ",
-    [QuestTaskType.PLAY_ON_PLAYSTATION]: "PlayStationでプレイ",
-    [QuestTaskType.PLAY_ON_XBOX]: "Xboxでプレイ",
-} as const satisfies Record<typeof autoCompleteQuestTaskTypes[number], string>;
-
-const autoCompleteQuestTypeOptions = autoCompleteQuestTaskTypes.map(questType => ({
-    label: autoCompleteQuestTypeLabels[questType],
-    value: questType,
-})) satisfies { label: string; value: QuestTaskType; }[];
-
-const autoCompleteQuestTypeManaOptions: ManaSelectOption[] = autoCompleteQuestTypeOptions.map(({ label, value }) => ({
-    id: String(value),
-    label,
-    value: String(value),
-    disabled: !isAutoCompleteCompatible(value),
-}));
-
 export function QuestFeaturesSetting(): JSX.Element {
     const questFeatures = useQuestifySettings([
         "disableQuestsEverything",
         "disableSponsoredBanner",
-        "disableRelocationNotices",
         "disableFriendsListPromo",
         "disableMembersListPromo",
         "disableAccountPanelPromo",
@@ -113,20 +88,19 @@ export function QuestFeaturesSetting(): JSX.Element {
         "usedKonamiCode",
         "autoEnrollQuests",
         "autoCompleteQuests",
+        "staggerSequentialAutoCompletes",
         "autoCompleteQuestsSimultaneously",
-        "autoCompleteQuestTypes",
+        "autoCompleteQuestCombinations",
         "completeVideoQuestsQuicker",
         "preventVideoQuestsPausing",
         "hideNonAutoCompletableQuests",
     ]);
 
+    const compatibleAutoCompleteTaskTypes = useMemo(() => autoCompleteQuestTaskTypes.filter(isAutoCompleteCompatible), []);
+
     const selectedDisableValues = disableFeatureOptions
         .filter(({ key }) => questFeatures[key])
         .map(({ key }) => key);
-
-    const selectedAutoCompleteQuestTypeValues = autoCompleteQuestTypeOptions
-        .filter(({ value }) => isAutoCompleteCompatible(value) && questFeatures.autoCompleteQuestTypes[value] === true)
-        .map(({ value }) => String(value));
 
     function updateDisableValue(value: string | string[] | null) {
         const selectedKeys = new Set(Array.isArray(value) ? value : value ? [value] : []);
@@ -147,20 +121,12 @@ export function QuestFeaturesSetting(): JSX.Element {
         });
     }
 
-    function updateAutoCompleteQuestTypes(value: string | string[] | null) {
-        const selectedValues = new Set(Array.isArray(value) ? value : value ? [value] : []);
-        const nextAutoCompleteQuestTypes = { ...defaultAutoCompleteQuestTypes };
-
-        for (const { value: questType } of autoCompleteQuestTypeOptions) {
-            const nextValue = selectedValues.has(String(questType))
-                && isAutoCompleteCompatible(questType);
-
-            nextAutoCompleteQuestTypes[questType] = nextValue;
-        }
-
-        getQuestifySettings().autoCompleteQuestTypes = nextAutoCompleteQuestTypes;
+    const updateAutoCompleteQuestCombinations = useCallback((combinations: QuestCombinationKey[]) => {
+        getQuestifySettings().autoCompleteQuestCombinations = combinations;
         validateIgnoredQuests();
-    }
+    }, []);
+
+    const autoCompleteComboProps = useQuestCombinationSelectProps({ value: questFeatures.autoCompleteQuestCombinations, onChange: updateAutoCompleteQuestCombinations, taskTypes: compatibleAutoCompleteTaskTypes });
 
     function updateDisableEverything(checked: boolean) {
         function setDisableEverything() {
@@ -201,6 +167,8 @@ export function QuestFeaturesSetting(): JSX.Element {
 
         if (key === "hideNonAutoCompletableQuests" || key === "makeMobileVideoQuestsDesktopCompatible") {
             validateIgnoredQuests();
+        } else if (key === "staggerSequentialAutoCompletes" && !checked) {
+            flushPendingAutoCompleteStagger();
         }
     }
 
@@ -232,7 +200,6 @@ export function QuestFeaturesSetting(): JSX.Element {
                 tooltip={{
                     position: "top",
                     text: "スポンサー付きバナーは、クエストページの上部に表示される有料のクエストバナーです。"
-                        + "\n\n移転のお知らせは、クエストが DM に移動することなどを知らせる、発見ページなどに表示される案内です。"
                         + "\n\nフレンドリストのプロモーションは、サーバーを共有しているユーザーが有効なクエストのあるゲームをプレイしている間、フレンドリストの「Active Now」セクションに表示されるカードです。"
                         + "\n\nメンバーリストのプロモーションは、有効なクエストのあるゲームをプレイしている間、サーバーのメンバーリストのメンバーに表示されるアイコンです。"
                         + "\n\nアカウントパネルのプロモーションは、ユーザーアカウントパネルの上に表示される有料のクエスト宣伝です。"
@@ -279,7 +246,7 @@ export function QuestFeaturesSetting(): JSX.Element {
                         bottomSpacing="5"
                         tooltip={{
                             position: "top",
-                            text: "このプラットフォームで対応し、クエスト種別のドロップダウンで有効になっている自動完了タスクがない場合に、未受け取りまたは無視状態の未完了クエストを隠します。受け取り済み、期限切れ、完了済みのクエストは対象外です。それらのクエストを隠すには、ステータス表示順の非表示オプションを使用してください。"
+                            text: "このプラットフォームで対応し、自動完了のドロップダウンで有効になっている報酬とタスクの組み合わせがない場合に、未受け取りまたは無視状態の未完了クエストを隠します。受け取り済み、期限切れ、完了済み、キュー待ち、自動完了中、進行中のクエストは対象外です。それらのクエストを隠すには、ステータス表示順の非表示オプションを使用してください。"
                         }}
                     />
                     <SettingsSubtleSwitch
@@ -323,6 +290,18 @@ export function QuestFeaturesSetting(): JSX.Element {
                     />
                     <SettingsSubtleSwitch
                         disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
+                        checked={questFeatures.staggerSequentialAutoCompletes}
+                        label="Stagger sequentially auto-completing Quests with 5s-3m delays:"
+                        onChange={checked => updateModifyValue("staggerSequentialAutoCompletes", checked)}
+                        bottomSpacing="5"
+                        tooltip={{
+                            position: "top",
+                            text: "Waits a random delay between 5 seconds and 3 minutes after a Quest finishes before starting the next queued Quest."
+                                + "\n\nThis setting applies only to sequential auto-completion and has no effect when simultaneous completion is enabled below."
+                        }}
+                    />
+                    <SettingsSubtleSwitch
+                        disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
                         checked={questFeatures.autoCompleteQuestsSimultaneously}
                         label="クエストを順番ではなく同時に自動完了："
                         onChange={checked => updateModifyValue("autoCompleteQuestsSimultaneously", checked)}
@@ -355,7 +334,7 @@ export function QuestFeaturesSetting(): JSX.Element {
                                 bottomSpacing="5"
                                 tooltip={{
                                     position: "top",
-                                    text: "Discord の実行中に検出された、報酬とクエスト種別のフィルターに含まれる、対象で未受け取り・無視されておらず・期限切れでないクエストを完了します。下で有効にした対応タスク種別のみが含まれます。"
+                                    text: "Discord の実行中に検出された、対象で表示中・未受け取り・無視されておらず・期限切れでないクエストを完了します。下で有効にした、対応する報酬とタスクの組み合わせのみが含まれます。"
                                         + "\n\n対応するクエストに自動登録してから、自動完了のキューに入れます。既知のレート制限のクールダウンは待ちます。不明なエラー、リトライ遅延のないレート制限、登録の繰り返し失敗が発生した場合は停止します。"
                                 }}
                             />
@@ -367,22 +346,18 @@ export function QuestFeaturesSetting(): JSX.Element {
                                 bottomSpacing="5"
                                 tooltip={{
                                     position: "top",
-                                    text: "Discord の実行中に検出された、報酬とクエスト種別のフィルターに含まれる、対象で未受け取り・無視されておらず・期限切れでないクエストに登録します。"
+                                    text: "Discord の実行中に検出された、対象で表示中・未受け取り・無視されておらず・期限切れでないクエストに登録します。"
                                         + "\n\n自動完了のキューには入れずにクエストへ登録します。既知のレート制限のクールダウンは待ちます。不明なエラー、リトライ遅延のないレート制限、登録の繰り返し失敗が発生した場合は停止します。"
                                 }}
                             />
                         </>
                     )}
-                    <SettingsSelect
-                        label="自動完了するクエスト種別を選択："
-                        wrapTags={true}
-                        options={autoCompleteQuestTypeManaOptions}
-                        value={selectedAutoCompleteQuestTypeValues}
-                        closeOnSelect={false}
+                    <SettingsComboSelect
+                        label="これらの報酬とタスクの組み合わせでクエストを自動完了："
                         maxOptionsVisible={7}
-                        selectionMode="multiple"
+                        placeholder="報酬とタスクの組み合わせを検索..."
                         disabled={questFeatures.disableQuestsEverything || !questFeatures.allowChangingDangerousSettings}
-                        onSelectionChange={updateAutoCompleteQuestTypes}
+                        {...autoCompleteComboProps}
                         tooltip={{
                             position: "top",
                             wider: true,
@@ -390,7 +365,7 @@ export function QuestFeaturesSetting(): JSX.Element {
                                 + "\n\nすべての動画関連クエストは通常、進捗報告と一緒にスタックトレースを送信します。つまり Discord はどの関数が呼ばれたかを正確に把握でき、自社の関数が進捗を開始したかどうかを検証できます。Questify はこのスタックトレースを消去しますが、それが無いこと自体も、存在する場合と同様に痕跡となります。"
                                 + "\n\n「デスクトップでプレイ」「PlayStationでプレイ」「Xboxでプレイ」「アクティビティをプレイ」「アクティビティの実績」クエストは、Discord の制限により公式デスクトップクライアントでのみ利用できます。ウェブ拡張機能、Vesktop、Equibop などのサードパーティ製クライアントは、これらのクエスト種別の自動完了に対応していません。"
                                 + "\n\nすべてのゲーム関連クエストは通常、ハートビート報告と一緒にゲームのフィンガープリントを送信します。つまり Discord は何万人ものユーザーのデータを使って、他のユーザーが本物のゲームを使っているか、実行ファイルをエミュレートしているかを判定できます。この値を合理的に偽装する方法はないため、Questify は空白のままにしていますが、それが無いこと自体も、下手に偽装した場合と同じくらい痕跡となります。"
-                                + "\n\n自動完了は、クエストページのクエストボタン、または自動処理から開始されます。クエストはキューに入れられた順に完了します（上の同時完了が有効な場合を除きます）。"
+                                + "\n\n選択した報酬とタスクの組み合わせは、手動でキューに入れたクエストと自動で開始されたクエストの両方に適用されます。自動完了は、クエストページのクエストボタン、または自動処理から開始されます。クエストはキューに入れられた順に完了します（上の同時完了が有効な場合を除きます）。"
                                 + "\n\nクエストの自動完了は、利用できる危険な設定の中で最もリスクが高いものです。自己責任で有効にしてください。"
                         }}
                     />
