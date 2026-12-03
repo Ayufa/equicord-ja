@@ -113,7 +113,7 @@ export const settings = definePluginSettings({
     },
     apiKey: {
         displayName: "APIキー",
-        description: "Last.fm API key. A Last.fm Pro account is required",
+        description: "Last.fm の API キー。Last.fm Pro アカウントが必要です",
         type: OptionType.STRING,
     },
     username: {
@@ -298,26 +298,26 @@ export default definePlugin({
             return (
                 <Card>
                     <Flex flexDirection="column" gap="0.5em">
-                        <Heading tag="h4">About Last.fm API keys</Heading>
-                        <Paragraph>To get an API key, you need a Last.fm Pro subscription ($5/month). If you have Pro, make an API key and enter it into the settings.</Paragraph>
-                        <Paragraph>For people without Pro, Vencord tries to scrape the data from Last.fm. This may be less reliable than using your own API key.</Paragraph>
+                        <Heading tag="h4">Last.fm API キーについて</Heading>
+                        <Paragraph>API キーを取得するには、Last.fm Pro のサブスクリプション（月額5ドル）が必要です。Pro を契約している場合は、API キーを作成して設定に入力してください。</Paragraph>
+                        <Paragraph>Pro を契約していない場合、Vencord は Last.fm からデータの取得を試みます。自分の API キーを使う場合より信頼性が低くなることがあります。</Paragraph>
                     </Flex>
 
                     <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
-                        <Heading>How to get an API key for free</Heading>
+                        <Heading>API キーを無料で取得する方法</Heading>
                         <Paragraph>
-                            You can use the API key of other Last.fm apps, like Web Scrobbler, OpenScrobbler, fmbot, etc.
+                            Web Scrobbler、OpenScrobbler、fmbot など、他の Last.fm アプリの API キーを使うことができます。
                             <br />
-                            Start logging into them, then look at the URL they open. And copy the value after <InlineCode>api_key=</InlineCode>
+                            それらのアプリでログインを開始し、開かれる URL を確認してください。そして <InlineCode>api_key=</InlineCode> の後の値をコピーしてください。
                         </Paragraph>
-                        <Paragraph>The API key looks something like this: <InlineCode>03552f830bf9482684402edae8553301</InlineCode> (this one isn't real)</Paragraph>
-                        <Paragraph>These apps get special treatment by Last.fm, so you don't have to worry.</Paragraph>
+                        <Paragraph>API キーは次のような形式です: <InlineCode>03552f830bf9482684402edae8553301</InlineCode>（これは実在しません）</Paragraph>
+                        <Paragraph>これらのアプリは Last.fm から特別な扱いを受けているため、心配はいりません。</Paragraph>
                     </Flex>
 
                     <Flex flexDirection="column" gap="0.5em" className={Margins.top20}>
-                        <Heading>How to create an API key</Heading>
-                        <Paragraph>Set <strong>Application name</strong> and <strong>Application description</strong> to anything and leave the rest blank.</Paragraph>
-                        <LinkButton size="small" href="https://www.last.fm/api/account/create">Create API Key</LinkButton>
+                        <Heading>API キーの作成方法</Heading>
+                        <Paragraph><strong>Application name</strong> と <strong>Application description</strong> には任意の値を設定し、それ以外は空欄のままにしてください。</Paragraph>
+                        <LinkButton size="small" href="https://www.last.fm/api/account/create">APIキーを作成</LinkButton>
                     </Flex>
                 </Card>
             );

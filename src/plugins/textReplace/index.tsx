@@ -352,8 +352,8 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                             onChange={e => onChange(e, index, "onlyIfIncludes")}
                                         />
                                         <TextRow
-                                            label="Only if not includes"
-                                            description="Optionally, only apply this rule if the message does not include this text."
+                                            label="このテキストを含まない場合のみ"
+                                            description="任意で、メッセージにこのテキストが含まれない場合にのみこのルールを適用します。"
                                             value={rule.onlyIfNotIncludes}
                                             onChange={e => onChange(e, index, "onlyIfNotIncludes")}
                                         />

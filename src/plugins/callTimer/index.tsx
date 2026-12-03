@@ -76,7 +76,7 @@ export const settings = definePluginSettings({
     },
     showInHoverCard: {
         type: OptionType.BOOLEAN,
-        description: "Show how long a user has been connected when hovering over them in a voice channel",
+        description: "ボイスチャンネルでユーザーにホバーしたとき、そのユーザーが接続してからの時間を表示します",
         default: true,
         restartNeeded: true
     }
@@ -331,7 +331,7 @@ export default definePlugin({
 
         return (
             <Paragraph className={cl("timer")}>
-                In voice for <ElapsedTime channelId={channel.id} connectedAt={connectedAt} />
+                ボイスに接続してから <ElapsedTime channelId={channel.id} connectedAt={connectedAt} />
             </Paragraph>
         );
     }, { noop: true }),

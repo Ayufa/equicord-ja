@@ -168,13 +168,13 @@ const AvatarEditContext: NavContextMenuPatchCallback = (children, { avatarEditCo
         <Menu.MenuGroup>
             <Menu.MenuItem
                 id="view-avatar"
-                label="View Avatar"
+                label="アバターを表示"
                 action={() => openAvatar(IconUtils.getUserAvatarURL(user, true))}
             />
             {memberAvatar && (
                 <Menu.MenuItem
                     id="view-server-avatar"
-                    label="View Server Avatar"
+                    label="サーバーアバターを表示"
                     action={() => openAvatar(IconUtils.getGuildMemberAvatarURLSimple({
                         userId: user.id,
                         avatar: memberAvatar,
@@ -186,7 +186,7 @@ const AvatarEditContext: NavContextMenuPatchCallback = (children, { avatarEditCo
             {avatarDecoration && (
                 <Menu.MenuItem
                     id="view-avatar-decoration"
-                    label="View Avatar Decoration"
+                    label="アバターデコレーションを表示"
                     action={() => openAvatar(IconUtils.getAvatarDecorationURL({
                         avatarDecoration,
                         size: 1024,
