@@ -58,7 +58,7 @@ const settings = definePluginSettings({
         default: false,
     },
     dmMentionToggle: {
-        description: "Show the reply mention toggle in DMs and group DMs",
+        description: "DM とグループ DM で返信メンションの切り替えを表示します",
         type: OptionType.BOOLEAN,
         default: true,
     }

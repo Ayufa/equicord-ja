@@ -19,7 +19,7 @@ const Native = VencordNative.pluginHelpers.OpenInMpv as PluginNative<typeof impo
 const settings = definePluginSettings({
     openOnClick: {
         type: OptionType.BOOLEAN,
-        description: "Open videos in mpv when clicked. Hold Alt, Shift, Ctrl or Meta to play them inline.",
+        description: "クリックした動画を mpv で開きます。Alt、Shift、Ctrl、Meta のいずれかを押しながらクリックすると、そのまま再生します",
         default: false
     }
 });
@@ -69,8 +69,8 @@ function openInMpv(url: string) {
     }
 
     Native.openInMpv(url).then(
-        result => { if (!result.success) showToast({ text: `Failed to open mpv: ${result.error}`, variant: "critical" }); },
-        error => showToast({ text: `Failed to open mpv: ${error}`, variant: "critical" })
+        result => { if (!result.success) showToast({ text: `mpv を開けませんでした: ${result.error}`, variant: "critical" }); },
+        error => showToast({ text: `mpv を開けませんでした: ${error}`, variant: "critical" })
     );
 }
 
@@ -85,7 +85,7 @@ function PlayExternalIcon() {
 
 const OpenButton = ErrorBoundary.wrap(({ downloadURL }: ToolbarProps) => {
     return (
-        <Tooltip text="Open in mpv">
+        <Tooltip text="mpv で開く">
             {tooltipProps => (
                 <Clickable {...tooltipProps} focusProps={{ offset: 2 }} className={ButtonClasses.hoverButton} onClick={() => openInMpv(downloadURL)}>
                     <PlayExternalIcon />
@@ -107,14 +107,14 @@ function contextMenuPatch(groupId: string, keys: string[]): NavContextMenuPatchC
         if (!url) return;
 
         (findGroupChildrenByChildId(groupId, children) ?? children).push(
-            <Menu.MenuItem id="open-in-mpv" label="Open in mpv" icon={PlayExternalIcon} action={() => openInMpv(url)} />
+            <Menu.MenuItem id="open-in-mpv" label="mpv で開く" icon={PlayExternalIcon} action={() => openInMpv(url)} />
         );
     };
 }
 
 export default definePlugin({
     name: "OpenInMpv",
-    description: "Opens video attachments and embeds in mpv.",
+    description: "動画の添付ファイルや埋め込みを mpv で開きます",
     tags: ["Media"],
     authors: [EquicordDevs.greyxp1],
     settings,

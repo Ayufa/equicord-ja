@@ -12,7 +12,7 @@ const ALLOWED_HOSTS = new Set(["cdn.discordapp.com", "media.discordapp.net", "im
 export async function openInMpv(_: IpcMainInvokeEvent, url: unknown) {
     const parsed = typeof url === "string" && URL.canParse(url) ? new URL(url) : null;
     if (!parsed || parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port || !ALLOWED_HOSTS.has(parsed.hostname))
-        return { success: false, error: "Only Discord media links can be opened." };
+        return { success: false, error: "Discord のメディアリンクのみ開けます" };
 
     return new Promise<{ success: boolean; error?: string; }>(resolve => {
         try {
@@ -23,7 +23,7 @@ export async function openInMpv(_: IpcMainInvokeEvent, url: unknown) {
             });
             child.once("error", error => resolve({ success: false, error: error.message }));
         } catch {
-            resolve({ success: false, error: "Could not start mpv." });
+            resolve({ success: false, error: "mpv を起動できませんでした" });
         }
     });
 }

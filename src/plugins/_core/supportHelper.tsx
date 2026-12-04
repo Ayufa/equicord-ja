@@ -357,17 +357,17 @@ export function showUnsupportedVesktopVersionModal(force = false) {
             <ConfirmModal
                 {...modalProps}
 
-                title={`Outdated ${name}`}
+                title={`${name} のバージョンが古いです`}
                 subtitle={
                     <Flex flexDirection="column">
-                        <Paragraph>Your {name} is {IS_EQUIBOP ? "" : "severely "}outdated. You will run into many issues like broken functionality & crashes. It is vital to keep your {name} up to date.</Paragraph>
-                        <Paragraph>If you are on <strong>NixOS</strong>, we can't help you. NixOs ships an ancient, broken {name} version. The only advice I can give you is to not use {name} on NixOs.</Paragraph>
+                        <Paragraph>お使いの {name} は{IS_EQUIBOP ? "" : "非常に"}古くなっています。機能の不具合やクラッシュなど、多くの問題が発生します。{name} を最新の状態に保つことが重要です。</Paragraph>
+                        <Paragraph><strong>NixOS</strong> をお使いの場合、サポートできません。NixOS には非常に古く壊れた {name} のバージョンが同梱されています。NixOS で {name} を使わないことをおすすめするしかありません。</Paragraph>
                     </Flex>
                 }
-                confirmText="Update now"
+                confirmText="今すぐ更新"
                 variant="primary"
                 checkboxProps={force ? undefined : {
-                    label: "Don't show this again",
+                    label: "次回から表示しない",
                     checked: dismissedOutdatedVesktopWarning ?? false,
                     onChange: checked => settings.store.dismissedOutdatedVesktopWarning = checked,
                 }}
