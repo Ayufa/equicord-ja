@@ -55,12 +55,12 @@ const enum ChannelFilter {
 
 export const settings = definePluginSettings({
     channelFilter: {
-        description: "Which hidden channels to show. Other hidden channels only show their name and topic if Discord didn't hide them, but in voice channels you can still see who's connected.",
+        description: "表示する非表示チャンネルの種類。その他の非表示チャンネルは、Discord 側で隠されていない場合にのみ名前とトピックが表示されますが、ボイスチャンネルでは誰が接続しているかを引き続き確認できます。",
         type: OptionType.SELECT,
         options: [
-            { label: "All hidden channels", value: ChannelFilter.All, default: true },
-            { label: "Only voice and stage channels", value: ChannelFilter.VoiceChannels },
-            { label: "Only voice and stage channels with users connected", value: ChannelFilter.VoiceChannelsWithUsers },
+            { label: "すべての非表示チャンネル", value: ChannelFilter.All, default: true },
+            { label: "ボイスチャンネルとステージチャンネルのみ", value: ChannelFilter.VoiceChannels },
+            { label: "ユーザーが接続しているボイスチャンネルとステージチャンネルのみ", value: ChannelFilter.VoiceChannelsWithUsers },
         ],
         restartNeeded: true
     },
