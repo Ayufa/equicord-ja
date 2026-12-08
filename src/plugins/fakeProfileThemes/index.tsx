@@ -140,9 +140,9 @@ function ThemeColorPickerWithCopyButton({ Picker, ...tileProps }: { Picker: Comp
                     <Button
                         variant="secondary"
                         size="small"
-                        onClick={() => copyWithToast(encode([tileProps.primaryColor, tileProps.secondaryColor]), "Copied 3y3 to clipboard!")}
+                        onClick={() => copyWithToast(encode([tileProps.primaryColor, tileProps.secondaryColor]), "3y3をクリップボードにコピーしました！")}
                     >
-                        Copy 3y3
+                        3y3をコピー
                     </Button>
                 </div>
             </ErrorBoundary>
@@ -169,7 +169,7 @@ function FakeProfileThemeSection(props?: EditingPanelProps) {
     const disabled = props?.isLoading || props?.isEditingDisabled;
 
     return (
-        <ProfileEditorSection heading="Fake Profile Theme" disabled={disabled}>
+        <ProfileEditorSection heading="フェイクプロフィールテーマ" disabled={disabled}>
             <ThemeColorPicker user={user} disabled={disabled} />
         </ProfileEditorSection>
     );

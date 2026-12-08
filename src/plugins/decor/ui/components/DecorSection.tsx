@@ -48,14 +48,14 @@ export default function DecorSection({ hideTitle = false, hideDivider = false, n
                 variant="primary"
                 size="small"
             >
-                Change Decoration
+                デコレーションを変更
             </Button>
             {selectedDecoration && authorization.isAuthorized() && <Button
                 onClick={() => selectDecoration(null)}
                 variant="secondary"
                 size={"small"}
             >
-                Remove Decoration
+                デコレーションを削除
             </Button>}
         </Flex>
     </CustomizationSection>;
@@ -91,7 +91,7 @@ export function DecorProfileEditorSection() {
     }
 
     const affordance = currentDecoration != null
-        ? { onClick: removeDecoration, type: "remove", accessibleLabel: "Remove Decor decoration" }
+        ? { onClick: removeDecoration, type: "remove", accessibleLabel: "Decor デコレーションを削除" }
         : "add";
 
     return (
@@ -101,8 +101,8 @@ export function DecorProfileEditorSection() {
                 variant="square"
                 onClick={changeDecoration}
                 fieldA11yLabel="Decor"
-                editButtonA11yLabel="Change Decor decoration"
-                currentValueA11yLabel={selectedDecoration?.alt ?? (currentDecoration != null ? "Decor decoration" : "None")}
+                editButtonA11yLabel="Decor デコレーションを変更"
+                currentValueA11yLabel={selectedDecoration?.alt ?? (currentDecoration != null ? "Decor デコレーション" : "なし")}
                 aria-haspopup="dialog"
                 renderPreview={(isInteracting: boolean) => (
                     <DecorationTilePreview
