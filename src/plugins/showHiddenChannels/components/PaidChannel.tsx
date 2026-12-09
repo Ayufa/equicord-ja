@@ -65,7 +65,7 @@ export function PaidChannelBadge({ channel }: { channel: Channel; }) {
 
     return (
         <Span size="xs" weight="semibold" defaultColor={false} className={classes(cl("tag"), cl("paid-tag"))}>
-            Unlockable with a paid server subscription
+            有料サーバーサブスクリプションで解除可能
         </Span>
     );
 }
@@ -118,7 +118,7 @@ function CollapsibleTiers({ channel }: { channel: Channel; }) {
 
     return (
         <ExpandableSection key={channel.id} className={cl("subscription")} renderContent={renderTierCards}>
-            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>Subscription tiers</Heading>
+            <Heading tag="h2" size="md" weight="semibold" className={cl("section-title")}>サブスクリプションのティア</Heading>
         </ExpandableSection>
     );
 }

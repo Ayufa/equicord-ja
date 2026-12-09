@@ -30,12 +30,12 @@ function UnofficialGuildModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Unofficial Equicord Server"
-            subtitle="You are in a server that uses the discord.gg/equicord link. We do not own that link or the server behind it. Our official server is discord.gg/wKgT9j2xfN."
-            confirmText="Leave Server"
-            cancelText="Dismiss"
+            title="非公式の Equicord サーバー"
+            subtitle="discord.gg/equicord リンクを使っているサーバーに参加しています。そのリンクも、その先のサーバーも本家のものではありません。本家の公式サーバーは discord.gg/wKgT9j2xfN です。"
+            confirmText="サーバーから退出"
+            cancelText="閉じる"
             checkboxProps={{
-                label: "Don't show this again",
+                label: "次回から表示しない",
                 checked: dismissedUnofficialGuildWarning ?? false,
                 onChange: checked => settings.store.dismissedUnofficialGuildWarning = checked,
             }}
