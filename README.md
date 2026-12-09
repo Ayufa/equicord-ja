@@ -4,6 +4,9 @@
 
 > これは非公式のコピーです。本家 Equicord プロジェクトとは関係ありません。
 
+> [!NOTE]
+> 本家 Equicord は Discord Phoenix 向けに書き直し中であり、将来的にこのコードベースは置き換えられる予定です。最新情報は本家の [Discord](https://discord.com/channels/1173279886065029291/1173361092198662164) で先行して投稿され、その後 [equicord.org/news](https://equicord.org/news) に掲載されます。また、本家の公式サーバーへの招待は [equicord.org/discord](https://equicord.org/discord) からのみです（discord.gg/equicord は本家のものではありません）。
+
 ## 日本語化している範囲
 
 - 全プラグインの説明文（375件）

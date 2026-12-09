@@ -93,7 +93,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
     const pluginInfo = [
         {
             condition: isModifiedPlugin,
-            src: "https://equicord.org/assets/icons/equicord/modified.png",
+            src: "https://equicord.org/assets/icons/modified.png",
             alt: "改変",
             title: "改変された Vencord プラグイン"
         },
@@ -105,13 +105,13 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         },
         {
             condition: isVencordPlugin,
-            src: "https://equicord.org/assets/icons/vencord/icon-light.png",
+            src: "https://equicord.org/assets/icons/vencord.png",
             alt: "Vencord",
             title: "Vencord プラグイン"
         },
         {
             condition: isUserPlugin,
-            src: "https://equicord.org/assets/icons/misc/userplugin.png",
+            src: "https://equicord.org/assets/icons/userplugin.png",
             alt: "ユーザー",
             title: "ユーザープラグイン"
         }
