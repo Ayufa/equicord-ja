@@ -9,7 +9,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "FlattenCopyServerInfo",
-    description: "Moves the Copy Server Info submenu items back into the server context menu.",
+    description: "「サーバー情報をコピー」のサブメニュー項目を、サーバーの右クリックメニューに直接戻します。",
     tags: ["Utility"],
     authors: [Devs.thororen],
     patches: [

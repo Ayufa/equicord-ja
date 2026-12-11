@@ -31,7 +31,7 @@ function UnofficialGuildModal(props: RenderModalProps) {
         <ConfirmModal
             {...props}
             title="非公式の Equicord サーバー"
-            subtitle="discord.gg/equicord リンクを使っているサーバーに参加しています。そのリンクも、その先のサーバーも本家のものではありません。本家の公式サーバーは discord.gg/wKgT9j2xfN です。"
+            subtitle="discord.gg/equicord の招待リンクと、その先のサーバーは本家のものではありません。なりすましを避けるため、本家唯一の公式サーバー discord.gg/wKgT9j2xfN に参加してください。"
             confirmText="サーバーから退出"
             cancelText="閉じる"
             checkboxProps={{
