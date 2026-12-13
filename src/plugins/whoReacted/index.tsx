@@ -133,18 +133,18 @@ const settings = definePluginSettings({
         restartNeeded: true
     },
     reactionLimit: {
-        description: "Only show for messages with at most this many reactions",
+        description: "リアクションの数がこの数以下のメッセージにのみ表示します",
         type: OptionType.SLIDER,
         markers: makeRange(1, 10),
         default: 8
     },
     reactorLimit: {
-        description: "Only show for reactions with at most this many users who reacted (0 to always show)",
+        description: "リアクションしたユーザーの数がこの数以下のリアクションにのみ表示します（0で常に表示）",
         type: OptionType.NUMBER,
         default: 0
     },
     disableReadOnlyChannels: {
-        description: "Disable showing for messages sent in channels that you cannot send messages, such as announcement channels",
+        description: "アナウンスチャンネルなど、メッセージを送信できないチャンネルに送られたメッセージでは表示しません",
         type: OptionType.BOOLEAN,
         default: false
     },
