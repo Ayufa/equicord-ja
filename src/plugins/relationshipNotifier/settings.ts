@@ -52,7 +52,7 @@ export default definePluginSettings({
     },
     roles: {
         type: OptionType.BOOLEAN,
-        description: "Notify when a role is removed from you",
+        description: "ロールが外されたときに通知します",
         default: true
     }
 });

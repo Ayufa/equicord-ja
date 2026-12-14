@@ -120,5 +120,5 @@ export function onGuildMemberUpdate({ guildId, user: { id }, roles }: GuildMembe
 
     const names = removed.map(roleId => `"${GuildRoleStore.getRole(guildId, roleId)?.name ?? roleId}"`);
 
-    notify(`You lost the role(s) ${names.join(", ")} in ${guild.name}`, guild.iconURL);
+    notify(`サーバー「${guild.name}」でロール ${names.join(", ")} が外されました。`, guild.iconURL);
 }
