@@ -23,15 +23,15 @@ const muteFolder = (muteValue: boolean, folder: GuildFolder) => {
         }
     });
     showToast({
-        text: `${muteValue ? "Muted" : "Unmuted"} ${guildsMuted} servers in ${folder.folderName ?? "1 folder"}`,
+        text: `「${folder.folderName ?? "フォルダー"}」内の ${guildsMuted} サーバーを${muteValue ? "ミュートしました" : "ミュート解除しました"}`,
         variant: guildsMuted > 0 ? "success" : "default"
     });
 };
 
 const notificationLabels = {
-    [UserNotificationSetting.ALL_MESSAGES]: "All Messages",
-    [UserNotificationSetting.ONLY_MENTIONS]: "Only @mentions",
-    [UserNotificationSetting.NO_MESSAGES]: "Nothing"
+    [UserNotificationSetting.ALL_MESSAGES]: "すべてのメッセージ",
+    [UserNotificationSetting.ONLY_MENTIONS]: "@メンションのみ",
+    [UserNotificationSetting.NO_MESSAGES]: "なし"
 };
 
 const notificationSettingsContext: NavContextMenuPatchCallback = (children, { folderId }: { folderId?: number; }) => {
@@ -45,7 +45,7 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
             children.push(
                 <Menu.MenuItem
                     id="vc-folderNotifications-muteFolder"
-                    label="Mute Folder"
+                    label="フォルダーをミュート"
                     action={() => { muteFolder(true, folder); }}
                 />
             );
@@ -54,7 +54,7 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
             children.push(
                 <Menu.MenuItem
                     id="vc-folderNotifications-unmuteFolder"
-                    label="Unmute Folder"
+                    label="フォルダーのミュートを解除"
                     action={() => { muteFolder(false, folder); }}
                 />
             );
@@ -97,7 +97,7 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
                 }
             });
             showToast({
-                text: `Updated notification settings for ${guildsChanged} servers in ${folder.folderName ?? "1 folder"}`,
+                text: `「${folder.folderName ?? "フォルダー"}」内の ${guildsChanged} サーバーの通知設定を更新しました`,
                 variant: guildsChanged > 0 ? "success" : "default"
             });
         };
@@ -114,7 +114,7 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
             toChange.forEach(id => { updateGuildNotificationSettings(id, update); });
 
             showToast({
-                text: `Updated suppression settings for ${toChange.length} servers in ${folder.folderName ?? "1 folder"}`,
+                text: `「${folder.folderName ?? "フォルダー"}」内の ${toChange.length} サーバーの抑制設定を更新しました`,
                 variant: toChange.length > 0 ? "success" : "default"
             });
         };
@@ -122,8 +122,8 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
         children.push(
             <Menu.MenuItem
                 id="vc-folderNotifications-notificationSettings"
-                label="Notification Settings"
-                subtext={folderSettings.notifSetting === undefined ? "Mixed" : notificationLabels[folderSettings.notifSetting]}>
+                label="通知設定"
+                subtext={folderSettings.notifSetting === undefined ? "混在" : notificationLabels[folderSettings.notifSetting]}>
                 <Menu.MenuRadioItem
                     id="vc-folderNotifications-allMessages"
                     group="notificationType"
@@ -147,13 +147,13 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
 
                 <Menu.MenuCheckboxItem
                     id="vc-folderNotifications-suppressEveryone"
-                    label="Suppress @everyone and @here"
+                    label="@everyone と @here を抑制"
                     checked={folderSettings.suppressEveryone}
                     action={() => toggleSuppression("everyone")}
                 />
                 <Menu.MenuCheckboxItem
                     id="vc-folderNotifications-suppressRoleMentions"
-                    label="Suppress @role mentions"
+                    label="@ロールメンションを抑制"
                     checked={folderSettings.suppressRoles}
                     action={() => toggleSuppression("role")}
                 />
@@ -164,7 +164,7 @@ const notificationSettingsContext: NavContextMenuPatchCallback = (children, { fo
 
 export default definePlugin({
     name: "FolderNotificationSettings",
-    description: "Adds notification settings to folders for bulk changes",
+    description: "フォルダーに通知設定を追加し、まとめて変更できるようにします",
     authors: [EquicordDevs.rusk],
 
     contextMenus: {
