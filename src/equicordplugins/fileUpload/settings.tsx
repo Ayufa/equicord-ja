@@ -956,12 +956,14 @@ export function SettingsComponent() {
                     </SettingsSection>
                 )}
 
-                <SettingSwitch
-                    name="APNGをGIFに変換"
-                    description="APNGファイルをGIF形式に変換します。"
-                    checked={settings.store.apngToGif}
-                    onChange={v => settings.store.apngToGif = v}
-                />
+                {!IS_EXTENSION && (
+                    <SettingSwitch
+                        name="APNGをGIFに変換"
+                        description="APNGファイルをGIF形式に変換します。"
+                        checked={settings.store.apngToGif}
+                        onChange={v => settings.store.apngToGif = v}
+                    />
+                )}
 
                 <SettingSwitch
                     name="元のファイル名を保持"
