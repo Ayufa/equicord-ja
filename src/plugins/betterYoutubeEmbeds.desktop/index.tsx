@@ -23,7 +23,8 @@ const settings = definePluginSettings({
     blockAds: {
         type: OptionType.BOOLEAN,
         description: "YouTube 埋め込みと WatchTogether の広告をブロックします。YouTube の広告対策のため、動画の読み込みに数秒かかる場合があります",
-        default: true
+        default: true,
+        restartNeeded: true
     },
     youtubeDescription: {
         type: OptionType.BOOLEAN,
