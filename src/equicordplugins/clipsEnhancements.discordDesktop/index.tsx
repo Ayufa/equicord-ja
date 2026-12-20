@@ -36,35 +36,35 @@ const settings = definePluginSettings({
     },
     forceAutoClips: {
         type: OptionType.BOOLEAN,
-        description: "Force enable automatic clips.",
+        description: "自動クリップを強制的に有効化します。",
         default: true,
         restartNeeded: true,
         onChange: value => setExperimentOverride("2026-09-autoclips", value)
     },
     forceAutoMontage: {
         type: OptionType.BOOLEAN,
-        description: "Force enable automatic clip montages.",
+        description: "自動クリップモンタージュを強制的に有効化します。",
         default: false,
         restartNeeded: true,
         onChange: value => setExperimentOverride("2026-08-automontage", value)
     },
     forceDistributedClips: {
         type: OptionType.BOOLEAN,
-        description: "Force enable linking POV clips from other voice channel members.",
+        description: "他のボイスチャンネルメンバーの視点クリップのリンクを強制的に有効化します。",
         default: false,
         restartNeeded: true,
         onChange: value => setExperimentOverride("2026-05-distributed-clips", value)
     },
     forceMediaComments: {
         type: OptionType.BOOLEAN,
-        description: "Force enable timestamped comments on clips.",
+        description: "クリップへのタイムスタンプ付きコメントを強制的に有効化します。",
         default: false,
         restartNeeded: true,
         onChange: value => setExperimentOverride("2026-05-clips-media-comments", value)
     },
     removeWatermark: {
         type: OptionType.BOOLEAN,
-        description: "Remove the Discord watermark from exported and shared clips.",
+        description: "エクスポート・共有したクリップから Discord のウォーターマークを削除します。",
         default: true
     },
     clipsLink: {

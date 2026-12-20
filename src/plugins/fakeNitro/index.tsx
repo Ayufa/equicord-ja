@@ -140,7 +140,7 @@ const settings = definePluginSettings({
         restartNeeded: true
     },
     enableClipsBypass: {
-        description: "Allow using Clips without Nitro",
+        description: "Nitro なしでクリップを使えるようにする",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
