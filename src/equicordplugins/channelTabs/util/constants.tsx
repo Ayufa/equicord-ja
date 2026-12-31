@@ -4,109 +4,18 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { definePluginSettings } from "@api/Settings";
-import { Heading } from "@components/Heading";
-import { Paragraph } from "@components/Paragraph";
-import { ChannelTabsPreview } from "@equicordplugins/channelTabs/components/ChannelTabsContainer";
-import { KeybindSettings } from "@equicordplugins/channelTabs/components/KeybindSettings";
+import { definePluginSettings, migratePluginSetting } from "@api/Settings";
+import { StartupTabs } from "@equicordplugins/channelTabs/components/ChannelTabsContainer";
+import { classNameFactory } from "@utils/css";
 import { Logger } from "@utils/Logger";
 import { makeRange, OptionType } from "@utils/types";
-import { SearchableSelect, useState } from "@webpack/common";
-import { JSX } from "react";
 
-import { Bookmarks } from "./types";
+import { Bookmarks, SavedTab } from "./types";
 
-interface DynamicDropdownSettingOption {
-    label: string;
-    value: string;
-    selected: boolean;
-}
+migratePluginSetting("ChannelTabs", "bookmarksOpenInNewTab", "bookmarksIndependentFromTabs");
+migratePluginSetting("ChannelTabs", "showBookmarks", "showBookmarkBar");
 
-function AnimationSettings(): JSX.Element {
-    const animationOptions: DynamicDropdownSettingOption[] = [
-        { label: "タブのホバーエフェクト（浮き上がり＋拡大）", value: "hover", selected: settings.store.animationHover },
-        { label: "選択中タブの浮き上がりアニメーション", value: "selection", selected: settings.store.animationSelection },
-        { label: "タブのドラッグ＆ドロップ（ゴースト＋並び替え）", value: "drag-drop", selected: settings.store.animationDragDrop },
-        { label: "タブの出現/消滅スライド（作成＋閉じる）", value: "enter-exit", selected: settings.store.animationEnterExit },
-        { label: "選択時のアイコンポップ（アイコン拡大）", value: "icon-pop", selected: settings.store.animationIconPop },
-        { label: "閉じるボタンの回転", value: "close-rotation", selected: settings.store.animationCloseRotation },
-        { label: "プラスボタンのパルス", value: "plus-pulse", selected: settings.store.animationPlusPulse },
-        { label: "メンションバッジの発光", value: "mention-glow", selected: settings.store.animationMentionGlow },
-        { label: "コンパクトモードの展開", value: "compact-expand", selected: settings.store.animationCompactExpand },
-        { label: "選択中タブのアクセント枠線", value: "selected-border", selected: settings.store.animationSelectedBorder },
-        { label: "選択中タブの背景色", value: "selected-background", selected: settings.store.animationSelectedBackground },
-        { label: "タブの影エフェクト", value: "tab-shadows", selected: settings.store.animationTabShadows },
-        { label: "タブの位置変更（滑らかな移動）", value: "tab-positioning", selected: settings.store.animationTabPositioning },
-        { label: "リサイズハンドルのフェード", value: "resize-handle", selected: settings.store.animationResizeHandle },
-        { label: "アクティブなクエストのグラデーション", value: "quests-active", selected: settings.store.animationQuestsActive }
-    ];
-
-    const [currentValue, setCurrentValue] = useState(animationOptions.filter(option => option.selected).map(option => option.value));
-
-    function updateSettingsTruthy(enabledValues: string[]) {
-        animationOptions.forEach(option => {
-            option.selected = enabledValues.includes(option.value);
-        });
-
-        settings.store.animationHover = enabledValues.includes("hover");
-        settings.store.animationSelection = enabledValues.includes("selection");
-        settings.store.animationDragDrop = enabledValues.includes("drag-drop");
-        settings.store.animationEnterExit = enabledValues.includes("enter-exit");
-        settings.store.animationIconPop = enabledValues.includes("icon-pop");
-        settings.store.animationCloseRotation = enabledValues.includes("close-rotation");
-        settings.store.animationPlusPulse = enabledValues.includes("plus-pulse");
-        settings.store.animationMentionGlow = enabledValues.includes("mention-glow");
-        settings.store.animationCompactExpand = enabledValues.includes("compact-expand");
-        settings.store.animationSelectedBorder = enabledValues.includes("selected-border");
-        settings.store.animationSelectedBackground = enabledValues.includes("selected-background");
-        settings.store.animationTabShadows = enabledValues.includes("tab-shadows");
-        settings.store.animationTabPositioning = enabledValues.includes("tab-positioning");
-        settings.store.animationResizeHandle = enabledValues.includes("resize-handle");
-        settings.store.animationQuestsActive = enabledValues.includes("quests-active");
-
-        setCurrentValue(enabledValues);
-    }
-
-    function handleChange(values: Array<DynamicDropdownSettingOption | string>) {
-        const valueStrings = values.map(v => typeof v === "string" ? v : v.value);
-        const toggled = valueStrings.length > currentValue.length
-            ? valueStrings.find(v => !currentValue.includes(v))
-            : currentValue.find(v => !valueStrings.includes(v));
-
-        if (toggled == null) {
-            updateSettingsTruthy(valueStrings);
-            return;
-        }
-
-        if (currentValue.includes(toggled)) {
-            updateSettingsTruthy(currentValue.filter(v => v !== toggled));
-        } else {
-            updateSettingsTruthy([...currentValue, toggled]);
-        }
-    }
-
-    return (
-        <section>
-            <Heading>アニメーション設定</Heading>
-            <Paragraph>
-                Enable or disable specific animations for channel tabs. Each option can be toggled independently.
-            </Paragraph>
-            <div style={{ marginTop: "8px" }}>
-                <SearchableSelect
-                    placeholder="有効にするアニメーションを選択..."
-                    maxVisibleItems={12}
-                    clearable={true}
-                    multi={true}
-                    value={currentValue as any}
-                    options={animationOptions}
-                    onChange={handleChange}
-                    closeOnSelect={false}
-                />
-            </div>
-        </section>
-    );
-}
-
+export const cl = classNameFactory("vc-channeltabs-");
 export const logger = new Logger("ChannelTabs");
 
 export const bookmarkFolderColors = {
@@ -123,334 +32,127 @@ export const bookmarkFolderColors = {
 export const settings = definePluginSettings({
     onStartup: {
         type: OptionType.SELECT,
-        description: "起動時",
+        description: "On startup",
         options: [{
-            label: "何もしない（フレンドタブを開く）",
-            value: "nothing",
+            label: "Start with a single tab",
+            value: "nothing"
+        }, {
+            label: "Remember tabs from last session",
+            value: "remember",
             default: true
         }, {
-            label: "前回セッションのタブを復元",
-            value: "remember"
-        }, {
-            label: "特定のタブセットを開く",
+            label: "Open on a specific set of tabs",
             value: "preset"
         }],
     },
     tabSet: {
-        component: ChannelTabsPreview,
+        component: StartupTabs,
         type: OptionType.COMPONENT,
-        default: {}
+        default: {} as Record<string, SavedTab[]>
     },
     bookmarks: {
         type: OptionType.CUSTOM,
-        description: "アカウントごとに保存されたブックマーク",
+        description: "Saved bookmarks per account",
         default: {} as Record<string, Bookmarks>,
         hidden: true
     },
-    showStatusIndicators: {
-        description: "DMのステータスインジケーターを表示",
+    showBookmarks: {
+        description: "Show the bookmarks button in the header bar",
         type: OptionType.BOOLEAN,
         default: true
     },
-    showBookmarkBar: {
-        description: "",
+    bookmarksOpenInNewTab: {
         type: OptionType.BOOLEAN,
+        description: "Open bookmarks in their own tab instead of replacing the current one",
         default: true
     },
     bookmarkNotificationDot: {
-        description: "ブックマークに通知ドットを表示",
+        description: "Show notification dot for bookmarks",
         type: OptionType.BOOLEAN,
         default: true
     },
     persistUnreadCountFallback: {
-        description: "タブとブックマークの未読バッジフォールバックを再読み込み後も保持",
+        description: "Persist unread badge fallbacks across reloads for tabs and bookmarks",
         type: OptionType.BOOLEAN,
-        default: true,
-        restartNeeded: false
+        default: true
     },
-    widerTabsAndBookmarks: {
-        description: "大きなモニター向けにタブとブックマークの長さを拡張",
+    showStatusIndicators: {
+        description: "Show status indicators for DM's",
         type: OptionType.BOOLEAN,
-        default: false,
-        restartNeeded: false
+        default: true
     },
     tabWidthScale: {
-        type: OptionType.NUMBER,
-        description: "タブ幅の倍率（パーセント） - タブの端をドラッグして調整可能",
-        default: 100,
-        hidden: true,
-        restartNeeded: false
-    },
-    tabHeightScale: {
-        type: OptionType.NUMBER,
-        description: "タブ高さの倍率（パーセント）。",
-        default: 100,
-        restartNeeded: false
-    },
-    renderAllTabs: {
-        type: OptionType.BOOLEAN,
-        description: "切り替えを速くするためにすべてのタブをメモリにキャッシュ（スクロール位置と状態をキャッシュします）",
-        default: false,
-        restartNeeded: false
-    },
-    switchToExistingTab: {
-        type: OptionType.BOOLEAN,
-        description: "移動先チャンネルのタブが既にある場合はそのタブに切り替え",
-        default: false,
-        restartNeeded: false
-    },
-    createNewTabIfNotExists: {
-        type: OptionType.BOOLEAN,
-        description: "移動先チャンネルのタブがない場合は新しいタブを作成",
-        default: false,
-        restartNeeded: false
-    },
-    enableRapidNavigation: {
-        type: OptionType.BOOLEAN,
-        description: "高速ナビゲーションを有効化 - チャンネル間をすばやく移動すると、新しいタブを作らず現在のタブを置き換えます",
-        default: false,
-        restartNeeded: false
-    },
-    rapidNavigationThreshold: {
         type: OptionType.SLIDER,
-        description: "高速ナビゲーションの時間枠（秒）。この時間内に移動した新しいチャンネルは、新規タブではなく現在のタブを置き換えます。",
-        markers: [1, 2, 3, 5, 10, 20, 30, 40, 50, 60],
-        default: 3,
-        stickToMarkers: false,
-    },
-    tabBarPosition: {
-        type: OptionType.SELECT,
-        description: "タブバーを表示する場所。",
-        options: [
-            { label: "上", value: "top", default: true },
-            { label: "下", value: "bottom" }
-        ],
-        restartNeeded: true
-    },
-    enableNumberKeySwitching: {
-        type: OptionType.BOOLEAN,
-        description: "数字キー（1〜9）でタブを切り替えるようにする",
-        default: true,
-        restartNeeded: false
-    },
-    numberKeySwitchCount: {
-        type: OptionType.SLIDER,
-        description: "数字キー（1〜9）でアクセスできるタブの数",
-        markers: makeRange(1, 9, 1),
-        default: 3,
-        stickToMarkers: true,
-    },
-    enableCloseTabShortcut: {
-        type: OptionType.BOOLEAN,
-        description: "タブを閉じるキーボードショートカットを有効にする",
-        default: true,
-        restartNeeded: false
-    },
-    enableNewTabShortcut: {
-        type: OptionType.BOOLEAN,
-        description: "新しいタブのキーボードショートカットを有効にする",
-        default: true,
-        restartNeeded: false
-    },
-    enableTabCycleShortcut: {
-        type: OptionType.BOOLEAN,
-        description: "タブ切り替えのキーボードショートカットを有効にする",
-        default: true,
-        restartNeeded: false
-    },
-    keybindsSection: {
-        type: OptionType.COMPONENT,
-        component: KeybindSettings
-    },
-    // me when storage yes for keybinds
-    closeTabKeybind: {
-        type: OptionType.STRING,
-        description: "現在のタブを閉じるキーボードショートカット",
-        default: "CTRL+W",
-        hidden: true
-    },
-    newTabKeybind: {
-        type: OptionType.STRING,
-        description: "新しいタブを開くキーボードショートカット",
-        default: "CTRL+T",
-        hidden: true
-    },
-    cycleTabForwardKeybind: {
-        type: OptionType.STRING,
-        description: "次のタブへ切り替えるキーボードショートカット",
-        default: "CTRL+TAB",
-        hidden: true
-    },
-    cycleTabBackwardKeybind: {
-        type: OptionType.STRING,
-        description: "前のタブへ切り替えるキーボードショートカット",
-        default: "CTRL+SHIFT+TAB",
-        hidden: true
+        description: "Tab width (percentage)",
+        markers: [50, 75, 100, 125, 150, 175, 200],
+        default: 100,
+        stickToMarkers: false
     },
     showTabNumbers: {
         type: OptionType.BOOLEAN,
-        description: "キーボードショートカットを示す番号バッジをタブに表示",
-        default: false,
-        restartNeeded: false
+        description: "Show the number used by the jump to tab shortcut on each tab",
+        default: false
     },
     tabNumberPosition: {
         type: OptionType.SELECT,
-        description: "タブの番号バッジを表示する場所",
+        description: "Where to display the numbered badge on tabs",
         options: [
-            { label: "左側（アイコンの前）", value: "left", default: true },
-            { label: "右側（コンテンツの後）", value: "right" }
-        ],
-        restartNeeded: false
-    },
-    animations: {
-        type: OptionType.COMPONENT,
-        component: AnimationSettings
-    },
-    // me when storage yes
-    animationHover: {
-        type: OptionType.BOOLEAN,
-        description: "ホバー時の浮き上がりと拡大効果を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationSelection: {
-        type: OptionType.BOOLEAN,
-        description: "選択時のアニメーション（枠の発光、浮き上がり）を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationDragDrop: {
-        type: OptionType.BOOLEAN,
-        description: "ドラッグ＆ドロップのゴースト効果を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationEnterExit: {
-        type: OptionType.BOOLEAN,
-        description: "タブの作成/終了時のスライドアニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationIconPop: {
-        type: OptionType.BOOLEAN,
-        description: "選択時のアイコン拡大アニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationCloseRotation: {
-        type: OptionType.BOOLEAN,
-        description: "閉じるボタンの回転アニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationPlusPulse: {
-        type: OptionType.BOOLEAN,
-        description: "プラスボタンのパルスアニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationMentionGlow: {
-        type: OptionType.BOOLEAN,
-        description: "メンション時の赤いパルス発光を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationCompactExpand: {
-        type: OptionType.BOOLEAN,
-        description: "コンパクトタブのスムーズな展開を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationSelectedBorder: {
-        type: OptionType.BOOLEAN,
-        description: "選択中タブの枠と発光スタイルを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationSelectedBackground: {
-        type: OptionType.BOOLEAN,
-        description: "選択中タブの背景色変更を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationTabShadows: {
-        type: OptionType.BOOLEAN,
-        description: "タブの影効果を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationTabPositioning: {
-        type: OptionType.BOOLEAN,
-        description: "タブの位置移動時のスムーズな遷移を有効にする",
-        default: true,
-        hidden: true
-    },
-    animationResizeHandle: {
-        type: OptionType.BOOLEAN,
-        description: "リサイズハンドルのフェードアニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    animationQuestsActive: {
-        type: OptionType.BOOLEAN,
-        description: "クエスト実行中のクエストタブのグラデーションアニメーションを有効にする",
-        default: true,
-        hidden: true
-    },
-    compactAutoExpandSelected: {
-        type: OptionType.BOOLEAN,
-        description: "選択時にコンパクトタブを自動で展開し、チャンネル名をすべて表示",
-        default: true,
-        restartNeeded: false
-    },
-    compactAutoExpandOnHover: {
-        type: OptionType.BOOLEAN,
-        description: "ホバー時にコンパクトタブを自動で展開し、チャンネル名をすべて表示",
-        default: true,
-        restartNeeded: false
-    },
-    openInNewTabAutoSwitch: {
-        type: OptionType.BOOLEAN,
-        description: "「新しいタブで開く」コンテキストメニューから開いたタブへ自動で切り替え",
-        default: true,
-        restartNeeded: false
-    },
-    bookmarksIndependentFromTabs: {
-        type: OptionType.BOOLEAN,
-        description: "ブックマークはアクティブなタブバーに影響せず独立して移動",
-        default: true,
-        restartNeeded: false
-    },
-    showResizeHandle: {
-        type: OptionType.BOOLEAN,
-        description: "タブにホバーしたときにタブ幅調整用のリサイズハンドルを表示",
-        default: true,
-        restartNeeded: false
+            { label: "Left side (before icon)", value: "left", default: true },
+            { label: "Right side (after content)", value: "right" }
+        ]
     },
     openNewTabsInCompactMode: {
         type: OptionType.BOOLEAN,
-        description: "新しく作成するタブをデフォルトでコンパクトモードで開く",
-        default: false,
-        restartNeeded: false
+        description: "Open all newly created tabs in compact mode by default",
+        default: false
     },
-    newTabButtonBehavior: {
+    compactAutoExpandSelected: {
         type: OptionType.BOOLEAN,
-        description: "新規タブ（+）ボタンが右端に固定されずタブに追従",
-        default: true,
-        restartNeeded: false
+        description: "Automatically expand compact tabs when selected to show the full channel name",
+        default: true
+    },
+    compactAutoExpandOnHover: {
+        type: OptionType.BOOLEAN,
+        description: "Automatically expand compact tabs on hover to show the full channel name",
+        default: true
+    },
+    openInNewTabAutoSwitch: {
+        type: OptionType.BOOLEAN,
+        description: "Automatically switch to new tabs opened from 'Open in New Tab' context menu",
+        default: true
+    },
+    switchToExistingTab: {
+        type: OptionType.BOOLEAN,
+        description: "Switch to tab if it already exists for the channel you're navigating to",
+        default: false
+    },
+    createNewTabIfNotExists: {
+        type: OptionType.BOOLEAN,
+        description: "Create a new tab if one doesn't exist for the channel you're navigating to",
+        default: false
+    },
+    enableRapidNavigation: {
+        type: OptionType.BOOLEAN,
+        description: "Replace the current tab instead of creating new ones when quickly navigating between channels",
+        default: false
+    },
+    rapidNavigationThreshold: {
+        type: OptionType.SLIDER,
+        description: "Time window (in seconds) for rapid navigation",
+        markers: [1, 2, 3, 5, 10, 20, 30, 40, 50, 60],
+        default: 3,
+        stickToMarkers: false
     },
     oneTabPerServer: {
         type: OptionType.BOOLEAN,
-        description: "サーバーごとにタブを1つに制限し、そのサーバーの新しいチャンネルは既存のタブで開きます。",
-        default: false,
-        restartNeeded: false
+        description: "Limit to one tab per server, so opening a new channel in that server will use the existing tab",
+        default: false
     },
     maxOpenTabs: {
         type: OptionType.SLIDER,
-        description: "開けるタブの最大数（0 = 無制限）",
+        description: "Maximum number of open tabs (0 = unlimited)",
         markers: makeRange(0, 20, 1),
         default: 0,
-        stickToMarkers: true,
-        restartNeeded: false
+        stickToMarkers: true
     }
 });

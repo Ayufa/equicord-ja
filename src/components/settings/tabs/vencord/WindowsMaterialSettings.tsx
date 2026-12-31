@@ -19,29 +19,29 @@ export function WindowsMaterialSettings() {
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>背景マテリアル</Heading>
+            <Heading className={Margins.bottom8}>Background Material</Heading>
             <Paragraph className={Margins.bottom8}>
-                Windows の透明な背景効果です。透明化に対応したテーマが必要です。対応していないテーマでは何も起こりません。この設定を変更した後は再起動が必要です。
+                Windows transparent background effects. You need a theme that supports transparency or this will do nothing. A restart is required after changing this setting.
             </Paragraph>
 
             <Select
-                placeholder="なし"
+                placeholder="None"
                 options={[
                     {
-                        label: "なし",
+                        label: "None",
                         value: "none",
                         default: true
                     },
                     {
-                        label: "Mica (システムテーマとデスクトップの壁紙を取り込んで背景を描画する)",
+                        label: "Mica (incorporates system theme + desktop wallpaper to paint the background)",
                         value: "mica"
                     },
                     {
-                        label: "Tabbed (Mica の派生で、背景の色合いが強め)",
+                        label: "Tabbed (variant of Mica with stronger background tinting)",
                         value: "tabbed"
                     },
                     {
-                        label: "Acrylic (Vesktop の背後にあるウィンドウをぼかして半透明の背景にする)",
+                        label: "Acrylic (blurs the window behind Equibop for a translucent background)",
                         value: "acrylic"
                     }
                 ]}
