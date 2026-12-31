@@ -280,7 +280,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "AutoDNDWhilePlaying",
     description: "ゲームを起動したときにオンラインステータス（オンライン、退席中、取り込み中）を自動で更新します",
-    tags: ["アクティビティ", "Utility"],
+    tags: ["Activity", "Utility"],
     authors: [Devs.thororen, Devs.Guliveer],
     settings,
 
