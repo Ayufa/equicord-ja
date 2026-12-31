@@ -34,15 +34,15 @@ async function showPhoenixNotice() {
     if (!await window.DiscordNative?.app.canInstallPhoenix?.()) return;
 
     const openSettings = await confirmAction({
-        title: "Equicord disabled Discord Phoenix",
+        title: "EquicordがDiscord Phoenixを無効化しました",
         subtitle: (
             <>
-                Discord was going to switch you to their new client, but Equicord doesn't work there yet.
-                If you want to use Phoenix, uninstall Equicord or turn off <strong>Block Discord Phoenix</strong> in Equicord settings.
+                Discordが新しいクライアントへ切り替えようとしましたが、Equicordはまだそこで動作しません。
+                Phoenixを使いたい場合は、Equicordをアンインストールするか、Equicord設定で<strong>Discord Phoenixをブロック</strong>をオフにしてください。
             </>
         ),
-        cancelText: "Got it",
-        confirmText: "Open Equicord Settings",
+        cancelText: "了解",
+        confirmText: "Equicord設定を開く",
         variant: "primary"
     });
 
@@ -54,7 +54,7 @@ async function showPhoenixNotice() {
 
 export default definePlugin({
     name: "BlockPhoenix",
-    description: "Stop Discord from switching to Phoenix, which isn't supported by Equicord",
+    description: "Equicordが対応していないPhoenixへDiscordが切り替わるのを防ぎます",
     authors: [Devs.Ven],
     required: true,
     startAt: StartAt.DOMContentLoaded,

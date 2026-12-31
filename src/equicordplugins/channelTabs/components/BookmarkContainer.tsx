@@ -182,12 +182,12 @@ function BookmarkRow({ isExpanded, onOpen, onOpenAll, onToggle, ...props }: Book
                 } />}
             </Clickable>
             {isFolder && bookmark.bookmarks.length > 0 && (
-                <Tooltip text="Open All in Tabs">
+                <Tooltip text="すべてタブで開く">
                     {tooltipProps => (
                         <Clickable
                             {...tooltipProps}
                             className={cl("open-all")}
-                            aria-label="Open All in Tabs"
+                            aria-label="すべてタブで開く"
                             onClick={() => onOpenAll(bookmark)}
                         >
                             <OpenExternalIcon width={16} height={16} />
@@ -235,7 +235,7 @@ function BookmarkPopout({ bookmarks, methods, expandedFolders, onToggleFolder, c
                 size="sm"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search bookmarks"
+                placeholder="ブックマークを検索"
                 onKeyDown={e => {
                     if (e.key !== "Enter" || !search) return;
                     const result = rows.map(row => row.bookmark).find(bookmark => !isBookmarkFolder(bookmark));
@@ -251,7 +251,7 @@ function BookmarkPopout({ bookmarks, methods, expandedFolders, onToggleFolder, c
                     }
                 >
                     {saved ? <StarFilled width={16} height={16} /> : <StarOutlined width={16} height={16} />}
-                    <Text size="sm" className={cl("name-text")}>{saved ? "Remove from Bookmarks" : "Add to Bookmarks"}</Text>
+                    <Text size="sm" className={cl("name-text")}>{saved ? "ブックマークから削除" : "ブックマークに追加"}</Text>
                 </Clickable>
             )}
             <div className={cl("rows")}>
@@ -324,8 +324,8 @@ export default function BookmarkButton() {
                     <HeaderBarButton
                         ref={ref}
                         icon={isSaved ? StarFilled : StarOutlined}
-                        tooltip={isShown ? null : "Bookmarks"}
-                        aria-label="Bookmarks"
+                        tooltip={isShown ? null : "ブックマーク"}
+                        aria-label="ブックマーク"
                         selected={isShown}
                         onClick={() => setIsOpen(open => !open)}
                     />

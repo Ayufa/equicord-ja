@@ -18,7 +18,7 @@ export function StartupTabs({ setValue }: { setValue: (value: Record<string, Sav
 
     return (
         <>
-            <Heading>Startup tabs</Heading>
+            <Heading>起動時のタブ</Heading>
             <Flex flexWrap="wrap" gap="8px">
                 {tabSet[id]?.map((tab, i) => (
                     <div key={i} className={cl("startup-tab")}>
@@ -36,7 +36,7 @@ export function StartupTabs({ setValue }: { setValue: (value: Record<string, Sav
                         compact: tab.compact
                     }))
                 })}
-            >Set to currently open tabs</Button>
+            >現在開いているタブに設定</Button>
         </>
     );
 }

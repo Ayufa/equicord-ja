@@ -23,7 +23,7 @@ import { cl, getMaxTabs, getServerTab, getStartupTabs, openInTab, settings, shou
 const mentionContextMenuPatch: NavContextMenuPatchCallback = (children, { channel, messageId }: { channel: Channel, messageId?: string; }) => {
     const menuItem = (
         <Menu.MenuItem
-            label="Open in New Tab"
+            label="新しいタブで開く"
             id="open-link-in-tab"
             icon={LinkIcon}
             leadingAccessory={{ type: "icon", icon: LinkIcon }}
@@ -41,7 +41,7 @@ const mentionContextMenuPatch: NavContextMenuPatchCallback = (children, { channe
 
 export default definePlugin({
     name: "ChannelTabs",
-    description: "Adds bookmarks, compact tabs and more options to Discord's channel tabs",
+    description: "Discordのチャンネルタブにブックマーク、コンパクトタブ、その他のオプションを追加します",
     tags: ["Appearance", "Customisation", "Organisation", "Servers"],
     authors: [Devs.TheSun, Devs.TheKodeToad, EquicordDevs.keifufu, Devs.Nickyux, EquicordDevs.DiabeloDEV, EquicordDevs.justjxke, EquicordDevs.keircn],
     dependencies: ["ContextMenuAPI", "ConcatenatedModules"],

@@ -25,14 +25,14 @@ function createPinMenuItem(channelId: string) {
     return (
         <Menu.MenuItem
             id="vc-pin-dm"
-            label="Pin DMs"
+            label="DMをピン留め"
         >
 
             {!category && (
                 <>
                     <Menu.MenuItem
                         id="vc-add-category"
-                        label="Add Category"
+                        label="カテゴリーを追加"
                         color="brand"
                         action={() => openCategoryModal(null, channelId)}
                     />
@@ -55,7 +55,7 @@ function createPinMenuItem(channelId: string) {
                 <>
                     <Menu.MenuItem
                         id="vc-unpin-dm"
-                        label="Unpin DM"
+                        label="DMのピン留めを解除"
                         color="danger"
                         action={() => removeChannelFromCategory(channelId)}
                     />
@@ -64,7 +64,7 @@ function createPinMenuItem(channelId: string) {
                         previous && (
                             <Menu.MenuItem
                                 id="move-up"
-                                label="Move Up"
+                                label="上へ移動"
                                 action={() => moveChannel(category, channelId, previous)}
                             />
                         )
@@ -74,7 +74,7 @@ function createPinMenuItem(channelId: string) {
                         next && (
                             <Menu.MenuItem
                                 id="move-down"
-                                label="Move Down"
+                                label="下へ移動"
                                 action={() => moveChannel(category, channelId, next)}
                             />
                         )

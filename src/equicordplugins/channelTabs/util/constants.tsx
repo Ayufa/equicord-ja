@@ -32,16 +32,16 @@ export const bookmarkFolderColors = {
 export const settings = definePluginSettings({
     onStartup: {
         type: OptionType.SELECT,
-        description: "On startup",
+        description: "起動時",
         options: [{
-            label: "Start with a single tab",
+            label: "1つのタブで開始",
             value: "nothing"
         }, {
-            label: "Remember tabs from last session",
+            label: "前回セッションのタブを復元",
             value: "remember",
             default: true
         }, {
-            label: "Open on a specific set of tabs",
+            label: "特定のタブセットを開く",
             value: "preset"
         }],
     },
@@ -52,105 +52,105 @@ export const settings = definePluginSettings({
     },
     bookmarks: {
         type: OptionType.CUSTOM,
-        description: "Saved bookmarks per account",
+        description: "アカウントごとに保存されたブックマーク",
         default: {} as Record<string, Bookmarks>,
         hidden: true
     },
     showBookmarks: {
-        description: "Show the bookmarks button in the header bar",
+        description: "ヘッダーバーにブックマークボタンを表示",
         type: OptionType.BOOLEAN,
         default: true
     },
     bookmarksOpenInNewTab: {
         type: OptionType.BOOLEAN,
-        description: "Open bookmarks in their own tab instead of replacing the current one",
+        description: "現在のタブを置き換えず、ブックマークを専用のタブで開く",
         default: true
     },
     bookmarkNotificationDot: {
-        description: "Show notification dot for bookmarks",
+        description: "ブックマークに通知ドットを表示",
         type: OptionType.BOOLEAN,
         default: true
     },
     persistUnreadCountFallback: {
-        description: "Persist unread badge fallbacks across reloads for tabs and bookmarks",
+        description: "タブとブックマークの未読バッジフォールバックを再読み込み後も保持",
         type: OptionType.BOOLEAN,
         default: true
     },
     showStatusIndicators: {
-        description: "Show status indicators for DM's",
+        description: "DMのステータスインジケーターを表示",
         type: OptionType.BOOLEAN,
         default: true
     },
     tabWidthScale: {
         type: OptionType.SLIDER,
-        description: "Tab width (percentage)",
+        description: "タブ幅（パーセント）",
         markers: [50, 75, 100, 125, 150, 175, 200],
         default: 100,
         stickToMarkers: false
     },
     showTabNumbers: {
         type: OptionType.BOOLEAN,
-        description: "Show the number used by the jump to tab shortcut on each tab",
+        description: "各タブに、タブへジャンプするショートカットで使う数字を表示",
         default: false
     },
     tabNumberPosition: {
         type: OptionType.SELECT,
-        description: "Where to display the numbered badge on tabs",
+        description: "タブの番号バッジを表示する場所",
         options: [
-            { label: "Left side (before icon)", value: "left", default: true },
-            { label: "Right side (after content)", value: "right" }
+            { label: "左側（アイコンの前）", value: "left", default: true },
+            { label: "右側（コンテンツの後）", value: "right" }
         ]
     },
     openNewTabsInCompactMode: {
         type: OptionType.BOOLEAN,
-        description: "Open all newly created tabs in compact mode by default",
+        description: "新しく作成するタブをデフォルトでコンパクトモードで開く",
         default: false
     },
     compactAutoExpandSelected: {
         type: OptionType.BOOLEAN,
-        description: "Automatically expand compact tabs when selected to show the full channel name",
+        description: "選択時にコンパクトタブを自動で展開し、チャンネル名をすべて表示",
         default: true
     },
     compactAutoExpandOnHover: {
         type: OptionType.BOOLEAN,
-        description: "Automatically expand compact tabs on hover to show the full channel name",
+        description: "ホバー時にコンパクトタブを自動で展開し、チャンネル名をすべて表示",
         default: true
     },
     openInNewTabAutoSwitch: {
         type: OptionType.BOOLEAN,
-        description: "Automatically switch to new tabs opened from 'Open in New Tab' context menu",
+        description: "「新しいタブで開く」コンテキストメニューから開いたタブへ自動で切り替え",
         default: true
     },
     switchToExistingTab: {
         type: OptionType.BOOLEAN,
-        description: "Switch to tab if it already exists for the channel you're navigating to",
+        description: "移動先チャンネルのタブが既にある場合はそのタブに切り替え",
         default: false
     },
     createNewTabIfNotExists: {
         type: OptionType.BOOLEAN,
-        description: "Create a new tab if one doesn't exist for the channel you're navigating to",
+        description: "移動先チャンネルのタブがない場合は新しいタブを作成",
         default: false
     },
     enableRapidNavigation: {
         type: OptionType.BOOLEAN,
-        description: "Replace the current tab instead of creating new ones when quickly navigating between channels",
+        description: "チャンネル間をすばやく移動すると、新しいタブを作らず現在のタブを置き換える",
         default: false
     },
     rapidNavigationThreshold: {
         type: OptionType.SLIDER,
-        description: "Time window (in seconds) for rapid navigation",
+        description: "高速ナビゲーションの時間枠（秒）",
         markers: [1, 2, 3, 5, 10, 20, 30, 40, 50, 60],
         default: 3,
         stickToMarkers: false
     },
     oneTabPerServer: {
         type: OptionType.BOOLEAN,
-        description: "Limit to one tab per server, so opening a new channel in that server will use the existing tab",
+        description: "サーバーごとにタブを1つまでに制限し、そのサーバーのチャンネルを開くときは既存のタブを使う",
         default: false
     },
     maxOpenTabs: {
         type: OptionType.SLIDER,
-        description: "Maximum number of open tabs (0 = unlimited)",
+        description: "開けるタブの最大数（0 = 無制限）",
         markers: makeRange(0, 20, 1),
         default: 0,
         stickToMarkers: true

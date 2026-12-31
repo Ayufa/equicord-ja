@@ -33,9 +33,9 @@ type GameRule = "set" | "block";
 type GameRules = Record<string, { name: string; rule: GameRule; }>;
 
 const ruleOptions = [
-    { label: "Default", value: "default" },
-    { label: "Set status", value: "set" },
-    { label: "Block changes", value: "block" }
+    { label: "デフォルト", value: "default" },
+    { label: "ステータスを設定", value: "set" },
+    { label: "変更をブロック", value: "block" }
 ];
 
 function sameStatus(a: StatusSettings, b: StatusSettings) {
@@ -184,10 +184,10 @@ function GameList() {
     return (
         <Flex flexDirection="column" gap="12px">
             <div>
-                <Paragraph>By default, your status is changed for all games.</Paragraph>
+                <Paragraph>デフォルトでは、すべてのゲームでステータスが変更されます。</Paragraph>
                 <UnorderedList>
-                    <li>If you set a game to "Set status", only games set to "Set status" will change your status.</li>
-                    <li>If you set a game to "Block changes", your status will not be changed while that game is running.</li>
+                    <li>ゲームを「ステータスを設定」にすると、「ステータスを設定」にしたゲームだけがステータスを変更します。</li>
+                    <li>ゲームを「変更をブロック」にすると、そのゲームの実行中はステータスが変更されません。</li>
                 </UnorderedList>
             </div>
 
@@ -195,7 +195,7 @@ function GameList() {
                 <TextInput
                     value={search}
                     onChange={setSearch}
-                    placeholder="Search registered games..."
+                    placeholder="登録済みゲームを検索..."
                     autoFocus={false}
                 />
                 <Button
@@ -203,13 +203,13 @@ function GameList() {
                     disabled={!Object.keys(gameRules).length}
                     onClick={() => settings.store.gameRules = {}}
                 >
-                    Reset all
+                    すべてリセット
                 </Button>
             </Flex>
 
             {!filteredGames.length ? (
                 <Paragraph>
-                    {query ? `No games match "${search}"` : "Launch a game or add one to Registered Games to see it here."}
+                    {query ? `「${search}」に一致するゲームはありません` : "ゲームを起動するか、登録済みゲームに追加するとここに表示されます"}
                 </Paragraph>
             ) : (
                 <div className={cl("games")}>
@@ -228,7 +228,7 @@ function GameList() {
                                 <div>
                                     <Paragraph className={cl("game-name")} title={name}>{name}</Paragraph>
                                     {!registered && (
-                                        <Paragraph size="xs">Not registered. Choose "Default" to remove this rule.</Paragraph>
+                                        <Paragraph size="xs">未登録です。このルールを削除するには「デフォルト」を選択してください。</Paragraph>
                                     )}
                                 </div>
                             </div>
@@ -243,24 +243,24 @@ function GameList() {
 const settings = definePluginSettings({
     statusToSet: {
         type: OptionType.SELECT,
-        description: "Status to set while playing a game",
+        description: "ゲームプレイ中に設定するステータス",
         onChange: recheckRunningGames,
         options: [
             {
-                label: "Online",
+                label: "オンライン",
                 value: "online",
             },
             {
-                label: "Idle",
+                label: "退席中",
                 value: "idle",
             },
             {
-                label: "Do Not Disturb",
+                label: "取り込み中",
                 value: "dnd",
                 default: true
             },
             {
-                label: "Invisible",
+                label: "オンライン状態を隠す",
                 value: "invisible",
             }
         ] as const
@@ -270,7 +270,7 @@ const settings = definePluginSettings({
         default: {} as GameRules,
         component: () => (
             <ExpandableSection renderContent={GameList}>
-                <Paragraph weight="medium" size="md">Game rules</Paragraph>
+                <Paragraph weight="medium" size="md">ゲームルール</Paragraph>
             </ExpandableSection>
         ),
         onChange: recheckRunningGames
@@ -279,8 +279,8 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "AutoDNDWhilePlaying",
-    description: "Automatically updates your online status when launching games",
-    tags: ["Activity", "Utility"],
+    description: "ゲームを起動したときにオンラインステータス（オンライン、退席中、取り込み中）を自動で更新します",
+    tags: ["アクティビティ", "Utility"],
     authors: [Devs.thororen, Devs.Guliveer],
     settings,
 

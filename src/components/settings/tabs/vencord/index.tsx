@@ -84,8 +84,8 @@ function Switches() {
         },
         IS_DISCORD_DESKTOP && {
             key: "blockPhoenix",
-            title: "Block Discord Phoenix",
-            description: "Stop Discord from switching to Phoenix, which isn't supported by Equicord",
+            title: "Discord Phoenixをブロック",
+            description: "Equicordが対応していないPhoenixへDiscordが切り替わるのを防ぎます",
             restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
