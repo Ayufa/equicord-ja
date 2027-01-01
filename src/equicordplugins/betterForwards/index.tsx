@@ -49,7 +49,7 @@ export const ForwardOptionsContext = proxyLazyWebpack(() =>
 
 let ignore = false;
 const getId = ({ id, type }: { id: string; type: string; }) => {
-    if (type !== "ユーザー") return id;
+    if (type !== "user") return id;
     return (
         ChannelStore.getDMFromUserId(id) ??
         (ChannelActionCreators.getOrEnsurePrivateChannel(id) as Promise<string | void>)

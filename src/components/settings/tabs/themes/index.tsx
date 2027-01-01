@@ -208,7 +208,7 @@ function ThemesTab({ query = "" }: { query?: string; }) {
         useEffect(() => {
             const onDragOver = (e: DragEvent) => {
                 if (!e.dataTransfer?.items.length) return;
-                if (!Array.from(e.dataTransfer.items).some(item => item.kind === "ファイル" && item.getAsFile()?.name.endsWith(".css")))
+                if (!Array.from(e.dataTransfer.items).some(item => item.kind === "file" && item.getAsFile()?.name.endsWith(".css")))
                     return;
 
                 e.preventDefault();

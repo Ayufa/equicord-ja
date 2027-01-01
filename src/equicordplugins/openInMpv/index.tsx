@@ -147,7 +147,7 @@ export default definePlugin({
 
     addButton(props: ToolbarProps, buttons: ReactNode[]) {
         const { mimeType, downloadURL, isVisualMediaType } = props;
-        if (getDiscordMediaUrl(downloadURL) && isVisualMediaType && (mimeType[0] === "動画" || isVideoUrl(downloadURL)))
+        if (getDiscordMediaUrl(downloadURL) && isVisualMediaType && (mimeType[0] === "video" || isVideoUrl(downloadURL)))
             buttons.unshift(<OpenButton key="open-in-mpv" {...props} />);
     },
 

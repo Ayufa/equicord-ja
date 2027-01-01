@@ -287,7 +287,7 @@ function validTemplate(value: string) {
             (!!prefix && !symbolPattern.test(prefix)) ||
             (!!suffix && !symbolPattern.test(suffix)) ||
             targetProcessedNames.length > 5 ||
-            targetProcessedNames.some(name => !["custom", "friend", "nick", "display", "ユーザー"].includes(name.trim()))
+            targetProcessedNames.some(name => !["custom", "friend", "nick", "display", "user"].includes(name.trim()))
         );
     });
 
@@ -858,16 +858,16 @@ function renderUsername(
 
     if (removeDuplicates) {
         // Remove duplicates from back to front. Prioritize the earlier name, unless it's the username and there's more than one unique option, then prioritize it.
-        fifth && fourth && fifth.name.toLowerCase() === fourth.name.toLowerCase() ? fifth.type === "ユーザー" && prioritizeUsername ? fourth = null : fifth = null : null;
-        fifth && third && fifth.name.toLowerCase() === third.name.toLowerCase() ? fifth.type === "ユーザー" && prioritizeUsername ? third = null : fifth = null : null;
-        fifth && second && fifth.name.toLowerCase() === second.name.toLowerCase() ? fifth.type === "ユーザー" && prioritizeUsername ? second = null : fifth = null : null;
-        fifth && first && fifth.name.toLowerCase() === first.name.toLowerCase() ? fifth.type === "ユーザー" && prioritizeUsername ? first = null : fifth = null : null;
-        fourth && third && fourth.name.toLowerCase() === third.name.toLowerCase() ? fourth.type === "ユーザー" && prioritizeUsername ? third = null : fourth = null : null;
-        fourth && second && fourth.name.toLowerCase() === second.name.toLowerCase() ? fourth.type === "ユーザー" && prioritizeUsername ? second = null : fourth = null : null;
-        fourth && first && fourth.name.toLowerCase() === first.name.toLowerCase() ? fourth.type === "ユーザー" && prioritizeUsername ? first = null : fourth = null : null;
-        third && second && third.name.toLowerCase() === second.name.toLowerCase() ? third.type === "ユーザー" && prioritizeUsername ? second = null : third = null : null;
-        third && first && third.name.toLowerCase() === first.name.toLowerCase() ? third.type === "ユーザー" && prioritizeUsername ? first = null : third = null : null;
-        second && first && second.name.toLowerCase() === first.name.toLowerCase() ? second.type === "ユーザー" && prioritizeUsername ? first = null : second = null : null;
+        fifth && fourth && fifth.name.toLowerCase() === fourth.name.toLowerCase() ? fifth.type === "user" && prioritizeUsername ? fourth = null : fifth = null : null;
+        fifth && third && fifth.name.toLowerCase() === third.name.toLowerCase() ? fifth.type === "user" && prioritizeUsername ? third = null : fifth = null : null;
+        fifth && second && fifth.name.toLowerCase() === second.name.toLowerCase() ? fifth.type === "user" && prioritizeUsername ? second = null : fifth = null : null;
+        fifth && first && fifth.name.toLowerCase() === first.name.toLowerCase() ? fifth.type === "user" && prioritizeUsername ? first = null : fifth = null : null;
+        fourth && third && fourth.name.toLowerCase() === third.name.toLowerCase() ? fourth.type === "user" && prioritizeUsername ? third = null : fourth = null : null;
+        fourth && second && fourth.name.toLowerCase() === second.name.toLowerCase() ? fourth.type === "user" && prioritizeUsername ? second = null : fourth = null : null;
+        fourth && first && fourth.name.toLowerCase() === first.name.toLowerCase() ? fourth.type === "user" && prioritizeUsername ? first = null : fourth = null : null;
+        third && second && third.name.toLowerCase() === second.name.toLowerCase() ? third.type === "user" && prioritizeUsername ? second = null : third = null : null;
+        third && first && third.name.toLowerCase() === first.name.toLowerCase() ? third.type === "user" && prioritizeUsername ? first = null : third = null : null;
+        second && first && second.name.toLowerCase() === first.name.toLowerCase() ? second.type === "user" && prioritizeUsername ? first = null : second = null : null;
     }
 
     const remainingNames = [first, second, third, fourth, fifth].filter(Boolean);
