@@ -8,6 +8,7 @@ import { playAudio } from "@api/AudioPlayer";
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { popNotice, showNotice } from "@api/Notices";
 import { definePluginSettings } from "@api/Settings";
+import { ClockIcon } from "@components/Icons";
 import { Devs, EquicordDevs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import type { Channel } from "@vencord/discord-types";
@@ -21,12 +22,12 @@ const NOTIFICATION_AUDIO_URL = "https://raw.githubusercontent.com/Equicord/Equib
 const settings = definePluginSettings({
     autoJoin: {
         type: OptionType.BOOLEAN,
-        description: "通知を表示せず、すぐにチャンネルに参加します。",
+        description: "Join the channel immediately instead of showing a notice.",
         default: false,
     },
     notificationSound: {
         type: OptionType.BOOLEAN,
-        description: "空き枠が出たときに音を鳴らします。",
+        description: "Play a sound when a slot becomes available.",
         default: true,
     },
 });
@@ -41,7 +42,9 @@ const ChannelContext: NavContextMenuPatchCallback = (children, { channel }) => {
     children.splice(-1, 0,
         <Menu.MenuItem
             id="vc-wait-for-slot"
-            label={isWaiting ? "キューを離れる" : "キューに参加"}
+            label={isWaiting ? "Leave Queue" : "Join Queue"}
+            icon={ClockIcon}
+            leadingAccessory={{ type: "icon", icon: ClockIcon }}
             action={() => { waitingChannelId = isWaiting ? null : channel.id; }}
         />
     );
@@ -53,7 +56,7 @@ function promptVoiceChannel(channel: Channel | null | undefined): boolean {
     if (Object.keys(VoiceStateStore.getVoiceStatesForChannel(channel.id)).length < channel.userLimit) return false;
     if (waitingChannelId === channel.id) return true;
 
-    showNotice(`ボイスチャンネル ${channel.name} は満員です。空きを待ちますか？`, "待つ", () => {
+    showNotice(`Voice channel ${channel.name} is full. Wait for a slot?`, "Wait", () => {
         popNotice();
         waitingChannelId = channel.id;
     });
@@ -63,7 +66,7 @@ function promptVoiceChannel(channel: Channel | null | undefined): boolean {
 
 export default definePlugin({
     name: "WaitForSlot",
-    description: "満員のボイスチャンネルに空きが出たら自動で参加します。",
+    description: "Automatically join a full voice channel when a slot opens.",
     tags: ["Servers", "Utility", "Voice"],
     authors: [EquicordDevs.omaw, Devs.prism],
     settings,
@@ -99,7 +102,7 @@ export default definePlugin({
                 if (settings.store.autoJoin) {
                     ChannelActions.selectVoiceChannel(channelId);
                 } else {
-                    showNotice(`#${channel.name} で誰かが退出し、空きができました！`, "参加", () => {
+                    showNotice(`Hey, someone just left #${channel.name} and there's a spot for you now!`, "Join", () => {
                         popNotice();
                         ChannelActions.selectVoiceChannel(channelId);
                     });

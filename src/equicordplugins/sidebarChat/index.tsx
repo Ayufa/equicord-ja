@@ -7,6 +7,7 @@
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { HeaderBarButton } from "@api/HeaderBar";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { WindowTopOutlineIcon } from "@components/Icons";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { getCurrentChannel } from "@utils/discord";
@@ -88,7 +89,7 @@ const requireForumView = extractAndLoadChunksLazy(
 );
 
 function getChannelTitle(channel: Channel | null | undefined) {
-    if (!channel) return "チャット";
+    if (!channel) return "Chat";
 
     if (channel.isPrivate()) {
         const recipientId = channel.getRecipientId?.();
@@ -102,7 +103,7 @@ function getChannelTitle(channel: Channel | null | undefined) {
         return channel.name || "DM";
     }
 
-    return channel.name || "チャット";
+    return channel.name || "Chat";
 }
 
 function canOpenPopout(channel: Channel) {
@@ -119,7 +120,7 @@ function getMainChatChannelId() {
 }
 
 function getPopoutMenuLabel(channelId: string) {
-    return isPopoutWindowOpen(channelId) ? "ポップアウトチャットを閉じる" : "ポップアウトチャット";
+    return isPopoutWindowOpen(channelId) ? "Close popout chat" : "Popout chat";
 }
 
 let restorePersistedPopoutsInterval: number | null = null;
@@ -246,7 +247,9 @@ const createSidebarChatContextMenuItem = (id: string, guildId: string | null) =>
     return (
         <Menu.MenuItem
             id={`vc-sidebar-chat-${id}`}
-            label={"サイドバーチャットを開く"}
+            label={"Open Sidebar Chat"}
+            icon={WindowTopOutlineIcon}
+            leadingAccessory={{ type: "icon", icon: WindowTopOutlineIcon }}
             action={() => {
                 FluxDispatcher.dispatch({
                     // @ts-ignore
@@ -264,6 +267,8 @@ const createPopoutChatContextMenuItem = (id: string, label: string, action: () =
         <Menu.MenuItem
             id={`vc-sidebar-chat-popout-${id}`}
             label={label}
+            icon={WindowLaunchIcon}
+            leadingAccessory={{ type: "icon", icon: WindowLaunchIcon }}
             action={() => {
                 void action();
             }}
@@ -283,7 +288,7 @@ const UserContextPatch: NavContextMenuPatchCallback = (children, args: { user: U
     children.push(createSidebarChatContextMenuItem(args.user.id, null));
     children.push(createPopoutChatContextMenuItem(
         args.user.id,
-        isOpen ? "ポップアウトチャットを閉じる" : "ポップアウトチャット",
+        isOpen ? "Close popout chat" : "Popout chat",
         () => {
             if (channelId && isOpen) {
                 closePopout(channelId);
@@ -313,7 +318,7 @@ const ChannelContextPatch: NavContextMenuPatchCallback = (children, args: { chan
 export default definePlugin({
     name: "SidebarChat",
     authors: [Devs.Joona, EquicordDevs.justjxke],
-    description: "チャンネルやDMをサイドバーまたはポップアウトとして開きます。",
+    description: "Open a channel or DM as a sidebar or a popout.",
     tags: ["Appearance", "Chat", "Servers"],
     dependencies: ["HeaderBarAPI"],
     patches: [
@@ -356,7 +361,7 @@ export default definePlugin({
     },
 
     toolboxActions: {
-        "前のチャットを開く"() {
+        "Open Previous Chat"() {
             FluxDispatcher.dispatch({
                 // @ts-ignore
                 type: "VC_SIDEBAR_CHAT_PREVIOUS",
@@ -515,15 +520,15 @@ const Header = ({ guild, channel }: { guild: Guild; channel: Channel; }) => {
         <HeaderBar
             toolbar={
                 <>
-                    <HeaderBarButton icon={ArrowsLeftRightIcon} tooltip="チャンネルを切り替え" onClick={switchChannels} />
+                    <HeaderBarButton icon={ArrowsLeftRightIcon} tooltip="Switch channels" onClick={switchChannels} />
                     <HeaderBarButton
                         key={`${channel.id}-${isPopoutOpen ? "open" : "closed"}`}
                         icon={isPopoutOpen ? XSmallIcon : WindowLaunchIcon}
-                        tooltip={isPopoutOpen ? "ポップアウトチャットを閉じる" : "ポップアウトチャット"}
+                        tooltip={isPopoutOpen ? "Close popout chat" : "Popout chat"}
                         selected={isPopoutOpen}
                         onClick={openPopoutClick}
                     />
-                    <HeaderBarButton icon={XSmallIcon} tooltip="サイドバーチャットを閉じる" onClick={closeSidebar} />
+                    <HeaderBarButton icon={XSmallIcon} tooltip="Close Sidebar Chat" onClick={closeSidebar} />
                 </>
             }
         >
@@ -589,8 +594,8 @@ function PopoutHeaderButton() {
         <HeaderBarButton
             key={`${channel.id}-${isOpen ? "open" : "closed"}`}
             icon={isOpen ? XSmallIcon : WindowLaunchIcon}
-            tooltip={isOpen ? "ポップアウトチャットを閉じる" : `${label} のポップアウトチャット`}
-            aria-label="ポップアウトチャット"
+            tooltip={isOpen ? "Close popout chat" : `Popout chat for ${label}`}
+            aria-label="Popout chat"
             selected={isOpen}
             onClick={() => openPopout(channel.id)}
         />

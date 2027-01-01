@@ -8,7 +8,7 @@ import "./styles.css";
 
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { PinIcon } from "@components/Icons";
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, PencilIcon, PinIcon, TrashIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
 import { makeLazy } from "@utils/lazy";
 import { classes } from "@utils/misc";
@@ -61,11 +61,13 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
             navId="vc-pindms-header-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
             color="danger"
-            aria-label="DMピン留めカテゴリー メニュー"
+            aria-label="Pin DMs Category Menu"
         >
             <Menu.MenuItem
                 id="vc-pindms-edit-category"
-                label="カテゴリーを編集"
+                label="Edit Category"
+                icon={PencilIcon}
+                leadingAccessory={{ type: "icon", icon: PencilIcon }}
                 action={() => openCategoryModal(category.id, null)}
             />
 
@@ -75,14 +77,18 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
                         {
                             canMoveCategoryInDirection(category.id, -1) && <Menu.MenuItem
                                 id="vc-pindms-move-category-up"
-                                label="上へ移動"
+                                label="Move Up"
+                                icon={ChevronSmallUpIcon}
+                                leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
                                 action={() => moveCategory(category.id, -1)}
                             />
                         }
                         {
                             canMoveCategoryInDirection(category.id, 1) && <Menu.MenuItem
                                 id="vc-pindms-move-category-down"
-                                label="下へ移動"
+                                label="Move Down"
+                                icon={ChevronSmallDownIcon}
+                                leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
                                 action={() => moveCategory(category.id, 1)}
                             />
                         }
@@ -95,7 +101,9 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
             <Menu.MenuItem
                 id="vc-pindms-delete-category"
                 color="danger"
-                label="カテゴリーを削除"
+                label="Delete Category"
+                icon={TrashIcon}
+                leadingAccessory={{ type: "icon", icon: TrashIcon }}
                 action={() => removeCategory(category.id)}
             />
 
@@ -113,29 +121,29 @@ export const enum PinOrder {
 export const settings = definePluginSettings({
     pinOrder: {
         type: OptionType.SELECT,
-        description: "ピン留めした DM をどの順序で表示しますか？",
+        description: "Which order should pinned DMs be displayed in?",
         options: [
-            { label: "最新のメッセージ", value: PinOrder.LastMessage, default: true },
-            { label: "カスタム（チャンネルを右クリックして並べ替え）", value: PinOrder.Custom }
+            { label: "Most recent message", value: PinOrder.LastMessage, default: true },
+            { label: "Custom (right click channels to reorder)", value: PinOrder.Custom }
         ],
         onChange: () => FluxDispatcher.dispatch({ type: "FRIENDS_LIST_TEAR_DOWN" })
     },
     canCollapseDmSection: {
         type: OptionType.BOOLEAN,
-        displayName: "DMセクションを折りたたみ可能にする",
-        description: "カテゴリなし DM セクションを折りたたみ可能にします",
+        displayName: "Can Collapse DM Section",
+        description: "Allow uncategorised DMs section to be collapsable",
         default: false
     },
     dmSectionCollapsed: {
         type: OptionType.BOOLEAN,
-        displayName: "DMセクションを折りたたむ",
-        description: "DM セクションを折りたたみます",
+        displayName: "DM Section Collapsed",
+        description: "Collapse DM section",
         default: false,
         hidden: true
     },
     friendsSidebarGroupDms: {
         type: OptionType.BOOLEAN,
-        description: "フレンドサイドバーにピン留めしたグループ DM を表示します。",
+        description: "Show pinned group DMs in the friends sidebar.",
         default: true,
         onChange: () => FluxDispatcher.dispatch({ type: "FRIENDS_LIST_TEAR_DOWN" })
     },
@@ -149,9 +157,10 @@ export const settings = definePluginSettings({
 
 export default definePlugin({
     name: "PinDMs",
-    description: "DMリストの上部にプライベートチャンネルをピン留めできるようにします。ピン留め／解除や並び替えは、DMを右クリックしてください",
+    description: "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
     tags: ["Friends", "Organisation"],
     authors: [Devs.Ven, Devs.Aria],
+    isModified: true,
     settings,
     contextMenus,
 

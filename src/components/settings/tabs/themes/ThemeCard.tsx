@@ -6,7 +6,7 @@
 
 import type { ThemeActivationMode } from "@api/Settings";
 import { Flex } from "@components/Flex";
-import { CogWheel, DeleteIcon, FolderIcon, PinIcon } from "@components/Icons";
+import { CogWheel, DeleteIcon, FolderIcon, PinIcon, WebsiteIcon } from "@components/Icons";
 import { Link } from "@components/Link";
 import { OnlineThemeCard } from "@components/settings/OnlineThemeCard";
 import { UserThemeHeader } from "@main/themes";
@@ -16,7 +16,6 @@ import { findComponentByCodeLazy } from "@webpack";
 import { Menu, React, showToast, Tooltip, useState } from "@webpack/common";
 import { ContextMenuApi } from "@webpack/common/menu";
 
-const HomeIcon = findComponentByCodeLazy("m2.4 8.4 8.38-6.46a2");
 const RefreshIcon = findComponentByCodeLazy("M21 2a1 1 0 0 1 1 1v6");
 const LinkIcon = findComponentByCodeLazy("M16.32 14.72a1 1 0 0 1 0-1.41l2.51-2.51");
 const DiscordIcon = findComponentByCodeLazy("1.6 5.64-2.87");
@@ -25,13 +24,13 @@ const DownloadIcon = findComponentByCodeLazy("1.42l3.3 3.3V3a1");
 const cl = classNameFactory("vc-settings-theme-");
 
 const themeActivationModeOptions: { value: ThemeActivationMode; label: string; }[] = [
-    { value: "always", label: "常時オン" },
-    { value: "light", label: "ライトモードのみ" },
-    { value: "dark", label: "ダークモードのみ" }
+    { value: "always", label: "Always on" },
+    { value: "light", label: "Light only" },
+    { value: "dark", label: "Dark only" }
 ];
 
 export function getThemeActivationModeLabel(mode: ThemeActivationMode) {
-    return themeActivationModeOptions.find(option => option.value === mode)?.label ?? "常時オン";
+    return themeActivationModeOptions.find(option => option.value === mode)?.label ?? "Always on";
 }
 
 export function ThemeActivationMenu({ themeId, activationMode, onActivationModeChange, children }: {
@@ -45,7 +44,12 @@ export function ThemeActivationMenu({ themeId, activationMode, onActivationModeC
     return (
         <Menu.Menu navId={`theme-card-menu-${themeId}`} onClose={ContextMenuApi.closeContextMenu}>
             {onActivationModeChange && (
-                <Menu.MenuItem id={`theme-activation-${themeId}`} label="テーマの有効化">
+                <Menu.MenuItem
+                    id={`theme-activation-${themeId}`}
+                    label="Theme activation"
+                    icon={CogWheel}
+                    leadingAccessory={{ type: "icon", icon: CogWheel }}
+                >
                     {themeActivationModeOptions.map(option => (
                         <Menu.MenuRadioItem
                             key={option.value}
@@ -115,27 +119,30 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                 {onPin && (
                     <Menu.MenuItem
                         id="pin-theme"
-                        label={isPinned ? "ピン留めを外す" : "ピン留め"}
+                        label={isPinned ? "Unpin" : "Pin"}
                         icon={PinIcon}
+                        leadingAccessory={{ type: "icon", icon: PinIcon }}
                         action={onPin}
                     />
                 )}
                 {theme.website && (
                     <Menu.MenuItem
                         id="open-website"
-                        label="Web サイトを開く"
-                        icon={HomeIcon}
+                        label="Open Website"
+                        icon={WebsiteIcon}
+                        leadingAccessory={{ type: "icon", icon: WebsiteIcon }}
                         action={() => window.open(theme.website, "_blank")}
                     />
                 )}
                 {theme.invite && (
                     <Menu.MenuItem
                         id="join-discord"
-                        label="Discord に参加"
+                        label="Join Discord"
                         icon={DiscordIcon}
+                        leadingAccessory={{ type: "icon", icon: DiscordIcon }}
                         action={() => {
                             openInviteModal(theme.invite!).catch(() =>
-                                showToast({ text: "招待が無効か期限切れです" })
+                                showToast({ text: "Invalid or expired invite" })
                             );
                         }}
                     />
@@ -143,32 +150,36 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                 {onCopyUrl && themeLink && (
                     <Menu.MenuItem
                         id="copy-url"
-                        label="URL をコピー"
+                        label="Copy URL"
                         icon={LinkIcon}
+                        leadingAccessory={{ type: "icon", icon: LinkIcon }}
                         action={onCopyUrl}
                     />
                 )}
                 {onDownload && (
                     <Menu.MenuItem
                         id="download-theme"
-                        label="ダウンロード"
+                        label="Download"
                         icon={DownloadIcon}
+                        leadingAccessory={{ type: "icon", icon: DownloadIcon }}
                         action={onDownload}
                     />
                 )}
                 {onOpenFolder && (
                     <Menu.MenuItem
                         id="open-folder"
-                        label="フォルダーで開く"
+                        label="Open in Folder"
                         icon={FolderIcon}
+                        leadingAccessory={{ type: "icon", icon: FolderIcon }}
                         action={onOpenFolder}
                     />
                 )}
                 {onRefresh && (
                     <Menu.MenuItem
                         id="refresh-theme"
-                        label="更新"
+                        label="Refresh"
                         icon={RefreshIcon}
+                        leadingAccessory={{ type: "icon", icon: RefreshIcon }}
                         action={onRefresh}
                     />
                 )}
@@ -177,9 +188,10 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                         <Menu.MenuSeparator />
                         <Menu.MenuItem
                             id="delete-theme"
-                            label="削除"
+                            label="Delete"
                             color="danger"
                             icon={DeleteIcon}
+                            leadingAccessory={{ type: "icon", icon: DeleteIcon }}
                             action={() => onDelete()}
                         />
                     </>
@@ -191,9 +203,9 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
     return (
         <OnlineThemeCard
             customName={theme.customName}
-            name={theme.name || theme.fileName || "不明なテーマ"}
-            description={theme.description || "説明がありません。"}
-            author={theme.author || "不明"}
+            name={theme.name || theme.fileName || "Unknown Theme"}
+            description={theme.description || "No description provided."}
+            author={theme.author || "Unknown"}
             enabled={enabled}
             setEnabled={onChange}
             disabled={disabled}
@@ -209,7 +221,7 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
             }
             footer={
                 <Flex flexDirection="row" gap="0.4em" alignItems="center">
-                    <Tooltip text={isLocal ? "ローカルテーマ" : "オンラインテーマ"}>
+                    <Tooltip text={isLocal ? "Local Theme" : "Online Theme"}>
                         {({ onMouseLeave, onMouseEnter }) => (
                             <div
                                 onMouseEnter={onMouseEnter}
@@ -221,7 +233,7 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                         )}
                     </Tooltip>
                     {isPinned && (
-                        <Tooltip text="ピン留め済み">
+                        <Tooltip text="Pinned">
                             {({ onMouseLeave, onMouseEnter }) => (
                                 <div
                                     onMouseEnter={onMouseEnter}
@@ -233,7 +245,7 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                             )}
                         </Tooltip>
                     )}
-                    {!!theme.website && <Link href={theme.website}>Web サイト</Link>}
+                    {!!theme.website && <Link href={theme.website}>Website</Link>}
                     {!!(theme.website && theme.invite) && (
                         <span style={{ color: "var(--text-muted)" }}>•</span>
                     )}
@@ -242,10 +254,10 @@ export function ThemeCard({ theme, enabled, onChange, onDelete, showDeleteButton
                             href={`https://discord.gg/${theme.invite}`}
                             onClick={async e => {
                                 e.preventDefault();
-                                theme.invite != null && openInviteModal(theme.invite).catch(() => showToast({ text: "招待が無効か期限切れです", variant: "critical" }));
+                                theme.invite != null && openInviteModal(theme.invite).catch(() => showToast({ text: "Invalid or expired invite", variant: "critical" }));
                             }}
                         >
-                            Discord サーバー
+                            Discord Server
                         </Link>
                     )}
                     {activationMode !== "always" && (

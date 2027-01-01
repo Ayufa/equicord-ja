@@ -7,7 +7,7 @@
 import "./VencordTab.css";
 
 import { openNotificationLogModal } from "@api/Notifications/notificationLog";
-import { useSettings } from "@api/Settings";
+import { type Settings, useSettings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
@@ -49,30 +49,15 @@ type KeysOfType<Object, Type> = {
     [K in keyof Object]: Object[K] extends Type ? K : never;
 }[keyof Object];
 
-function Switches() {
-    const settings = useSettings([
-        "useQuickCss",
-        "blockPhoenix",
-        "disableBackgroundOptimization",
-        "enableReactDevtools",
-        "mainWindowFrameless",
-        "frameless",
-        "nativeTitleBar",
-        "noRoundCorners",
-        "transparent",
-        "winCtrlQ",
-        "disableMinSize"
-    ]);
-    const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
-
-    const Switches = [
+export function getSwitches() {
+    return [
         {
             key: "useQuickCss",
             title: "カスタムCSSを有効にする",
             description: "設定した QuickCSS を適用します"
         },
         {
-            value: disableAnalytics,
+            value: NoTrack.settings.store.disableAnalytics,
             updateSetting(newValue) {
                 NoTrack.settings.store.disableAnalytics = newValue;
             },
@@ -141,6 +126,12 @@ function Switches() {
             description: "Discord を閉じるキーボードショートカットとして Ctrl+Q を追加します。Alt+F4 の代わりとして、すばやくアプリを閉じられます。",
             restartRequired: true,
         },
+        IS_DISCORD_DESKTOP && IS_WINDOWS && {
+            key: "minimizeOnClose",
+            title: "Minimize When Closing to Tray",
+            description: "Minimizes Discord instead of hiding it when you close it to the tray, which can lower background CPU usage. Discord will still show up in Alt+Tab.",
+            restartRequired: true
+        },
         !IS_WEB && {
             key: "enableReactDevtools",
             title: "React Developer Tools を有効にする",
@@ -148,7 +139,7 @@ function Switches() {
             restartRequired: true
         },
     ] satisfies Array<false | {
-        key: KeysOfType<typeof settings, boolean>;
+        key: KeysOfType<Settings, boolean>;
         reactKey?: string;
         title: string;
         description?: string;
@@ -157,8 +148,26 @@ function Switches() {
         updateSetting?(newValue: boolean): void;
         value?: boolean;
     }>;
+}
 
-    return Switches.map(setting => {
+function Switches() {
+    const settings = useSettings([
+        "useQuickCss",
+        "blockPhoenix",
+        "disableBackgroundOptimization",
+        "enableReactDevtools",
+        "mainWindowFrameless",
+        "frameless",
+        "nativeTitleBar",
+        "noRoundCorners",
+        "transparent",
+        "winCtrlQ",
+        "minimizeOnClose",
+        "disableMinSize"
+    ]);
+    NoTrack.settings.use(["disableAnalytics"]);
+
+    return getSwitches().map(setting => {
         if (!setting) {
             return null;
         }

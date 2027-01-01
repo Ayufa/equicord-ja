@@ -5,6 +5,7 @@
  */
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { CloudDownloadIcon } from "@components/Icons";
 import { Devs, EquicordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import type { Guild } from "@vencord/discord-types";
@@ -20,8 +21,20 @@ const Patch: NavContextMenuPatchCallback = (children, { guild }: { guild: Guild;
     if (group) {
         group.push(
             <>
-                <Menu.MenuItem id="emoji.download" label="絵文字をダウンロード" action={() => zipGuildAssets(guild, "emojis")}></Menu.MenuItem>
-                <Menu.MenuItem id="sticker.download" label="スタンプをダウンロード" action={() => zipGuildAssets(guild, "stickers")}></Menu.MenuItem>
+                <Menu.MenuItem
+                    id="emoji.download"
+                    label="Download Emojis"
+                    icon={CloudDownloadIcon}
+                    leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
+                    action={() => zipGuildAssets(guild, "emojis")}
+                ></Menu.MenuItem>
+                <Menu.MenuItem
+                    id="sticker.download"
+                    label="Download Stickers"
+                    icon={CloudDownloadIcon}
+                    leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
+                    action={() => zipGuildAssets(guild, "stickers")}
+                ></Menu.MenuItem>
             </>
         );
     }
@@ -96,7 +109,7 @@ async function zipGuildAssets(guild: Guild, type: "emojis" | "stickers") {
 
 export default definePlugin({
     name: "GuildPickerDumper",
-    description: "サーバーの絵文字とスタンプを一括抽出してダウンロードするコンテキストメニューを追加します。",
+    description: "Context menu to dump and download a server's emojis and stickers.",
     tags: ["Emotes", "Servers", "Utility"],
     authors: [EquicordDevs.Cortex, Devs.Samwich, EquicordDevs.Synth, Devs.thororen],
     contextMenus: {

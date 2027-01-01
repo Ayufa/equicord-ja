@@ -15,7 +15,7 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import { disableStyle, enableStyle } from "@api/Styles";
 import ErrorBoundary from "@components/ErrorBoundary";
-import { EyeIcon, HistoryIcon } from "@components/Icons";
+import { EyeIcon, EyeSlashIcon, HistoryIcon } from "@components/Icons";
 import { Devs, EQUIBOT_USER_ID, EquicordDevs, SUPPORT_CHANNEL_ID, VC_SUPPORT_CATEGORY_ID, VENBOT_USER_ID } from "@utils/constants";
 import { getIntlMessage } from "@utils/discord";
 import { Logger } from "@utils/Logger";
@@ -23,7 +23,7 @@ import { classes } from "@utils/misc";
 import definePlugin, { OptionType } from "@utils/types";
 import { Message, MessageAttachment } from "@vencord/discord-types";
 import { findCssClassesLazy } from "@webpack";
-import { AuthenticationStore, ChannelStore, FluxDispatcher, Menu, MessageStore, Parser, SelectedChannelStore, Timestamp, UserStore, useStateFromStores } from "@webpack/common";
+import { AuthenticationStore, ChannelStore, Clickable, FluxDispatcher, Menu, MessageStore, Parser, SelectedChannelStore, Timestamp, UserStore, useState, useStateFromStores } from "@webpack/common";
 
 import overlayStyle from "./deleteStyleOverlay.css?managed";
 import textStyle from "./deleteStyleText.css?managed";
@@ -139,7 +139,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
             <Menu.MenuItem
                 id={TOGGLE_DELETE_STYLE_ID}
                 key={TOGGLE_DELETE_STYLE_ID}
-                label="削除ハイライトの切り替え"
+                label="Toggle Deleted Highlight"
                 leadingAccessory={{ type: "icon", icon: EyeIcon }}
                 action={() => domElement.classList.toggle("messagelogger-deleted")}
             />,
@@ -154,7 +154,9 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
             <Menu.MenuItem
                 id={TOGGLE_DIFF_VIEW_ID}
                 key={TOGGLE_DIFF_VIEW_ID}
-                label={isDisabled ? "差分表示を有効化" : "差分表示を無効化"}
+                label={isDisabled ? "Enable Diff View" : "Disable Diff View"}
+                icon={isDisabled ? EyeIcon : EyeSlashIcon}
+                leadingAccessory={{ type: "icon", icon: isDisabled ? EyeIcon : EyeSlashIcon }}
                 color="danger"
                 action={() => {
                     if (isDisabled) disabledDiffMessages.delete(id);
@@ -172,9 +174,9 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
     let label;
 
     if (!isPluginEnabled("MessageLoggerEnhanced")) {
-        label = "メッセージ履歴を消去";
+        label = "Clear Message History";
     } else {
-        label = "メッセージを削除（一時的）";
+        label = "Remove Message (Temporary)";
     }
 
     children.push(
@@ -202,7 +204,9 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (
     group.push(
         <Menu.MenuItem
             id="vc-ml-clear-channel"
-            label="メッセージログを消去"
+            label="Clear Message Log"
+            icon={HistoryIcon}
+            leadingAccessory={{ type: "icon", icon: HistoryIcon }}
             color="danger"
             action={() => {
                 messages.forEach(msg => {
@@ -380,77 +384,82 @@ export function parseEditContent(content: string, message: Message, previousCont
 export const settings = definePluginSettings({
     deleteStyle: {
         type: OptionType.SELECT,
-        description: "削除されたメッセージのスタイル",
+        description: "The style of deleted messages",
         default: "text",
         options: [
-            { label: "赤いテキスト", value: "text", default: true },
-            { label: "赤いオーバーレイ", value: "overlay" },
+            { label: "Red text", value: "text", default: true },
+            { label: "Red overlay", value: "overlay" },
         ],
         onChange: () => addDeleteStyle(),
     },
     logDeletes: {
         type: OptionType.BOOLEAN,
-        description: "削除されたメッセージを記録するかどうか",
+        description: "Whether to log deleted messages",
         default: true,
     },
     collapseDeleted: {
         type: OptionType.BOOLEAN,
-        description: "ブロックされたメッセージのように、削除されたメッセージを折りたたむかどうか",
+        description: "Whether to collapse deleted messages, similar to blocked messages",
         default: false,
         restartNeeded: true,
     },
     logEdits: {
         type: OptionType.BOOLEAN,
-        description: "編集されたメッセージを記録するかどうか",
+        description: "Whether to log edited messages",
         default: true,
     },
     logDeletedAttachments: {
         type: OptionType.BOOLEAN,
-        description: "削除された添付ファイルを記録するかどうか",
+        description: "Whether to log deleted attachments",
         default: true,
         restartNeeded: true,
     },
     inlineEdits: {
         type: OptionType.BOOLEAN,
-        description: "編集履歴をメッセージ本文の一部として表示するかどうか",
+        description: "Whether to display edit history as part of message content",
         default: true,
+    },
+    collapseEdits: {
+        type: OptionType.BOOLEAN,
+        description: "Only show the latest edit of messages with multiple edits until expanded",
+        default: false,
     },
     ignoreBots: {
         type: OptionType.BOOLEAN,
-        description: "Bot のメッセージを無視するかどうか",
+        description: "Whether to ignore messages by bots",
         default: true,
     },
     ignoreSelf: {
         type: OptionType.BOOLEAN,
-        description: "自分のメッセージを無視するかどうか",
+        description: "Whether to ignore messages by yourself",
         default: false,
     },
     ignoreSelfEdits: {
         type: OptionType.BOOLEAN,
-        description: "自分の編集を無視するかどうか",
+        description: "Whether to ignore edits by yourself",
         default: false,
     },
     ignoreUsers: {
         type: OptionType.STRING,
-        description: "無視するユーザー ID のカンマ区切りリスト",
+        description: "Comma-separated list of user IDs to ignore",
         default: "",
         multiline: true,
     },
     ignoreChannels: {
         type: OptionType.STRING,
-        description: "無視するチャンネル ID のカンマ区切りリスト",
+        description: "Comma-separated list of channel IDs to ignore",
         default: "",
         multiline: true,
     },
     ignoreGuilds: {
         type: OptionType.STRING,
-        description: "無視するサーバー ID のカンマ区切りリスト",
+        description: "Comma-separated list of guild IDs to ignore",
         default: "",
         multiline: true,
     },
     showEditDiffs: {
         type: OptionType.BOOLEAN,
-        description: "編集前後のメッセージの視覚的な差分を表示します",
+        description: "Show visual differences between edited message versions",
         default: false,
         onChange: value => {
             if (!value && settings.store.separatedDiffs) {
@@ -460,7 +469,7 @@ export const settings = definePluginSettings({
     },
     separatedDiffs: {
         type: OptionType.BOOLEAN,
-        description: "読みやすい差分にするため、差分内の追加と削除を分けます",
+        description: "Separate addition and removals in diffs for a more readable differential",
         default: false,
     },
 }, {
@@ -478,7 +487,7 @@ export const settings = definePluginSettings({
 
 export default definePlugin({
     name: "MessageLogger",
-    description: "削除・編集されたメッセージを一時的に記録します。",
+    description: "Temporarily logs deleted and edited messages.",
     tags: ["Chat", "Utility"],
     authors: [Devs.rushii, Devs.Ven, Devs.AutumnVN, Devs.Nickyux, Devs.Kyuuhachi, Devs.sadan, EquicordDevs.justjxke, Devs.f3tch],
     dependencies: ["MessageUpdaterAPI"],
@@ -506,7 +515,7 @@ export default definePlugin({
                 return null;
 
             return {
-                label: "履歴を消去",
+                label: "Clear history",
                 icon: HistoryIcon,
                 onClick: () => {
                     const latest = MessageStore.getMessage(message.channel_id, message.id) as MLMessage | undefined;
@@ -535,7 +544,8 @@ export default definePlugin({
                     (oldMsg?.editedTimestamp?.valueOf?.() ?? 0) === (newMsg?.editedTimestamp?.valueOf?.() ?? 0),
             );
 
-            const { showEditDiffs, inlineEdits, separatedDiffs } = settings.use(["showEditDiffs", "inlineEdits", "separatedDiffs"]);
+            const { showEditDiffs, inlineEdits, separatedDiffs, collapseEdits } = settings.use(["showEditDiffs", "inlineEdits", "separatedDiffs", "collapseEdits"]);
+            const [expanded, setExpanded] = useState(false);
             const history = message.editHistory ?? [];
             const useAggregatedDiff = inlineEdits && showEditDiffs && separatedDiffs && history.length > 0
                 && !diffWouldBreakMarkdown(history[0].content, message.content);
@@ -605,7 +615,14 @@ export default definePlugin({
 
             return inlineEdits && (
                 <div key={disabledDiffMessages.has(messageId) ? `diff-off-${messageId}` : `diff-on-${messageId}`}>
+                    {collapseEdits && history.length > 1 && (
+                        <Clickable className="messagelogger-edits-toggle" onClick={() => setExpanded(!expanded)}>
+                            {expanded ? "Hide older edits" : `Show older edits (${history.length - 1})`}
+                        </Clickable>
+                    )}
                     {history.map((edit, idx) => {
+                        if (collapseEdits && !expanded && idx < history.length - 1) return null;
+
                         const nextContent = idx === history.length - 1
                             ? message.content
                             : history[idx + 1]?.content;
@@ -760,20 +777,20 @@ export default definePlugin({
             6,
             "count",
             {
-                "=0": ["削除されたメッセージはありません"],
+                "=0": ["No deleted messages"],
                 one: [
                     [
                         1,
                         "count"
                     ],
-                    "件の削除されたメッセージ"
+                    " deleted message"
                 ],
                 other: [
                     [
                         1,
                         "count"
                     ],
-                    "件の削除されたメッセージ"
+                    " deleted messages"
                 ]
             },
             0,

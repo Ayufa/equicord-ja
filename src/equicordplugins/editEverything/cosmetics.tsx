@@ -13,13 +13,13 @@ import { SelectedGuildStore, TextInput, useState } from "@webpack/common";
 import { CosmeticOverride, getDecorationUrl, logger, UserOverride } from "./data";
 import { CosmeticType, getShopProduct } from "./shop";
 
-const cl = classNameFactory("vc-editUsers-");
+const cl = classNameFactory("vc-editEverything-");
 
 const cosmeticTypes = [
-    { key: "decoration", label: "アバター装飾", type: CosmeticType.AvatarDecoration },
-    { key: "profileEffect", label: "プロフィール効果", type: CosmeticType.ProfileEffect },
-    { key: "nameplate", label: "ネームプレート", type: CosmeticType.Nameplate },
-    { key: "profileFrame", label: "プロフィールフレーム", type: CosmeticType.ProfileFrame },
+    { key: "decoration", label: "Avatar Decoration", type: CosmeticType.AvatarDecoration },
+    { key: "profileEffect", label: "Profile Effect", type: CosmeticType.ProfileEffect },
+    { key: "nameplate", label: "Nameplate", type: CosmeticType.Nameplate },
+    { key: "profileFrame", label: "Profile Frame", type: CosmeticType.ProfileFrame },
 ] as const;
 
 type Cosmetic = typeof cosmeticTypes[number]["key"];
@@ -171,7 +171,7 @@ function OverrideRow({ title, value, src, onReset, busy }: {
                 <Paragraph size="sm" className={cl("description")}>{name || sku || "Discord default"}</Paragraph>
                 {name && <Paragraph size="xs" className={cl("description")}>SKU {sku}</Paragraph>}
             </div>
-            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>リセット</Button>}
+            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>Reset</Button>}
         </div>
     );
 }
@@ -192,7 +192,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const sku = getShopSku(link.trim());
         if (!sku) {
-            onError("Discord ショップの共有リンクを貼るか、SKU ID を入力してください。");
+            onError("Paste a Discord Shop share link or enter a SKU ID.");
             return;
         }
 
@@ -200,7 +200,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const product = await getShopProduct(sku);
             if (!product) {
-                onError("そのショップアイテムを読み込めませんでした。");
+                onError("Could not load that shop item.");
                 return;
             }
 
@@ -224,13 +224,13 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             }
 
             if (!applied) {
-                onError("そのショップアイテムには対応するコスメティックがありません。");
+                onError("That shop item has no supported cosmetics.");
                 return;
             }
             setLink("");
         } catch (error) {
             logger.error("Could not load shop item", error);
-            onError("そのショップアイテムを読み込めませんでした。");
+            onError("Could not load that shop item.");
         } finally {
             onBusy(false);
         }
@@ -240,7 +240,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const id = userId.trim();
         if (!snowflake.test(id)) {
-            onError("Discord のユーザー ID を入力してください。");
+            onError("Enter a Discord user ID.");
             return;
         }
 
@@ -248,7 +248,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const cosmetics = await getProfileCosmetics(id);
             if (!Object.keys(cosmetics).length) {
-                onError("そのユーザーにはコピーできる装着中のコスメティックがありません。");
+                onError("That user has no equipped cosmetics to copy.");
                 return;
             }
 
@@ -261,7 +261,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             setUserId("");
         } catch (error) {
             logger.error("Could not copy profile cosmetics", error);
-            onError("そのユーザーのプロフィールを読み込めませんでした。");
+            onError("Could not load that user's profile.");
         } finally {
             onBusy(false);
         }
@@ -270,7 +270,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
     return (
         <>
             <section className={cl("section")}>
-                <Heading>コスメティックの上書き</Heading>
+                <Heading>Cosmetic Overrides</Heading>
                 <Card className={cl("cosmeticList")} defaultPadding={false}>
                     {cosmeticTypes.map(({ key, label }) => (
                         <OverrideRow
@@ -285,20 +285,21 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
                 </Card>
             </section>
 
-            <section className={cl("section")}>
-                <Heading>ショップから追加</Heading>
+            <section className={cl("section")} onKeyDown={event => event.key === "Enter" && event.stopPropagation()}>
+                <Heading>Add From the Shop</Heading>
                 <Paragraph size="sm" className={cl("description")}>
                     Use Share on a shop item to copy its link, or enter its SKU ID.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="ショップリンクまたは SKU ID"
-                        placeholder="ショップリンクまたは SKU ID"
+                        aria-label="Shop link or SKU ID"
+                        placeholder="Shop link or SKU ID"
                         value={link}
                         onChange={setLink}
+                        onKeyDown={({ key }) => key === "Enter" && link.trim() && void addShopItem()}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>アイテムを適用</Button>
+                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>Apply Item</Button>
                 </div>
                 <Button
                     className={cl("shopButton")}
@@ -310,20 +311,21 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
                 </Button>
             </section>
 
-            <section className={cl("section")}>
-                <Heading>ユーザーからコピー</Heading>
+            <section className={cl("section")} onKeyDown={event => event.key === "Enter" && event.stopPropagation()}>
+                <Heading>Copy From a User</Heading>
                 <Paragraph size="sm" className={cl("description")}>
                     Copy someone's cosmetics. Will prefer decorations from the currently selected server's profile if available.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="ユーザー ID"
-                        placeholder="ユーザー ID"
+                        aria-label="User ID"
+                        placeholder="User ID"
                         value={userId}
                         onChange={setUserId}
+                        onKeyDown={({ key }) => key === "Enter" && userId.trim() && void copyProfile()}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>コスメティックをコピー</Button>
+                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>Copy Cosmetics</Button>
                 </div>
             </section>
         </>

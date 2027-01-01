@@ -5,6 +5,7 @@
  */
 
 import type { NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { XSmallIcon } from "@components/Icons";
 import { EquicordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { RelationshipType } from "@vencord/discord-types/enums";
@@ -28,7 +29,9 @@ const userContextPatch: NavContextMenuPatchCallback = (children, { user }) => {
     children.push(
         <Menu.MenuItem
             id="vc-cancel-outgoing-friend-request"
-            label="送信済みフレンドリクエストを取り消す"
+            label="Cancel Outgoing Friend Request"
+            icon={XSmallIcon}
+            leadingAccessory={{ type: "icon", icon: XSmallIcon }}
             action={() => cancelOutgoingFriendRequest(user.id)}
         />
     );
@@ -36,7 +39,7 @@ const userContextPatch: NavContextMenuPatchCallback = (children, { user }) => {
 
 export default definePlugin({
     name: "CancelFriendRequest",
-    description: "プロフィールから送信済みのフレンドリクエストをキャンセルできるようにします。",
+    description: "Adds a way to cancel outgoing friend requests from profiles.",
     authors: [EquicordDevs.omaw],
     tags: ["Utility"],
 
@@ -76,7 +79,7 @@ export default definePlugin({
         return {
             variant: "critical-secondary",
             onClick: () => cancelOutgoingFriendRequest(userId),
-            text: "送信済みフレンドリクエストを取り消す"
+            text: "Cancel Outgoing Friend Request"
         };
     },
 
@@ -84,10 +87,10 @@ export default definePlugin({
         if (!this.isOutgoingButton(context)) return {};
 
         return {
-            "aria-label": "送信済みフレンドリクエストを取り消す",
+            "aria-label": "Cancel Outgoing Friend Request",
             disabled: false,
             icon: Icon ? (iconProps: Record<string, unknown>) => <Icon {...iconProps} color="var(--status-danger)" /> : undefined,
-            tooltipText: "送信済みフレンドリクエストを取り消す",
+            tooltipText: "Cancel Outgoing Friend Request",
             variant: "critical-secondary",
             onClick: () => cancelOutgoingFriendRequest(context?.user?.id)
         };

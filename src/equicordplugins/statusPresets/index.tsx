@@ -21,6 +21,7 @@ import "./style.css";
 import { definePluginSettings } from "@api/Settings";
 import { getUserSettingLazy } from "@api/UserSettings";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { TrashIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
 import { proxyLazy } from "@utils/lazy";
 import { useForceUpdater } from "@utils/react";
@@ -99,7 +100,9 @@ const StatusSubMenuComponent = () => {
                     >
                         <Menu.MenuItem
                             id={"status-presets-delete-" + index}
-                            label="プリセットを削除"
+                            label="Delete Preset"
+                            icon={TrashIcon}
+                            leadingAccessory={{ type: "icon", icon: TrashIcon }}
                             action={() => {
                                 const newPresets = JSON.parse(JSON.stringify(settings.store.StatusPresets));
                                 delete newPresets[status.text];
@@ -117,7 +120,7 @@ const StatusSubMenuComponent = () => {
 const settings = definePluginSettings({
     StatusPresets: {
         type: OptionType.COMPONENT,
-        description: "ステータスプリセット",
+        description: "Status Presets",
         component: () => <></>,
         default: {}
     }
@@ -125,7 +128,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "StatusPresets",
-    description: "ステータスを保存して、後から設定できるようにします",
+    description: "Allows you to remember your statuses and set them later",
     tags: ["Activity", "Utility"],
     authors: [Devs.iamme],
     settings,
@@ -172,7 +175,7 @@ export default definePlugin({
                         action="PRESS_SET_STATUS"
                         onClick={openCustomStatusModalLazy}
                         icon={() => <div />}
-                        label="カスタムステータスを設定"
+                        label="Set Custom Status"
                         renderSubmenu={StatusSubMenuComponent}
                     />
                     :
@@ -183,7 +186,7 @@ export default definePlugin({
                         icon={() => status.emoji != null ? (
                             <EmojiComponent emoji={status.emoji} animate={false} hideTooltip={false} />
                         ) : null}
-                        label="カスタムステータスを編集"
+                        label="Edit Custom Status"
                         renderSubmenu={StatusSubMenuComponent}
                     />
                 }
@@ -192,11 +195,11 @@ export default definePlugin({
     },
     renderRememberButton(status: DiscordStatus) {
         return {
-            text: "保持",
+            text: "Keep",
             style: { marginLeft: "20px" },
             onClick: () => {
                 settings.store.StatusPresets[status.text] = status;
-                showToast({ text: "ステータスを保存しました", variant: "success" });
+                showToast({ text: "Successfully Saved Status", variant: "success" });
             }
         };
     },

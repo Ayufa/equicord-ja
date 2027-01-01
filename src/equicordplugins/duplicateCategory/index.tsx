@@ -31,7 +31,7 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
         try {
             const source = ChannelStore.getChannel(category.id);
             if (!source || source.type !== ChannelType.GUILD_CATEGORY)
-                throw new Error("元のカテゴリーはもう存在しません。");
+                throw new Error("The original category no longer exists.");
             await RestAPI.post({
                 url: Constants.Endpoints.GUILD_CHANNELS(source.guild_id),
                 body: {
@@ -46,10 +46,10 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
                 }
             });
             props.onClose();
-            showToast({ text: "カテゴリーを作成しました。", variant: "success" });
+            showToast({ text: "Category created.", variant: "success" });
         } catch (error) {
             console.error("[DuplicateCategory] Failed to create category", error);
-            setError(error instanceof Error ? error.message : "カテゴリーを作成できませんでした。権限を確認して、もう一度お試しください。");
+            setError(error instanceof Error ? error.message : "Could not create the category. Check your permissions and try again.");
             setSaving(false);
         }
     }
@@ -57,12 +57,12 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
     return (
         <Modal
             {...props}
-            title="カテゴリーを作成"
+            title="Create Category"
             size="md"
             notice={error ? { message: error, type: "critical" } : undefined}
             actions={[
-                { text: "キャンセル", variant: "secondary", onClick: props.onClose, disabled: saving },
-                { text: "カテゴリーを作成", variant: "primary", onClick: createCategory, loading: saving, disabled: saving || !name.trim() }
+                { text: "Cancel", variant: "secondary", onClick: props.onClose, disabled: saving },
+                { text: "Create Category", variant: "primary", onClick: createCategory, loading: saving, disabled: saving || !name.trim() }
             ]}
         >
             <form onSubmit={event => { event.preventDefault(); void createCategory(); }}>
@@ -70,7 +70,7 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
                     htmlFor="vc-duplicate-category-name"
                     className={cl("label")}
                 >
-                    カテゴリー名
+                    Category Name
                 </label>
                 <TextInput
                     id="vc-duplicate-category-name"
@@ -78,7 +78,7 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
                     value={name}
                     maxLength={100}
                     disabled={saving}
-                    placeholder="新しいカテゴリー"
+                    placeholder="New Category"
                     onChange={setName}
                 />
             </form>
@@ -99,7 +99,7 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
                         }}
                     >
                         <CopyIcon width={16} height={16} className={cl("icon")} />
-                        <span>権限をコピー</span>
+                        <span>Copy Permissions</span>
                     </div>
                     <div
                         role="switch"
@@ -120,7 +120,7 @@ const DuplicateCategoryModal = ErrorBoundary.wrap(({ category, ...props }: Rende
                     </div>
                 </div>
                 <div className={cl("description")}>
-                    元のカテゴリーの権限を新しいカテゴリーにコピーします。オフにすると、サーバーのデフォルト権限が使われます。
+                    Copy the original category's permissions to the new category. Turn this off to use the server's default permissions.
                 </div>
             </div>
         </Modal>
@@ -139,7 +139,9 @@ const patchCategoryMenu: NavContextMenuPatchCallback = (children, { channel }: {
             <Menu.MenuItem
                 id="vc-duplicate-category"
                 key="vc-duplicate-category"
-                label="カテゴリーを複製"
+                label="Duplicate Category"
+                icon={CopyIcon}
+                leadingAccessory={{ type: "icon", icon: CopyIcon }}
                 action={() => openModal(props => <DuplicateCategoryModal {...props} category={channel} />)}
             />
         );
@@ -150,7 +152,7 @@ const patchCategoryMenu: NavContextMenuPatchCallback = (children, { channel }: {
 
 export default definePlugin({
     name: "DuplicateCategory",
-    description: "同じ権限でカテゴリーを複製するオプションを追加します。",
+    description: "Adds an option to duplicate a category with the same permissions.",
     tags: ["Utility"],
     authors: [EquicordDevs.lethied],
     contextMenus: {

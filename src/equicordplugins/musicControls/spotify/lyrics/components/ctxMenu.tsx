@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { NotesIcon } from "@components/Icons";
 import { providers } from "@equicordplugins/musicControls/spotify/lyrics/api";
 import { lyricsAlternative } from "@equicordplugins/musicControls/spotify/lyrics/providers/store";
 import { copyWithToast } from "@utils/discord";
@@ -24,13 +25,13 @@ export function LyricsContextMenu() {
         <Menu.Menu
             navId="spotify-lyrics-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Spotify 歌詞メニュー"
+            aria-label="Spotify Lyrics Menu"
         >
 
             <Menu.MenuItem
                 key="copy-lyric"
                 id="copy-lyric"
-                label="現在の歌詞をコピー"
+                label="Copy current lyric"
                 disabled={!currLyric?.text}
                 action={() => copyWithToast(currLyric!.text!, "Lyric copied!")}
                 icon={CopyIcon}
@@ -40,14 +41,16 @@ export function LyricsContextMenu() {
             <Menu.MenuItem
                 navId="spotify-lyrics-provider"
                 id="spotify-lyrics-provider"
-                label="歌詞プロバイダー"
+                label="Lyrics Provider"
+                icon={NotesIcon}
+                leadingAccessory={{ type: "icon", icon: NotesIcon }}
             >
                 {[...providers, ...lyricsAlternative].map(provider =>
                     <Menu.MenuRadioItem
                         key={`lyrics-provider-${provider}`}
                         id={`switch-provider-${provider.toLowerCase()}`}
                         group="vc-spotify-lyrics-switch-provider"
-                        label={`${provider}${lyricsInfo?.lyricsVersions[provider] ? "（保存済み）" : ""}`}
+                        label={`${provider}${lyricsInfo?.lyricsVersions[provider] ? " (saved)" : ""}`}
                         checked={provider === lyricsInfo?.useLyric}
                         disabled={lyricsAlternative.includes(provider) && !hasLyrics}
                         action={() => {

@@ -8,7 +8,7 @@ import * as DataStore from "@api/DataStore";
 import { User } from "@vencord/discord-types";
 import { React, useCallback } from "@webpack/common";
 
-import { logger, settings } from "./data";
+import { logger, refresh, settings } from "./data";
 
 export type ImageKind = "avatar" | "banner";
 export type UserImages = Partial<Record<ImageKind, Blob>>;
@@ -17,7 +17,7 @@ export type ImageChanges = Partial<Record<ImageKind, Blob | null>>;
 export const imageTypes = "image/png,image/jpeg,image/gif,image/webp,image/avif";
 const maxImageSize = 10 * 1024 * 1024;
 const dataUrlPattern = /^data:image\/(?:png|jpeg|gif|webp|avif);base64,[A-Za-z0-9+/]+={0,2}$/;
-const imageKinds = ["avatar", "banner"] as const;
+export const imageKinds = ["avatar", "banner"] as const;
 let store: DataStore.UseStore;
 let loadingImages: Promise<void>;
 
@@ -76,7 +76,12 @@ function updateImages(userId: string, changes: ImageChanges) {
     }
 
     imageListeners.get(userId)?.forEach(listener => listener());
+    refresh(userId);
 }
+
+export const getImageKeys = () => savedImages.keys();
+
+export const getSavedImage = (key: string, kind: ImageKind) => savedImages.get(key)?.[kind]?.blob;
 
 export function getLocalImage(userId: string | undefined, kind: ImageKind) {
     const image = userId && savedImages.get(userId)?.[kind];
@@ -144,10 +149,10 @@ export async function saveImageChanges(changes: ReadonlyMap<string, ImageChanges
 
 export async function validateImage(blob: Blob) {
     if (!imageTypes.split(",").includes(blob.type) || !blob.size) {
-        throw new Error("PNG、JPEG、GIF、WebP、AVIF のいずれかの画像を選んでください。");
+        throw new Error("Choose a PNG, JPEG, GIF, WebP, or AVIF image.");
     }
     if (blob.size > maxImageSize) {
-        throw new Error("画像は 10 MB 以下にしてください。");
+        throw new Error("Images must be 10 MB or smaller.");
     }
 
     const src = URL.createObjectURL(blob);
@@ -156,7 +161,7 @@ export async function validateImage(blob: Blob) {
         image.src = src;
         await image.decode();
     } catch {
-        throw new Error("選択したファイルを画像として読み込めませんでした。");
+        throw new Error("The selected file could not be decoded as an image.");
     } finally {
         URL.revokeObjectURL(src);
     }
@@ -197,11 +202,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 async function readBackupImage(data: unknown) {
     if (typeof data !== "string" || !dataUrlPattern.test(data)) {
-        throw new Error("バックアップに無効な画像 URL が含まれています。");
+        throw new Error("The backup contains an invalid image URL.");
     }
     const encodedImageSize = data.length - data.indexOf(",") - 1;
     if (encodedImageSize > Math.ceil(maxImageSize / 3) * 4) {
-        throw new Error("画像は 10 MB 以下にしてください。");
+        throw new Error("Images must be 10 MB or smaller.");
     }
     const response = await fetch(data);
     const image = await response.blob();
@@ -212,19 +217,19 @@ async function readBackupImage(data: unknown) {
 export async function importImages(file: File) {
     const backup: unknown = JSON.parse(await file.text());
     if (!isRecord(backup)) {
-        throw new Error("バックアップは、ユーザー ID と画像を対応付けた JSON オブジェクトである必要があります。");
+        throw new Error("The backup must be a JSON object mapping user IDs to images.");
     }
 
     const legacyKind = file.name.toLowerCase().startsWith("edit-users-banners") ? "banner" : "avatar";
     const changes = new Map<string, ImageChanges>();
     for (const [userId, data] of Object.entries(backup)) {
-        if (!/^\d{17,20}$/.test(userId)) {
-            throw new Error("バックアップに無効なユーザー ID が含まれています。");
+        if (!/^(?:(?:channel|role):)?\d{17,20}$/.test(userId)) {
+            throw new Error("The backup contains an invalid user ID.");
         }
 
         const entry = typeof data === "string" ? { [legacyKind]: data } : data;
         if (!isRecord(entry) || (!Object.hasOwn(entry, "avatar") && !Object.hasOwn(entry, "banner"))) {
-            throw new Error("バックアップの各エントリにはアバターまたはバナーが含まれている必要があります。");
+            throw new Error("Each backup entry must contain an avatar or banner.");
         }
 
         const images: ImageChanges = {};

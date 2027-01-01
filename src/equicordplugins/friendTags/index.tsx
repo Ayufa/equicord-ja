@@ -11,6 +11,7 @@ import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Divider } from "@components/Divider";
+import { BookmarkIcon } from "@components/Icons";
 import { Text } from "@components/Text";
 import { Devs } from "@utils/constants";
 import { useForceUpdater } from "@utils/react";
@@ -100,12 +101,12 @@ function TagConfigCard(props) {
 
     return (
         <>
-            <Text size="md" tag="h5">名前</Text>
+            <Text size="md" tag="h5">Name</Text>
             <TextInput value={tagName} onChange={setTagName}></TextInput>
-            <Text size="md" tag="h5">ユーザー（カンマ区切り）</Text>
+            <Text size="md" tag="h5">Users (Seperated by comma)</Text>
             <TextInput value={userIds} onChange={setUserIDs}></TextInput>
             <div className={"vc-friend-tags-user-header-container"}>
-                <Text>ユーザーリスト（ユーザーをクリックで削除）</Text>
+                <Text>User List (Click A User To Remove)</Text>
                 <div className={"vc-friend-tags-user-header-btns"}>
                     {
                         userIds.split(", ").map(user => {
@@ -129,7 +130,7 @@ function TagConfigCard(props) {
                 }}
                 variant="dangerPrimary"
             >
-                削除
+                Remove
             </Button>
         </>
     );
@@ -157,7 +158,7 @@ function TagConfigurationComponent() {
                     });
                 SetData();
                 update();
-            }}>追加</Button>
+            }}>Add</Button>
         </>
     );
 }
@@ -165,7 +166,7 @@ function TagConfigurationComponent() {
 const settings = definePluginSettings({
     tagConfiguration: {
         type: OptionType.COMPONENT,
-        description: "タグ設定コンポーネント",
+        description: "The tag configuration component",
         component: () => {
             return (
                 <TagConfigurationComponent />
@@ -188,14 +189,16 @@ const userPatch: NavContextMenuPatchCallback = (children, { user }) => {
     const buttonElement =
         <Menu.MenuItem
             id="vc-tag-group"
-            label="タグ"
+            label="Tag"
+            icon={BookmarkIcon}
+            leadingAccessory={{ type: "icon", icon: BookmarkIcon }}
         >
             {SavedData.map(tag => {
                 const isTagged = SavedData.filter(e => e.tagName === tag.tagName)[0].userIds.includes(user.id);
 
                 return (
                     <Menu.MenuItem
-                        label={`${tag.tagName}${isTagged ? "から削除" : "に追加"}`}
+                        label={`${isTagged ? "Remove from" : "Add to"} ${tag.tagName}`}
                         key={`vc-tag-${tag.tagName}`}
                         id={`vc-tag-${tag.tagName}`}
                         action={() => { UserToTagID(user.id, tag.tagName, isTagged); }}
@@ -209,7 +212,7 @@ const userPatch: NavContextMenuPatchCallback = (children, { user }) => {
 
 export default definePlugin({
     name: "FriendTags",
-    description: "&で検索を始めることで、クイックスイッチャーでカスタムタグによる絞り込みができます",
+    description: "Allows you to filter by custom tags in the quick switcher by starting a search with &",
     tags: ["Shortcuts"],
     authors: [Devs.Samwich],
     settings,

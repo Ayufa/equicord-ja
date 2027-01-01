@@ -5,6 +5,7 @@
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { ChevronSmallDownIcon, ChevronSmallUpIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { Channel, Message, User } from "@vencord/discord-types";
@@ -38,13 +39,13 @@ async function jumpToUserMessage(channelId: string, guildId: string, userId: str
 
         const messageId = res.body?.messages?.[0]?.[0]?.id;
         if (!messageId) {
-            showToast({ text: "このチャンネルでこのユーザーのメッセージは見つかりませんでした。", variant: "critical" });
+            showToast({ text: "No messages found from this user in this channel.", variant: "critical" });
             return;
         }
 
         NavigationRouter.transitionTo(`/channels/${guildId}/${channelId}/${messageId}`);
     } catch (e) {
-        showToast({ text: "メッセージの検索に失敗しました。", variant: "critical" });
+        showToast({ text: "Failed to search for messages.", variant: "critical" });
     }
 }
 
@@ -63,12 +64,16 @@ const ChannelMenuPatch: NavContextMenuPatchCallback = (
     children.push(
         <Menu.MenuItem
             id="vc-jump-to-first"
-            label="最初のメッセージへ移動"
+            label="Jump To First Message"
+            icon={ChevronSmallUpIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
             action={() => jumpToFirstMessage(targetChannel.id, targetChannel.guild_id)}
         />,
         <Menu.MenuItem
             id="vc-jump-to-last"
-            label="最後のメッセージへ移動"
+            label="Jump To Last Message"
+            icon={ChevronSmallDownIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
             action={() => jumpToLastMessage(targetChannel.id, targetChannel.guild_id)}
         />
     );
@@ -80,12 +85,16 @@ const UserMenuPatch: NavContextMenuPatchCallback = (children, { user, channel }:
     children.push(
         <Menu.MenuItem
             id="vc-jump-to-first"
-            label="最初のメッセージへ移動"
+            label="Jump To First Message"
+            icon={ChevronSmallUpIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
             action={() => jumpToFirstMessage(channel.id, null)}
         />,
         <Menu.MenuItem
             id="vc-jump-to-last"
-            label="最後のメッセージへ移動"
+            label="Jump To Last Message"
+            icon={ChevronSmallDownIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
             action={() => jumpToLastMessage(channel.id, null)}
         />
     );
@@ -99,12 +108,16 @@ const MessageMenuPatch: NavContextMenuPatchCallback = (children, { message }: { 
     children.push(
         <Menu.MenuItem
             id="vc-jump-to-first-user"
-            label="最初のメッセージへ移動"
+            label="Jump To First Message"
+            icon={ChevronSmallUpIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
             action={() => jumpToUserMessage(channelId, guildId, message.author.id, true)}
         />,
         <Menu.MenuItem
             id="vc-jump-to-last-user"
-            label="最後のメッセージへ移動"
+            label="Jump To Last Message"
+            icon={ChevronSmallDownIcon}
+            leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
             action={() => jumpToUserMessage(channelId, guildId, message.author.id, false)}
         />
     );
@@ -112,7 +125,7 @@ const MessageMenuPatch: NavContextMenuPatchCallback = (children, { message }: { 
 
 export default definePlugin({
     name: "JumpTo",
-    description: "チャンネル/DMの先頭や末尾にジャンプするコンテキストメニュー項目を追加します。",
+    description: "Adds context menu options to jump to the start or bottom of a channel/DM.",
     tags: ["Chat", "Utility"],
     authors: [Devs.Samwich, Devs.thororen],
     contextMenus: {

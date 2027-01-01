@@ -25,12 +25,12 @@ const SETTINGS_KEYS: (keyof typeof settings.store)[] = ["showBots", "useRoleColo
 const settings = definePluginSettings({
     showBots: {
         type: OptionType.BOOLEAN,
-        description: "ボットに最上位のロールを表示するかどうか。",
+        description: "Whether to show the highest role on bots.",
         default: false
     },
     useRoleColor: {
         type: OptionType.BOOLEAN,
-        description: "アイコンにロールの色を使う。",
+        description: "Use the role's color for the icon.",
         default: true
     }
 }).withPrivateSettings<{ excludedRoles?: string[]; }>();
@@ -54,7 +54,7 @@ function makeToggleRoleItem(roleId: string) {
             id="toggle"
             icon={isExcluded ? EyeIcon : EyeSlashIcon}
             leadingAccessory={{ type: "icon", icon: isExcluded ? EyeIcon : EyeSlashIcon }}
-            label={isExcluded ? "チャットでロールを表示" : "チャットでロールを隠す"}
+            label={isExcluded ? "Show Role in Chat" : "Hide Role in Chat"}
             action={() => toggleRole(roleId)}
         />
     );
@@ -93,12 +93,17 @@ const HighestRoleIndicator = ErrorBoundary.wrap(({ user, channelId, isCompact }:
             const hiddenRoles = GuildRoleStore.getSortedRoles(guildId).filter(r => excluded.includes(r.id) && userRoles.includes(r.id));
 
             return (
-                <Menu.Menu navId="vc-sric-context" onClose={ContextMenuApi.closeContextMenu} aria-label="チャットのロール操作">
+                <Menu.Menu navId="vc-sric-context" onClose={ContextMenuApi.closeContextMenu} aria-label="Chat Role Actions">
                     <Menu.MenuGroup>
                         {makeToggleRoleItem(role.id)}
 
                         {hiddenRoles.length > 0 && (
-                            <Menu.MenuItem id="unhide-menu" label="チャットのロールを再表示">
+                            <Menu.MenuItem
+                                id="unhide-menu"
+                                label="Unhide Roles in Chat"
+                                icon={EyeIcon}
+                                leadingAccessory={{ type: "icon", icon: EyeIcon }}
+                            >
                                 {hiddenRoles.map(r => (
                                     <Menu.MenuItem
                                         key={r.id}
@@ -135,7 +140,7 @@ const HighestRoleIndicator = ErrorBoundary.wrap(({ user, channelId, isCompact }:
 
 export default definePlugin({
     name: "ShowRolesInChat",
-    description: "チャットメッセージで、ユーザーの名前の横にそのユーザーの最上位ロールを表示します。特定のロールの表示/非表示はコンテキストメニュー（右クリック）で切り替えられます。",
+    description: "Shows a user's highest role next to their name in chat messages. Hide/show specific roles in their context menu (right-click).",
     tags: ["Appearance", "Chat", "Roles", "Servers"],
     authors: [EquicordDevs.lucabeyer],
     settings,

@@ -12,6 +12,7 @@ import { showNotification } from "@api/Notifications";
 import { definePluginSettings, migratePluginSetting } from "@api/Settings";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { ClockIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { Message, User } from "@vencord/discord-types";
@@ -46,62 +47,68 @@ const locale = findByPropsLazy("getLocale");
 export const settings = definePluginSettings({
     showOwnTimezone: {
         type: OptionType.BOOLEAN,
-        description: "プロフィールとメッセージヘッダーに自分のタイムゾーンを表示する",
+        description: "Show your own timezone in profiles and message headers",
         default: true
     },
 
     twentyFourHourFormat: {
         type: OptionType.BOOLEAN,
-        displayName: "24時間表示",
-        description: "時刻を24時間形式で表示する",
+        displayName: "24h Time",
+        description: "Show time in 24h format",
+        default: false
+    },
+
+    showDayOfWeek: {
+        type: OptionType.BOOLEAN,
+        description: "Show the day of the week next to time.",
         default: false
     },
 
     showTimezoneInfo: {
         type: OptionType.BOOLEAN,
-        description: "時刻の横にタイムゾーン情報を表示する",
+        description: "Show timezone info next to time",
         default: true
     },
 
     showMessageHeaderTime: {
         type: OptionType.BOOLEAN,
-        description: "メッセージヘッダーに時刻を表示する",
+        description: "Show time in message headers",
         default: true
     },
 
     recipientTimezoneInDms: {
         type: OptionType.BOOLEAN,
-        description: "DMで、自分のメッセージに相手のタイムゾーンを表示する",
+        description: "In DMs, show the recipient's timezone on your messages",
         default: false
     },
 
     showProfileTime: {
         type: OptionType.BOOLEAN,
-        description: "プロフィールに時刻を表示する",
+        description: "Show time in profiles",
         default: true
     },
 
     useDatabase: {
         type: OptionType.BOOLEAN,
-        description: "ユーザーのタイムゾーン取得にデータベースを有効にする",
+        description: "Enable database for getting user timezones",
         default: true
     },
 
     preferDatabaseOverLocal: {
         type: OptionType.BOOLEAN,
-        description: "タイムゾーンについてローカルストレージよりデータベースを優先する",
+        description: "Prefer database over local storage for timezones",
         default: true
     },
 
     showLocalTimezone: {
         type: OptionType.BOOLEAN,
-        description: "単に「ローカル」と表示する代わりに、現地のタイムゾーンを表示する",
+        description: "Show Local Timezone instead of just local",
         default: false,
     },
 
     databaseUrl: {
         type: OptionType.STRING,
-        description: "タイムゾーン保存用データベースのURL",
+        description: "Database URL for timezone storage",
         default: "https://timezone.creations.works"
     },
 
@@ -111,19 +118,19 @@ export const settings = definePluginSettings({
     },
 
     setDatabaseTimezone: {
-        description: "データベースに自分のタイムゾーンを設定する",
+        description: "Set your timezone on the database",
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={() => {
                 openModal(modalProps => <SetTimezoneModal userId={UserStore.getCurrentUser().id} modalProps={modalProps} database={true} />);
             }}>
-                データベースにタイムゾーンを設定
+                Set Timezone on Database
             </Button>
         )
     },
 
     resetDatabaseTimezone: {
-        description: "データベース上の自分のタイムゾーンをリセットする",
+        description: "Reset your timezone on the database",
         type: OptionType.COMPONENT,
         component: () => (
             <Button
@@ -134,18 +141,18 @@ export const settings = definePluginSettings({
                         await deleteTimezone();
                     } catch (error) {
                         console.error("Error resetting database timezone:", error);
-                        showToast({ text: "データベースのタイムゾーンのリセットに失敗しました", variant: "critical" });
+                        showToast({ text: "Failed to reset database timezone", variant: "critical" });
                     }
                 }}
             >
-                データベースのタイムゾーンをリセット
+                Reset Database Timezone
             </Button>
         )
     },
 
     askedTimezone: {
         type: OptionType.BOOLEAN,
-        description: "ユーザーにタイムゾーン設定を促したかどうか",
+        description: "Whether the user has been asked to set their timezone",
         hidden: true,
         default: false
     }
@@ -209,7 +216,11 @@ const TimestampComponent = ErrorBoundary.wrap(({ userId, timestamp, type }: Prop
 
     if (!timezone) return null;
 
-    const shortTime = getTime(timezone, currentTime, { hour: "numeric", minute: "numeric" });
+    const shortTime = getTime(timezone, currentTime, {
+        weekday: settings.store.showDayOfWeek ? "short" : undefined,
+        hour: "numeric",
+        minute: "numeric"
+    });
     let displayTime = shortTime;
     let isLocal = false;
 
@@ -264,7 +275,9 @@ const userContextMenuPatch: NavContextMenuPatchCallback = (children, { user }: {
 
     const setTimezoneItem = (
         <Menu.MenuItem
-            label="ローカルのタイムゾーンを設定"
+            label="Set Local Timezone"
+            icon={ClockIcon}
+            leadingAccessory={{ type: "icon", icon: ClockIcon }}
             id="set-timezone"
             action={() => openModal(modalProps => <SetTimezoneModal userId={user.id} modalProps={modalProps} />)}
         />
@@ -278,7 +291,7 @@ migratePluginSetting("Timezones", "twentyFourHourFormat", "24h Time");
 export default definePlugin({
     name: "Timezones",
     authors: [Devs.Aria, Devs.creations],
-    description: "プロフィールとメッセージヘッダーにユーザーの現地時刻を表示します",
+    description: "Shows the local time of users in profiles and message headers",
     tags: ["Appearance", "Chat", "Utility"],
     contextMenus: {
         "user-context": userContextMenuPatch
@@ -311,22 +324,22 @@ export default definePlugin({
     ],
 
     toolboxActions: {
-        "データベースのタイムゾーンを設定": () => {
+        "Set Database Timezone": () => {
             openModal(modalProps => <SetTimezoneModal userId={UserStore.getCurrentUser().id} modalProps={modalProps} database={true} />);
         },
-        "データベースのタイムゾーンを更新": async () => {
+        "Refresh Database Timezones": async () => {
             try {
                 const good = await loadDatabaseTimezones();
 
                 if (good) {
-                    showToast({ text: "タイムゾーンを更新しました！", variant: "success" });
+                    showToast({ text: "Timezones refreshed successfully!", variant: "success" });
                 } else {
-                    showToast({ text: "タイムゾーンの更新に失敗しました！", variant: "critical" });
+                    showToast({ text: "Timezones Failed to refresh!", variant: "critical" });
                 }
             }
             catch (error) {
                 console.error("Failed to refresh timezone:", error);
-                showToast({ text: "タイムゾーンの更新に失敗しました。", variant: "critical" });
+                showToast({ text: "Failed to refresh timezones.", variant: "critical" });
             }
         }
     },
@@ -340,7 +353,7 @@ export default definePlugin({
             if (!settings.store.askedTimezone) {
                 showNotification({
                     title: "Timezones",
-                    body: "タイムゾーンをデータベースに保存しますか？クリックして設定してください。",
+                    body: "Want to save your timezone to the database? Click here to set it.",
                     onClick: () => openModal(modalProps => <SetTimezoneModal userId={UserStore.getCurrentUser().id} modalProps={modalProps} database={true} />)
                 });
                 settings.store.askedTimezone = true;

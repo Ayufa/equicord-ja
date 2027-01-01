@@ -14,7 +14,7 @@ let recoder: MediaRecorder;
 
 export default definePlugin({
     name: "ScreenRecorder",
-    description: "画面を録画して、その録画をチャンネルにアップロードするオプションを追加します",
+    description: "Adds an option to record your screen and upload the recording to the channel",
     tags: ["Chat"],
     authors: [Devs.AutumnVN],
     contextMenus: {
@@ -26,12 +26,9 @@ function startRecording(children) {
     children.push(
         <Menu.MenuItem
             id="start-recording"
-            label={
-                <div>
-                    <ScreenshareIcon height={24} width={24} />
-                    <div>録画を開始</div>
-                </div>
-            }
+            label="Start Recording"
+            icon={ScreenshareIcon}
+            leadingAccessory={{ type: "icon", icon: ScreenshareIcon }}
             action={async () => {
                 const stream = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: { frameRate: { ideal: 60 } } });
                 recoder = new MediaRecorder(stream);
@@ -47,12 +44,9 @@ function stopRecording(children, props) {
     children.push(
         <Menu.MenuItem
             id="stop-recording"
-            label={
-                <div>
-                    <ScreenshareIcon height={24} width={24} />
-                    <div>録画を停止</div>
-                </div>
-            }
+            label="Stop Recording"
+            icon={ScreenshareIcon}
+            leadingAccessory={{ type: "icon", icon: ScreenshareIcon }}
             action={() => {
                 recoder.addEventListener("dataavailable", e => {
                     const file = new File([e.data], "recording.webm", { type: "video/webm" });

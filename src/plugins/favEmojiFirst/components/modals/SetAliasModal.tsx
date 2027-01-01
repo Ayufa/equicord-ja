@@ -13,27 +13,26 @@ import { SetAliasModalProps } from "./types";
 export function SetAliasModal({
     modalProps,
     emojiDisplayName,
-    initialAlias,
     getValidationError,
     isDuplicateAlias,
     onSave
 }: SetAliasModalProps) {
-    const [input, setInput] = useState(initialAlias);
+    const [input, setInput] = useState("");
     const [error, setError] = useState<string | null>(null);
 
     const validationError = getValidationError(input);
     const duplicateAlias = isDuplicateAlias(input);
-    const finalError = duplicateAlias ? "エイリアスが重複しています" : error ?? validationError;
+    const finalError = duplicateAlias ? "Duplicate alias" : error ?? validationError;
     const canSave = !validationError && !duplicateAlias;
 
     return (
         <Modal
             {...modalProps}
             size="sm"
-            title="エイリアスを設定"
+            title="Add alias"
             actions={[
                 {
-                    text: "保存",
+                    text: "Save",
                     variant: "primary",
                     disabled: !canSave,
                     onClick: async () => {
@@ -47,14 +46,14 @@ export function SetAliasModal({
                 }
             ]}
         >
-            <Paragraph style={{ margin: 0, marginBottom: 8 }}>{emojiDisplayName} のエイリアスを設定</Paragraph>
+            <Paragraph style={{ margin: 0, marginBottom: 8 }}>Add an alias for {emojiDisplayName}</Paragraph>
             <TextInput
                 value={input}
                 onChange={value => {
                     setInput(value);
                     setError(null);
                 }}
-                placeholder='エイリアス（例: "sob"）'
+                placeholder='Alias, e.g. "sob"'
             />
             {finalError && (
                 <Text style={{ color: "var(--text-feedback-critical)", marginTop: 8 }}>

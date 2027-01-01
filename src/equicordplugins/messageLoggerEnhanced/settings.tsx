@@ -33,7 +33,7 @@ function ImportLogsButton() {
                 }
             }}
         >
-            {loading ? "インポート中..." : "ログをインポート"}
+            {loading ? "Importing..." : "Import Logs"}
         </Button>
     );
 }
@@ -53,7 +53,7 @@ function ExportLogsButton() {
                 }
             }}
         >
-            {loading ? "エクスポート中..." : "ログをエクスポート"}
+            {loading ? "Exporting..." : "Export Logs"}
         </Button>
     );
 }
@@ -62,30 +62,30 @@ export const settings = definePluginSettings({
     saveMessages: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "削除・編集されたメッセージを保存するかどうか。",
+        description: "Whether to save the deleted and edited messages.",
     },
 
     saveImages: {
         type: OptionType.BOOLEAN,
-        description: "削除された添付ファイルを保存します。",
+        description: "Save deleted attachments.",
         default: false
     },
 
     sortNewest: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "ログを新しい順に並べ替えます。",
+        description: "Sort logs by newest.",
     },
 
     cacheMessagesFromServers: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "通常、メッセージロガーはホワイトリストに登録された ID と DM のみを記録します。これを有効にすると、すべてのサーバーのメッセージも記録するようになります。キャッシュの上限を超えて一部のメッセージを取りこぼす可能性があることに注意してください。多くのサーバーに参加している場合、メッセージが記録される可能性が大幅に上がり、記録が大きくなったり無関係なメッセージが含まれたりすることがあります。",
+        description: "Usually message logger only logs from whitelisted ids and dms, enabling this would mean it would log messages from all servers as well. Note that this may cause the cache to exceed its limit, resulting in some messages being missed. If you are in a lot of servers, this may significantly increase the chances of messages being logged, which can result in a large message record and the inclusion of irrelevant messages.",
     },
 
     ignoreBots: {
         type: OptionType.BOOLEAN,
-        description: "ボットのメッセージを無視するかどうか",
+        description: "Whether to ignore messages by bots",
         default: false,
         onChange() {
             // we will be handling the ignoreBots now (enabled or not) so the original messageLogger shouldnt
@@ -95,13 +95,13 @@ export const settings = definePluginSettings({
 
     ignoreWebhooks: {
         type: OptionType.BOOLEAN,
-        description: "ウェブフックのメッセージを無視するかどうか",
+        description: "Whether to ignore messages by webhooks",
         default: false,
     },
 
     ignoreSelf: {
         type: OptionType.BOOLEAN,
-        description: "自分のメッセージを無視するかどうか",
+        description: "Whether to ignore messages by yourself",
         default: false,
         onChange() {
             Settings.plugins.MessageLogger.ignoreSelf = false;
@@ -111,86 +111,100 @@ export const settings = definePluginSettings({
     ignoreMutedGuilds: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "ミュートしたサーバーのメッセージは記録されません。ミュートしたサーバー内でも、ホワイトリストに登録されたユーザー/チャンネルは記録されます。"
+        description: "Messages in muted guilds will not be logged. Whitelisted users/channels in muted guilds will still be logged."
     },
 
     ignoreMutedCategories: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "ミュートしたカテゴリに属するチャンネルのメッセージは記録されません。ミュートしたサーバー内でも、ホワイトリストに登録されたユーザー/チャンネルは記録されます。"
+        description: "Messages in channels belonging to muted categories will not be logged. Whitelisted users/channels in muted guilds will still be logged."
     },
 
     ignoreMutedChannels: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "ミュートしたチャンネルのメッセージは記録されません。ミュートしたサーバー内でも、ホワイトリストに登録されたユーザー/チャンネルは記録されます。"
+        description: "Messages in muted channels will not be logged. Whitelisted users/channels in muted guilds will still be logged."
     },
 
     alwaysLogDirectMessages: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "常に DM を記録",
+        description: "Always log DMs",
+    },
+
+    alwaysLogMentions: {
+        default: true,
+        type: OptionType.BOOLEAN,
+        description: "Always log messages that mention you, including @everyone and role mentions, even if the server is not whitelisted.",
     },
 
     alwaysLogCurrentChannel: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "現在選択中のチャンネルを常に記録します。ブラックリストに登録されたチャンネル/ユーザーは引き続き無視されます。",
+        description: "Always log current selected channel. Blacklisted channels/users will still be ignored.",
     },
 
     permanentlyRemoveLogByDefault: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "Vencord 標準の MessageLogger のログ削除ボタンはログを完全に削除します",
+        description: "Vencord's base MessageLogger remove log button will delete logs permanently",
     },
 
     hideMessageFromMessageLoggers: {
         default: false,
         type: OptionType.BOOLEAN,
-        description: "有効にすると、メッセージにコンテキストメニューボタンが追加され、他のロガーに記録されずにメッセージを削除できるようになります。安全でない可能性があるため、自己責任で使用してください。"
+        description: "When enabled, a context menu button will be added to messages to allow you to delete messages without them being logged by other loggers. Might not be safe, use at your own risk."
     },
 
     ShowLogsButton: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "ツールボックスを表示するかどうか",
-        restartNeeded: true,
+        description: "Show a button that opens the logs.",
+    },
+
+    logsButtonLocation: {
+        type: OptionType.SELECT,
+        description: "Where to show the logs button.",
+        options: [
+            { label: "Title bar", value: "titlebar", default: true },
+            { label: "Next to the search bar", value: "toolbar" },
+        ],
     },
 
     ShowWhereMessageIsFrom: {
-        default: false,
+        default: true,
         type: OptionType.BOOLEAN,
-        description: "メッセージのチャンネル/投稿者名とサーバー名を表示",
+        description: "Show message channel/author name and server name",
     },
 
     messagesToDisplayAtOnceInLogs: {
         default: 100,
         type: OptionType.NUMBER,
-        description: "ログに一度に表示するメッセージ数と、ログでさらに読み込むときに読み込むメッセージ数。",
+        description: "Number of messages to display at once in logs & number of messages to load when loading more messages in logs.",
     },
 
     hideMessageFromMessageLoggersDeletedMessage: {
         default: "redacted eh",
         type: OptionType.STRING,
-        description: "メッセージロガーからメッセージを隠す機能を使うときに、メッセージを置き換える内容。",
+        description: "The message content to replace the message with when using the hide message from message loggers feature.",
     },
 
     messageLimit: {
         default: 200,
         type: OptionType.NUMBER,
-        description: "保存するメッセージの最大数。上限に達すると古いメッセージが削除されます。0 は無制限を意味します"
+        description: "Maximum number of messages to save. Older messages are deleted when the limit is reached. 0 means there is no limit"
     },
 
     attachmentSizeLimitInMegabytes: {
         default: 12,
         type: OptionType.NUMBER,
-        description: "保存する添付ファイルの最大サイズ（MB）。このサイズより大きい添付ファイルは保存されません。"
+        description: "Maximum size of an attachment in megabytes to save. Attachments larger than this size will not be saved."
     },
 
     attachmentFileExtensions: {
         default: "png,jpg,jpeg,gif,webp,mp4,webm,mp3,ogg,wav",
         type: OptionType.STRING,
-        description: "保存するファイル拡張子のカンマ区切りリスト。このリストにない拡張子の添付ファイルは保存されません。",
+        description: "Comma separated list of file extensions to save. Attachments with file extensions not in this list will not be saved.",
         onChange: (value: string) => {
             let processedValue = "";
 
@@ -216,75 +230,75 @@ export const settings = definePluginSettings({
     cacheLimit: {
         default: 1000,
         type: OptionType.NUMBER,
-        description: "キャッシュに保存するメッセージの最大数。上限に達すると古いメッセージが削除されます。メモリ使用量の削減とパフォーマンスの向上に役立ちます。0 は無制限を意味します",
+        description: "Maximum number of messages to store in the cache. Older messages are deleted when the limit is reached. This helps reduce memory usage and improve performance. 0 means there is no limit",
     },
 
     timeBasedCleanupMinutes: {
         default: 0,
         type: OptionType.NUMBER,
-        description: "この分数より古いサーバーのメッセージを自動的に削除します。0 に設定すると時間ベースのクリーンアップが無効になります。",
+        description: "Automatically remove messages from servers that are older than this many minutes. Set to 0 to disable time-based cleanup.",
     },
 
     preserveCurrentChannel: {
         default: true,
         type: OptionType.BOOLEAN,
-        description: "有効にすると、現在選択中のチャンネルのメッセージは時間ベースのクリーンアップの影響を受けません。",
+        description: "When enabled, messages in your currently selected channel are not affected by time-based cleanup.",
     },
 
     whitelistedIds: {
         default: "",
         type: OptionType.STRING,
-        description: "メッセージログに常に表示するサーバー、チャンネル、またはユーザー ID。"
+        description: "Server, channel, or user IDs to always show in message log."
     },
 
     blacklistedIds: {
         default: "",
         type: OptionType.STRING,
-        description: "メッセージログに決して表示しないサーバー、チャンネル、またはユーザー ID。"
+        description: "Server, channel, or user IDs to never show in message log."
     },
 
     imageCacheDir: {
         type: OptionType.COMPONENT,
-        description: "保存した画像のディレクトリを選択",
+        description: "Select saved images directory",
         component: ErrorBoundary.wrap(ImageCacheDir) as any
     },
 
     logsDir: {
         type: OptionType.COMPONENT,
-        description: "ログのディレクトリを選択",
+        description: "Select logs directory",
         component: ErrorBoundary.wrap(LogsDir) as any
     },
 
     importLogs: {
         type: OptionType.COMPONENT,
-        description: "ファイルからログをインポート",
+        description: "Import Logs From File",
         component: ImportLogsButton
     },
 
     exportLogs: {
         type: OptionType.COMPONENT,
-        description: "IndexedDB からログをエクスポート",
+        description: "Export Logs From IndexedDB",
         component: ExportLogsButton
     },
 
     clearLogsOnRestart: {
         type: OptionType.BOOLEAN,
-        description: "Discord の再起動時にログをクリアします。",
+        description: "Clear logs when Discord restarts.",
         default: false,
         restartNeeded: true,
     },
 
     openLogs: {
         type: OptionType.COMPONENT,
-        description: "ログを開く",
+        description: "Open Logs",
         component: () =>
             <Button onClick={() => openLogModal()}>
-                ログを開く
+                Open Logs
             </Button>
     },
     openImageCacheFolder: {
         type: OptionType.COMPONENT,
-        description: "画像キャッシュのディレクトリを開きます",
+        description: "Opens the image cache directory",
         component: () =>
             <Button
                 disabled={
@@ -294,13 +308,13 @@ export const settings = definePluginSettings({
                 }
                 onClick={() => Native.showItemInFolder()}
             >
-                画像キャッシュフォルダーを開く
+                Open Image Cache Folder
             </Button>
     },
 
     clearLogs: {
         type: OptionType.COMPONENT,
-        description: "ログをクリア",
+        description: "Clear Logs",
         component: () => <ClearLogsButton />
     },
 

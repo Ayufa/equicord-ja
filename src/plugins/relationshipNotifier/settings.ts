@@ -25,6 +25,11 @@ export default definePluginSettings({
         description: "削除されたときに画面上部にも通知を表示します（通知を見逃したくない場合はこちらを使ってください）。",
         default: false
     },
+    openDms: {
+        type: OptionType.BOOLEAN,
+        description: "Open your DMs with the user instead of their profile when clicking a notification.",
+        default: false
+    },
     offlineRemovals: {
         type: OptionType.BOOLEAN,
         description: "オフラインの間に削除されていた場合、Discord 起動時に通知します。",
@@ -53,6 +58,11 @@ export default definePluginSettings({
     roles: {
         type: OptionType.BOOLEAN,
         description: "ロールが外されたときに通知します",
+        default: true
+    },
+    addedRoles: {
+        type: OptionType.BOOLEAN,
+        description: "Notify when a role is given to you",
         default: true
     }
 });

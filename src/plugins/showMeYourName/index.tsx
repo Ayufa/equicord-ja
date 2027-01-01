@@ -13,6 +13,7 @@ import { definePluginSettings, migratePluginSetting } from "@api/Settings";
 import { TextButton } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Heading } from "@components/Heading";
+import { PencilIcon } from "@components/Icons";
 import ircColors from "@plugins/ircColors";
 import mentionAvatars from "@plugins/mentionAvatars";
 import { Devs, EquicordDevs } from "@utils/constants";
@@ -792,8 +793,8 @@ function renderUsername(
     if (!outputs.length) {
         outputs.push({
             prefix: "",
-            name: username || "不明",
-            wrapped: username || "不明",
+            name: username || "Unknown",
+            wrapped: username || "Unknown",
             suffix: "",
             style: resolvedUsernameColor
         });
@@ -1113,10 +1114,10 @@ function CustomNicknameModal({ modalProps, user }: { modalProps: RenderModalProp
         <Modal
             {...modalProps}
             size="sm"
-            title={customNicknames[user.id] ? "SMYNニックネームを変更" : "SMYNニックネームを追加"}
+            title={customNicknames[user.id] ? "Change SMYN Nickname" : "Add SMYN Nickname"}
             actions={[
                 {
-                    text: "保存",
+                    text: "Save",
                     variant: "primary",
                     onClick: async () => {
                         const trimmed = value.trim().slice(0, 32).trim();
@@ -1133,18 +1134,18 @@ function CustomNicknameModal({ modalProps, user }: { modalProps: RenderModalProp
                     }
                 },
                 {
-                    text: "キャンセル",
+                    text: "Cancel",
                     variant: "secondary",
                     onClick: modalProps.onClose
                 }
             ]}
         >
             <Heading tag="h3" style={{ marginBottom: 8, fontSize: "16px", fontWeight: "400", lineHeight: "1.25", color: "var(--text-subtle)" }}>
-                {"このユーザー用のカスタムSMYNニックネームを設定します。SMYNのテンプレート設定で {custom} を指定することで利用できます。"}
+                {"Set a custom SMYN nickname for this user. Make use of it by specifying {custom} in the SMYN template settings."}
             </Heading>
             <div style={{ paddingTop: "10px", flexGrow: 0 }}></div>
             <Heading tag="h3" style={{ marginBottom: 8, fontSize: "14px", fontWeight: 600 }}>
-                SMYNニックネーム
+                SMYN Nickname
             </Heading>
             <TextInput
                 value={value}
@@ -1162,7 +1163,7 @@ function CustomNicknameModal({ modalProps, user }: { modalProps: RenderModalProp
                     triggerNameRerender();
                 }}
             >
-                SMYNニックネームをリセット
+                Reset SMYN Nickname
             </TextButton>
             <div style={{ paddingTop: "10px", flexGrow: 0 }}></div>
         </Modal>
@@ -1181,7 +1182,9 @@ const userContextPatch: NavContextMenuPatchCallback = (children, { user }) => {
     (group || children).push(
         <Menu.MenuItem
             id="smyn-custom-nickname"
-            label={customNicknames[user.id] ? "SMYNニックネームを変更" : "SMYNニックネームを追加"}
+            label={customNicknames[user.id] ? "Change SMYN Nickname" : "Add SMYN Nickname"}
+            icon={PencilIcon}
+            leadingAccessory={{ type: "icon", icon: PencilIcon }}
             action={() => openModal(props => (
                 <ErrorBoundary>
                     <CustomNicknameModal modalProps={props} user={user} />
@@ -1199,168 +1202,168 @@ const settings = definePluginSettings({
     messages: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "メッセージにカスタム名前形式を表示する。",
+        description: "Display custom name format in messages.",
     },
     replies: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "返信にカスタム名前形式を表示する。",
+        description: "Display custom name format in replies.",
     },
     mentions: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "メンションにカスタム名前形式を表示する。",
+        description: "Display custom name format in mentions.",
     },
     typingIndicator: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "入力中インジケーターに、カスタム名前形式に挙げられた最初の利用可能な名前を表示する。",
+        description: "Display the first available name listed in your custom name format in the typing indicator.",
     },
     memberList: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "メンバーリスト、DM リスト、フレンドリスト、Active Now に、カスタム名前形式に挙げられた最初の利用可能な名前を表示する。",
+        description: "Display the first available name listed in your custom name format in the members list, DMs list, friends list, and Active Now.",
     },
     searchAutocomplete: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "メンションと検索の自動補完に、カスタム名前形式に挙げられた最初の利用可能な名前を表示する。",
+        description: "Display the first available name listed in your custom name format in mention and search autocomplete.",
     },
     profilePopout: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "プロフィールのポップアウトに、カスタム名前形式に挙げられた最初の利用可能な名前を表示する。",
+        description: "Display the first available name listed in your custom name format in profile popouts.",
     },
     voiceChannels: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "ボイスチャンネルに、カスタム名前形式に挙げられた最初の利用可能な名前を表示する。",
+        description: "Display the first available name listed in your custom name format in voice channels.",
     },
     reactions: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "リアクションのツールチップにカスタム名前形式に挙げられた最初の利用可能な名前を、リアクションのポップアウトにフルネームを表示する。",
+        description: "Display the first available name listed in your custom name format in reaction tooltips, and the full name in reaction popouts.",
     },
     styleDirectMessagesList: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "ホバーしなくても、未選択の項目に表示名エフェクトを表示する。無効にしても、選択中およびホバー中の項目は装飾されます。",
+        description: "Show display name effects on unselected entries without requiring hover. Selected and hovered entries are still styled when disabled.",
     },
     styleDirectMessagesMessages: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "ホバーしなくても、メッセージの送信者に表示名エフェクトを表示する。無効にしても、ホバー中の名前は装飾されます。",
+        description: "Show display name effects on message authors without requiring hover. Hovered names are still styled when disabled.",
     },
     styleFriendsList: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "ホバーしなくても表示名エフェクトを表示する。無効にしても、ホバー中の項目は装飾されます。",
+        description: "Show display name effects without requiring hover. Hovered entries are still styled when disabled.",
     },
     styleActiveNow: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "ホバーしなくても表示名エフェクトを表示する。無効にしても、ホバー中の項目は装飾されます。",
+        description: "Show display name effects without requiring hover. Hovered entries are still styled when disabled.",
     },
     discriminators: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Bot のユーザー名に識別子（ディスクリミネーター）を追加する。識別子はユーザー向けには廃止されましたが、Bot では今も使われています。デフォルトでは Bot のユーザー名はユーザーのグローバル名と同等であるため、複数の Bot が同じユーザー名になることがあります。識別子を追加すると、再び一意になります。",
+        description: "Append discriminators to usernames for bots. Discriminators were deprecated for users, but are still used for bots. By default, a bot's username is equivalent to a user's global name, therefore multiple bots can have the same username. Appending discriminators makes them unique again.",
     },
     hideDefaultAtSign: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "メンションと返信で、名前の前のデフォルトの \"@\" 記号を非表示にする。どちらかの機能が有効な場合にのみ適用されます。",
+        description: "Hide the default \"@\" symbol before the name in mentions and replies. Only applied if either feature is enabled.",
     },
     truncateAllNamesWithStreamerMode: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "配信者モード中は、ユーザー名だけでなくすべての名前を切り詰める。",
+        description: "Truncate all names, not just usernames, while in Streamer Mode.",
     },
     removeDuplicates: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "名前同士が同一の場合はそれらを取り除き、一意な名前だけを残す。",
+        description: "If any of the names are equivalent, remove them, leaving only the unique names.",
     },
     ignoreFonts: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "プライマリでない名前には、ユーザーのカスタム Nitro フォントに関係なく Discord のデフォルトフォントを使用する。",
+        description: "For the non-primary names, use Discord's default fonts regardless of the user's custom nitro font.",
     },
     ignoreEffects: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "プライマリでない名前には、プライマリのロールカラーのみを使用し、表示名エフェクトを省略する。",
+        description: "For non-primary names, use only the primary role color and omit display name effects.",
     },
     animateEffects: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "プライマリでない名前のロールグラデーションと表示名エフェクトをアニメーションさせる。これは \"Ignore Effects\" とモーション軽減によって無効化されます。",
+        description: "Animate role gradients and display name effects on non-primary names. This is disabled by \"Ignore Effects\" and reduced motion.",
     },
     alwaysAnimateEffects: {
         type: OptionType.BOOLEAN,
         default: false,
-        displayName: "エフェクトを常にアニメーション表示",
-        description: "ホバーしなくても、表示名エフェクトが表示される場面では強制的にアニメーションさせる。",
+        displayName: "Always Animate Effects",
+        description: "Force display name effects to animate when they would already be visible, even without hover.",
     },
     gradientGlow: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "サーバーのロールグラデーションが光るのと同じように、アニメーションするユーザーグラデーションにグロー（発光）を追加する。",
+        description: "Add a glow to animated user gradients the same way server role gradients glow.",
     },
     nameSeparator: {
         type: OptionType.STRING,
-        description: "名前同士の区切り文字。デフォルトは半角スペース1つです。",
+        description: "The separator to use between names. The default is a single space.",
         default: " ",
     },
     friendNameOnlyInDirectMessages: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "サーバーではなく DM でのみフレンド名を表示する。",
+        description: "Only display friend names when in DMs, and not in servers.",
     },
     customNameOnlyInDirectMessages: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "サーバーではなく DM でのみカスタム名を表示する。",
+        description: "Only display custom names when in DMs, and not in servers.",
     },
     includedNames: {
         type: OptionType.STRING,
-        description: "ユーザー名、表示名、ニックネーム、フレンド名、カスタム名を表示する順序。次のプレースホルダーを使用します： {user}, {display}, {nick}, {friend}, {custom}。名前が利用できない場合のフォールバックとして複数の候補を指定でき、{custom, friend, nick} のようにカンマで区切ります。名前ごとに接頭辞と接尾辞を最大3つまで付けられます。",
+        description: "The order to display usernames, display names, nicknames, friend names, and custom names. Use the following placeholders: {user}, {display}, {nick}, {friend}, {custom}. You can provide multiple name options to use as fallbacks if one is unavailable by separating them with commas as such: {custom, friend, nick}. You can have up to three prefixes and three suffixes per name.",
         default: "{custom, friend, nick} [{display}] (@{user})",
         isValid: validTemplate,
     },
     customNameColor: {
         type: OptionType.STRING,
-        description: "ユーザーに割り当てたカスタム名が最初に表示される名前でない場合に使う色。有効な CSS の値を入力できます。\"Role\" を使うと、ユーザーの最上位ロールの色、Nitro エフェクトの色、または有効な場合は IRCColors の色に従います。\"Role+-#\" を使うと、そのパーセンテージ分だけ明るさを調整できます（例： \"Role+15\"）",
+        description: "The color to use for the custom name you assigned a user if it's not the first displayed. Accepts any valid CSS input. Use \"Role\" to follow the user's top role colors, nitro effect colors, or IRCColors color if enabled. Use \"Role+-#\" to adjust the brightness by that percentage (ex: \"Role+15\")",
         default: "Role-25",
         isValid: validColor,
     },
     friendNameColor: {
         type: OptionType.STRING,
-        description: "フレンドのニックネームが最初に表示される名前でない場合に使う色。有効な CSS の値を入力できます。\"Role\" を使うと、ユーザーの最上位ロールの色、Nitro エフェクトの色、または有効な場合は IRCColors の色に従います。\"Role+-#\" を使うと、そのパーセンテージ分だけ明るさを調整できます（例： \"Role+15\"）",
+        description: "The color to use for a friend's nickname if it's not the first displayed. Accepts any valid CSS input. Use \"Role\" to follow the user's top role colors, nitro effect colors, or IRCColors color if enabled. Use \"Role+-#\" to adjust the brightness by that percentage (ex: \"Role+15\")",
         default: "Role-25",
         isValid: validColor,
     },
     nicknameColor: {
         type: OptionType.STRING,
-        description: "ニックネームが最初に表示される名前でない場合に使う色。有効な CSS の値を入力できます。\"Role\" を使うと、ユーザーの最上位ロールの色、Nitro エフェクトの色、または有効な場合は IRCColors の色に従います。\"Role+-#\" を使うと、そのパーセンテージ分だけ明るさを調整できます（例： \"Role+15\"）",
+        description: "The color to use for the nickname if it's not the first displayed. Accepts any valid CSS input. Use \"Role\" to follow the user's top role colors, nitro effect colors, or IRCColors color if enabled. Use \"Role+-#\" to adjust the brightness by that percentage (ex: \"Role+15\")",
         default: "Role-25",
         isValid: validColor,
     },
     displayNameColor: {
         type: OptionType.STRING,
-        description: "表示名が最初に表示される名前でない場合に使う色。有効な CSS の値を入力できます。\"Role\" を使うと、ユーザーの最上位ロールの色、Nitro エフェクトの色、または有効な場合は IRCColors の色に従います。\"Role+-#\" を使うと、そのパーセンテージ分だけ明るさを調整できます（例： \"Role+15\"）",
+        description: "The color to use for the display name if it's not the first displayed. Accepts any valid CSS input. Use \"Role\" to follow the user's top role colors, nitro effect colors, or IRCColors color if enabled. Use \"Role+-#\" to adjust the brightness by that percentage (ex: \"Role+15\")",
         default: "Role-25",
         isValid: validColor,
     },
     usernameColor: {
         type: OptionType.STRING,
-        description: "ユーザー名が最初に表示される名前でない場合に使う色。有効な CSS の値を入力できます。\"Role\" を使うと、ユーザーの最上位ロールの色、Nitro エフェクトの色、または有効な場合は IRCColors の色に従います。\"Role+-#\" を使うと、そのパーセンテージ分だけ明るさを調整できます（例： \"Role+15\"）",
+        description: "The color to use for the username if it's not the first displayed. Accepts any valid CSS input. Use \"Role\" to follow the user's top role colors, nitro effect colors, or IRCColors color if enabled. Use \"Role+-#\" to adjust the brightness by that percentage (ex: \"Role+15\")",
         default: "Role-25",
         isValid: validColor,
     },
     triggerNameRerender: {
         type: OptionType.BOOLEAN,
-        description: "この設定を切り替えて、名前の再描画をトリガーする。",
+        description: "Trigger a name rerender by toggling this setting.",
         default: false,
         hidden: true
     },
@@ -1368,7 +1371,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "ShowMeYourName",
-    description: "カスタムニックネーム、フレンドニックネーム、サーバーニックネーム、表示名、ユーザー名を、任意の組み合わせでチャットに表示します。",
+    description: "Display any permutation of custom nicknames, friend nicknames, server nicknames, display names, and usernames in chat.",
     authors: [EquicordDevs.Etorix, Devs.Rini, Devs.TheKodeToad, Devs.sadan, Devs.prism, EquicordDevs.penguinwokrs],
     tags: ["Appearance", "Customisation"],
     searchTerms: ["SMYN", "Nicknames", "Custom Nicknames"],

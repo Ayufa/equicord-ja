@@ -51,23 +51,24 @@ const enum MenuItemParentType {
 
 export const settings = definePluginSettings({
     permissionsSortOrder: {
-        description: "ユーザーにある権限がどのロールによって付与されたかを定義する際の並び替え方法",
+        description: "The sort method used for defining which role grants an user a certain permission",
         type: OptionType.SELECT,
         options: [
-            { label: "最も高いロール", value: PermissionsSortOrder.HighestRole, default: true },
-            { label: "最も低いロール", value: PermissionsSortOrder.LowestRole }
+            { label: "Highest Role", value: PermissionsSortOrder.HighestRole, default: true },
+            { label: "Lowest Role", value: PermissionsSortOrder.LowestRole }
         ]
     },
 });
 
-function MenuItem(guildId: string, { id, type, withIcon }: { id?: string, type?: MenuItemParentType, withIcon?: boolean; }) {
+function MenuItem(guildId: string, { id, type }: { id?: string, type?: MenuItemParentType; }) {
     if (type === MenuItemParentType.User && !GuildMemberStore.isMember(guildId, id!)) return null;
 
     return (
         <Menu.MenuItem
             id="perm-viewer-permissions"
-            label="権限を表示"
-            leadingAccessory={withIcon ? { type: "icon", icon: SafetyIcon } : undefined}
+            label="View Permissions"
+            icon={SafetyIcon}
+            leadingAccessory={{ type: "icon", icon: SafetyIcon }}
             action={() => {
                 const guild = GuildStore.getGuild(guildId);
 
@@ -127,7 +128,7 @@ function MenuItem(guildId: string, { id, type, withIcon }: { id?: string, type?:
     );
 }
 
-function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentType, withIcon = false): NavContextMenuPatchCallback {
+function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentType): NavContextMenuPatchCallback {
     return (children, props) => {
         if (
             !props ||
@@ -141,9 +142,9 @@ function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentT
         const group = findGroupChildrenByChildId(childId, children);
 
         const item = match(type)
-            .with(MenuItemParentType.User, () => MenuItem(props.guildId, { id: props.user.id, type, withIcon }))
-            .with(MenuItemParentType.Channel, () => MenuItem(props.guild.id, { id: props.channel.id, type, withIcon }))
-            .with(MenuItemParentType.Guild, () => MenuItem(props.guild.id, { withIcon }))
+            .with(MenuItemParentType.User, () => MenuItem(props.guildId, { id: props.user.id, type }))
+            .with(MenuItemParentType.Channel, () => MenuItem(props.guild.id, { id: props.channel.id, type }))
+            .with(MenuItemParentType.Guild, () => MenuItem(props.guild.id, {}))
             .otherwise(() => null);
 
         if (item == null) return;
@@ -161,9 +162,10 @@ function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentT
 
 export default definePlugin({
     name: "PermissionsViewer",
-    description: "ユーザーやチャンネルが持つ権限と、サーバーのロールを表示します",
+    description: "View the permissions a user or channel has, and the roles of a server",
     tags: ["Servers", "Roles", "Utility"],
     authors: [Devs.Nuckyz, Devs.Ven],
+    isModified: true,
     settings,
 
     patches: [
@@ -195,7 +197,7 @@ export default definePlugin({
                 )}
             >
                 {popoutProps => (
-                    <TooltipContainer text="権限を表示">
+                    <TooltipContainer text="View Permissions">
                         <Button
                             {...popoutProps}
                             ref={buttonRef}
@@ -215,6 +217,6 @@ export default definePlugin({
         "user-context": makeContextMenuPatch("roles", MenuItemParentType.User),
         "channel-context": makeContextMenuPatch(["mute-channel", "unmute-channel"], MenuItemParentType.Channel),
         "guild-context": makeContextMenuPatch("privacy", MenuItemParentType.Guild),
-        "guild-header-popout": makeContextMenuPatch("privacy", MenuItemParentType.Guild, true)
+        "guild-header-popout": makeContextMenuPatch("privacy", MenuItemParentType.Guild)
     }
 });

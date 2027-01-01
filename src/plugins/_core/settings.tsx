@@ -4,25 +4,32 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { definePluginSettings } from "@api/Settings";
-import { BackupRestoreIcon, CloudIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
+import { definePluginSettings, Settings } from "@api/Settings";
+import { BackupRestoreIcon, BookCheckIcon, CloudIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, UpdaterIcon } from "@components/Icons";
 import {
     BackupAndRestoreTab,
     ChangelogTab,
     CloudTab,
     PatchHelperTab,
+    PluginPresetsTab,
     PluginsTab,
     ThemesTab,
     UpdaterTab,
     VencordTab,
 } from "@components/settings";
+import { pluginMatchesSearch } from "@components/settings/tabs/plugins";
+import { getSwitches } from "@components/settings/tabs/vencord";
+import { getThemeInfo } from "@main/themes";
 import { gitHashShort } from "@shared/vencordUserAgent";
 import { Devs } from "@utils/constants";
 import { isTruthy } from "@utils/guards";
+import { useAwaiter } from "@utils/react";
 import definePlugin, { IconProps, OptionType } from "@utils/types";
-import { waitFor } from "@webpack";
+import { filters, mapMangledModuleLazy, waitFor } from "@webpack";
 import { React } from "@webpack/common";
 import type { ComponentType, PropsWithChildren, ReactNode } from "react";
+
+import Plugins from "~plugins";
 
 const enum LayoutType {
     ROOT = 0,
@@ -55,6 +62,49 @@ let LayoutTypes = {
 };
 waitFor(["SECTION", "SIDEBAR_ITEM", "PANEL", "CUSTOM"], v => LayoutTypes = v);
 
+const SettingsSearch = mapMangledModuleLazy('query:"",isActive:!1,isFocused:!1,selected:null', {
+    store: filters.byProps("useField", "getField")
+});
+
+function useSearchQuery(): string {
+    return SettingsSearch.store?.useField("query") ?? "";
+}
+
+function usePluginQuery() {
+    const query = useSearchQuery();
+    const search = query.toLowerCase();
+    if ("plugins".startsWith(search)) return "";
+
+    return Object.values(Plugins).some(p =>
+        !p.hidden && (p.settings?.def || !p.name.endsWith("API")) && pluginMatchesSearch(p, search)
+    ) ? query : "";
+}
+
+function useThemeQuery() {
+    const query = useSearchQuery();
+    const search = query.toLowerCase();
+    const isSearching = query !== "";
+    const [names] = useAwaiter(async () => {
+        if (!isSearching) return [];
+
+        const localThemes = await VencordNative.themes.getThemesList();
+        const onlineNames = await Promise.all(Settings.themeLinks.map(async link => {
+            if (Settings.themeNames[link]) return Settings.themeNames[link];
+            try {
+                const res = await fetch(link);
+                return res.ok ? getThemeInfo(await res.text(), link).name : "";
+            } catch {
+                return "";
+            }
+        }));
+
+        return [...localThemes.map(t => t.name), ...onlineNames];
+    }, { fallbackValue: [], deps: [isSearching] });
+    if ("themes".startsWith(search)) return "";
+
+    return names.some(name => name.toLowerCase().includes(search)) ? query : "";
+}
+
 type SettingsLocation =
     | "top"
     | "aboveNitro"
@@ -82,6 +132,7 @@ interface EntryOptions {
     panelTitle?: string;
     Component: ComponentType<{}>;
     Icon: ComponentType<IconProps>;
+    useSearchTerms?(): string[];
 }
 
 interface SettingsLayoutBuilder {
@@ -92,26 +143,26 @@ interface SettingsLayoutBuilder {
 const settings = definePluginSettings({
     settingsLocation: {
         type: OptionType.SELECT,
-        description: "Equicord 設定セクションを表示する場所",
+        description: "Where to put the Equicord settings section",
         options: [
-            { label: "一番上", value: "top" },
-            { label: "請求セクションの上", value: "aboveNitro", default: true },
-            { label: "請求セクションの下", value: "belowNitro" },
-            { label: "ゲームとアプリの設定の上", value: "aboveActivity" },
-            { label: "ゲームとアプリの設定の下", value: "belowActivity" },
-            { label: "一番下", value: "bottom" },
+            { label: "At the very top", value: "top" },
+            { label: "Above Billing section", value: "aboveNitro", default: true },
+            { label: "Below Billing section", value: "belowNitro" },
+            { label: "Above Games & Apps Settings", value: "aboveActivity" },
+            { label: "Below Games & Apps Settings", value: "belowActivity" },
+            { label: "At the very bottom", value: "bottom" },
         ] as { label: string; value: SettingsLocation; default?: boolean; }[]
     },
     includeVencordInfoWhenCopying: {
         type: OptionType.BOOLEAN,
-        description: "設定ページ左下のバージョン情報をクリックしたとき、Equicord の情報 (Equicord、Electron、Chromium) もコピーする",
+        description: "Also copy Equicord info (Equicord, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page",
         default: true
     }
 });
 
 export default definePlugin({
     name: "Settings",
-    description: "設定UIとデバッグ情報を追加する",
+    description: "Adds Settings UI and debug info",
     authors: [Devs.Ven, Devs.Megu],
     tags: ["Utility"],
     required: true,
@@ -148,7 +199,7 @@ export default definePlugin({
     ],
 
     buildEntry(options: EntryOptions): SettingsLayoutNode {
-        const { key, title, panelTitle = title, Component, Icon } = options;
+        const { key, title, panelTitle = title, Component, Icon, useSearchTerms } = options;
 
         const panel: SettingsLayoutNode = {
             key: key + "_panel",
@@ -161,7 +212,7 @@ export default definePlugin({
                     type: LayoutTypes.CUSTOM,
                     key: key + "_custom",
                     Component: Component,
-                    useSearchTerms: () => [title]
+                    useSearchTerms: () => [title, ...useSearchTerms?.() ?? []]
                 }]
             }]
         };
@@ -187,51 +238,70 @@ export default definePlugin({
             buildEntry({
                 key: "equicord_main",
                 title: "Equicord",
-                panelTitle: "Equicord 設定",
+                panelTitle: "Equicord Settings",
                 Component: VencordTab,
-                Icon: MainSettingsIcon
+                Icon: MainSettingsIcon,
+                useSearchTerms: () => [
+                    ...getSwitches().filter(isTruthy).map(s => s.title),
+                    "QuickCSS",
+                    "Notification Log",
+                    "Notification Style",
+                    "Notification Position",
+                    "Notification Timeout"
+                ]
             }),
             buildEntry({
                 key: "equicord_plugins",
-                title: "プラグイン",
-                Component: PluginsTab,
-                Icon: PluginsIcon
+                title: "Plugins",
+                Component: () => <PluginsTab query={usePluginQuery()} />,
+                Icon: PluginsIcon,
+                useSearchTerms: () => [usePluginQuery()]
+            }),
+            buildEntry({
+                key: "equicord_plugin_presets",
+                title: "Plugin Presets",
+                Component: PluginPresetsTab,
+                Icon: BookCheckIcon
             }),
             buildEntry({
                 key: "equicord_themes",
-                title: "テーマ",
-                Component: ThemesTab,
-                Icon: PaintbrushIcon
+                title: "Themes",
+                Component: () => <ThemesTab query={useThemeQuery()} />,
+                Icon: PaintbrushIcon,
+                useSearchTerms: () => ["Online Themes", useThemeQuery()]
             }),
             !IS_UPDATER_DISABLED && UpdaterTab && buildEntry({
                 key: "equicord_updater",
-                title: "アップデーター",
-                panelTitle: "Equicord アップデーター",
+                title: "Updater",
+                panelTitle: "Equicord Updater",
                 Component: UpdaterTab,
-                Icon: UpdaterIcon
+                Icon: UpdaterIcon,
+                useSearchTerms: () => ["Automatically update", "Repository"]
             }),
             buildEntry({
                 key: "equicord_changelog",
-                title: "変更履歴",
+                title: "Changelog",
                 Component: ChangelogTab,
                 Icon: LogIcon,
             }),
             buildEntry({
                 key: "equicord_cloud",
-                title: "クラウド",
-                panelTitle: "Equicord クラウド",
+                title: "Cloud",
+                panelTitle: "Equicord Cloud",
                 Component: CloudTab,
-                Icon: CloudIcon
+                Icon: CloudIcon,
+                useSearchTerms: () => ["Cloud Integration", "Cloud Backend", "Settings Sync"]
             }),
             buildEntry({
                 key: "equicord_backup_restore",
-                title: "バックアップと復元",
+                title: "Backup & Restore",
                 Component: BackupAndRestoreTab,
-                Icon: BackupRestoreIcon
+                Icon: BackupRestoreIcon,
+                useSearchTerms: () => ["Import Settings", "Export Settings"]
             }),
             !IS_STANDALONE && PatchHelperTab && buildEntry({
                 key: "equicord_patch_helper",
-                title: "パッチヘルパー",
+                title: "Patch Helper",
                 Component: PatchHelperTab,
                 Icon: PatchHelperIcon
             }),
@@ -241,7 +311,7 @@ export default definePlugin({
         const equicordSection: SettingsLayoutNode = {
             key: "equicord_section",
             type: LayoutTypes.SECTION,
-            useTitle: () => "Equicord 設定",
+            useTitle: () => "Equicord Settings",
             buildLayout: () => equicordEntries
         };
 

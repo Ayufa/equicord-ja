@@ -7,6 +7,7 @@
 import { CodeBlock } from "@components/CodeBlock";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
+import { CloudDownloadIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { Text } from "@components/Text";
@@ -84,7 +85,7 @@ function ColorContextMenu({ colorKeys }: { colorKeys: string[]; }) {
         <Menu.Menu
             navId="vc-ic-colors-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="アイコンビューアーの色"
+            aria-label="Icon Viewer Colors"
         >
             <Menu.MenuControlItem
                 id="vc-ic-colors-search"
@@ -158,16 +159,21 @@ function OtherContextMenu({ iconName, Icon, color }: { iconName: string; Icon: I
         <Menu.Menu
             navId="vc-ic-other-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="アイコンのオプション"
+            aria-label="Icon Options"
         >
             <Menu.MenuItem
                 id="log-console"
-                label="コンソールにログ出力"
+                label="Log to Console"
                 icon={BugIcon}
                 leadingAccessory={{ type: "icon", icon: BugIcon }}
                 action={() => logger.info(Icon)}
             />
-            <Menu.MenuItem id="save" label="名前を付けて保存...">
+            <Menu.MenuItem
+                id="save"
+                label="Save As..."
+                icon={CloudDownloadIcon}
+                leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
+            >
                 <Menu.MenuItem
                     id="save-png"
                     label="PNG"
@@ -238,7 +244,7 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
             title={iconName}
             actions={[
                 {
-                    text: "アクション",
+                    text: "Actions",
                     variant: "primary",
                     onClick: openOtherMenu
                 }
@@ -269,8 +275,8 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
                 </Flex>
             </Flex>
             <div className="vc-ic-use-as">
-                <Text size="md" weight="semibold">使い方</Text>
-                <Text size="sm" color="text-muted">クリックでコピー</Text>
+                <Text size="md" weight="semibold">Usage</Text>
+                <Text size="sm" color="text-muted">Click to copy</Text>
             </div>
             {/* for some reason i cant make this shit codeblock full width, FF 15 */}
             <Clickable className="vc-ic-codeblock-wrapper" onClick={() => copyWithToast(findCode, "Copied!")}>
@@ -287,18 +293,18 @@ export function openIconModal(iconName: string, Icon: Icon) {
 export function SettingsAbout() {
     return (
         <>
-            <Heading tag="h3" className={Margins.bottom8}>機能</Heading>
+            <Heading tag="h3" className={Margins.bottom8}>Features</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
-                    <li>アイコンのプレビュー</li>
-                    <li>アイコン名とCSS変数をコピー</li>
-                    <li>さまざまな形式（SVG、PNG、GIFなど）でアイコンをダウンロード</li>
-                    <li>プラグイン用に用意されたアイコンの検索コードをコピー</li>
-                    <li>関数のコンテキストでアイコンを検索</li>
-                    <li>色名を右クリックして色を検索</li>
+                    <li>Preview icons</li>
+                    <li>Copy icon names and CSS variables</li>
+                    <li>Download icons in different formats (SVG, PNG, GIF, etc.)</li>
+                    <li>Copy pre-made icon finds for your plugins</li>
+                    <li>Find icons by function context</li>
+                    <li>Search for colors by right-clicking the color name</li>
                 </ul>
             </Paragraph>
-            <Heading tag="h3" className={Margins.bottom8}>謝辞</Heading>
+            <Heading tag="h3" className={Margins.bottom8}>Special thanks</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
                     <li>krystalskullofficial._.</li>

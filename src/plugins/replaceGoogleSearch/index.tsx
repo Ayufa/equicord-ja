@@ -32,22 +32,22 @@ const enum ReplacementEngineValue {
 
 const settings = definePluginSettings({
     customEngineName: {
-        description: "カスタム検索エンジンの名前",
+        description: "Name of the custom search engine",
         type: OptionType.STRING,
         placeholder: "Google"
     },
     customEngineURL: {
-        displayName: "カスタムエンジンのURL",
-        description: "使用する検索エンジンのURL",
+        displayName: "Custom Engine URL",
+        description: "The URL of your Engine",
         type: OptionType.STRING,
         placeholder: "https://google.com/search?q="
     },
     replacementEngine: {
-        description: "メニューを追加する代わりに、特定の検索エンジンに置き換える",
+        description: "Replace with a specific search engine instead of adding a menu",
         type: OptionType.SELECT,
         options: [
-            { label: "オフ", value: ReplacementEngineValue.OFF, default: true },
-            { label: "カスタムエンジン", value: ReplacementEngineValue.CUSTOM },
+            { label: "Off", value: ReplacementEngineValue.OFF, default: true },
+            { label: "Custom Engine", value: ReplacementEngineValue.CUSTOM },
             ...Object.keys(DefaultEngines).map(engine => ({ label: engine, value: engine }))
         ]
     }
@@ -76,7 +76,9 @@ function makeSearchItem(src: string) {
 
         return (
             <Menu.MenuItem
-                label={`${name} で検索`}
+                label={`Search with ${name}`}
+                icon={SearchIcon}
+                leadingAccessory={{ type: "icon", icon: SearchIcon }}
                 key="search-custom-engine"
                 id="vc-search-custom-engine"
                 action={() => search(src, Engines[name!])}
@@ -86,7 +88,7 @@ function makeSearchItem(src: string) {
 
     return (
         <Menu.MenuItem
-            label="テキストを検索"
+            label="Search Text"
             key="search-text"
             id="vc-search-text"
             leadingAccessory={{ type: "icon", icon: SearchIcon }}
@@ -121,9 +123,10 @@ const messageContextMenuPatch: NavContextMenuPatchCallback = (children, _props) 
 migratePluginSettings("ReplaceGoogleSearch", "Search");
 export default definePlugin({
     name: "ReplaceGoogleSearch",
-    description: "Google検索を別の検索エンジンに置き換えます",
+    description: "Replaces the Google search with different Engine(s)",
     tags: ["Utility", "Customisation"],
     authors: [Devs.Moxxie, Devs.Ethan],
+    isModified: true,
 
     settings,
 

@@ -6,7 +6,7 @@
 
 import { Button } from "@components/Button";
 import { Flex } from "@components/Flex";
-import { InfoIcon } from "@components/Icons";
+import { CopyIcon, CopyIdIcon, InfoIcon, OpenExternalIcon, TrashIcon, UserIcon } from "@components/Icons";
 import { Text } from "@components/Text";
 import { DBMessageRecord, deleteMessageIDB, deleteMessagesBulkIDB } from "@equicordplugins/messageLoggerEnhanced/db";
 import { cl, clearLogs, settings } from "@equicordplugins/messageLoggerEnhanced/index";
@@ -17,7 +17,7 @@ import { copyWithToast, openUserProfile } from "@utils/discord";
 import { LazyComponent } from "@utils/react";
 import { Channel, RenderModalProps, type User } from "@vencord/discord-types";
 import { find, findByCodeLazy } from "@webpack";
-import { Alerts, ChannelStore, closeAllModals, ContextMenuApi, FluxDispatcher, GuildStore, Menu, Modal, NavigationRouter, openModal, React, TabBar, TextInput, Tooltip, useMemo, useRef, useState } from "@webpack/common";
+import { Alerts, ChannelStore, closeAllModals, ContextMenuApi, FluxDispatcher, GuildStore, Menu, Modal, moment, NavigationRouter, openModal, React, TabBar, TextInput, Tooltip, useMemo, useRef, useState } from "@webpack/common";
 
 import { useMessages } from "./hooks";
 
@@ -39,12 +39,6 @@ export enum LogTabs {
     EDITED = "Edited",
     GHOST_PING = "Ghost Pinged"
 }
-
-const LogTabLabels: Record<LogTabs, string> = {
-    [LogTabs.DELETED]: "削除済み",
-    [LogTabs.EDITED]: "編集済み",
-    [LogTabs.GHOST_PING]: "ゴーストピング"
-};
 
 interface Props {
     modalProps: RenderModalProps;
@@ -81,29 +75,45 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                             className={cl("modal-tab-bar-item")}
                             id={LogTabs.DELETED}
                         >
-                            削除済み
+                            Deleted
                         </TabBar.Item>
                         <TabBar.Item
                             className={cl("modal-tab-bar-item")}
                             id={LogTabs.EDITED}
                         >
-                            編集済み
+                            Edited
                         </TabBar.Item>
                         <TabBar.Item
                             className={cl("modal-tab-bar-item")}
                             id={LogTabs.GHOST_PING}
                         >
-                            ゴーストピング
+                            Ghost Pinged
                         </TabBar.Item>
                     </TabBar>
                     <div className={cl("modal-filter")}>
-                        <TextInput value={queryEh} onChange={e => setQuery(e)} placeholder="メッセージをフィルター" />
+                        <TextInput value={queryEh} onChange={e => setQuery(e)} placeholder="Filter Messages" />
+                        <Tooltip
+                            tooltipClassName={cl("modal-filter-help")}
+                            text={
+                                <>
+                                    <div>server:name or ID</div>
+                                    <div>channel:name or ID</div>
+                                    <div>user:name or ID</div>
+                                    <div>message:ID</div>
+                                    <div>has:attachment, image, video, embed or link</div>
+                                    <div>before:, after: or around:2026-01-31</div>
+                                    <div>Start a filter with ! to exclude matches</div>
+                                </>
+                            }
+                        >
+                            {props => <div {...props} className={cl("modal-filter-icon")}><InfoIcon /></div>}
+                        </Tooltip>
                     </div>
                 </div>
             }
             actions={[
                 {
-                    text: `${sortNewest ? "古い順" : "新しい順"}に並び替え`,
+                    text: `Sort ${sortNewest ? "Oldest First" : "Newest First"}`,
                     variant: "secondary",
                     onClick: () => {
                         setSortNewest(e => {
@@ -115,15 +125,15 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                     }
                 },
                 {
-                    text: "表示中のログをクリア",
+                    text: "Clear Visible Logs",
                     variant: "critical-secondary",
                     disabled: messages?.length === 0,
                     onClick: () => Alerts.show({
-                        title: "ログをクリア",
-                        body: `${messages.length} 件のログをクリアしてもよろしいですか？`,
-                        confirmText: "クリア",
+                        title: "Clear Logs",
+                        body: `Are you sure you want to clear ${messages.length} logs`,
+                        confirmText: "Clear",
                         confirmVariant: "critical-primary",
-                        cancelText: "キャンセル",
+                        cancelText: "Cancel",
                         onConfirm: async () => {
                             await deleteMessagesBulkIDB(messages.map(e => e.message_id));
                             reset();
@@ -131,14 +141,14 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                     })
                 },
                 {
-                    text: "すべてのログをクリア",
+                    text: "Clear All Logs",
                     variant: "critical-primary",
                     onClick: () => Alerts.show({
-                        title: "ログをクリア",
-                        body: "すべてのログをクリアしてもよろしいですか？",
-                        confirmText: "クリア",
+                        title: "Clear Logs",
+                        body: "Are you sure you want to clear all the logs",
+                        confirmText: "Clear",
                         confirmVariant: "critical-primary",
-                        cancelText: "キャンセル",
+                        cancelText: "Cancel",
                         onConfirm: async () => {
                             await clearLogs();
                             reset();
@@ -209,7 +219,7 @@ function LogsContent({ visibleMessages, canLoadMore, sortNewest, tab, reset, han
                     style={{ marginTop: "1rem", width: "100%" }}
                     size="small" onClick={() => handleLoadMore()}
                 >
-                    さらに読み込む
+                    Load More
                 </Button>
             }
         </div>
@@ -237,10 +247,10 @@ function NoResults({ tab }: { tab: LogTabs; }) {
     return (
         <div className={cl("modal-empty-logs", "modal-content-inner")} style={{ textAlign: "center" }}>
             <Text size="lg">
-                <b>{LogTabLabels[tab]}</b> には結果がありません。
+                No results in <b>{tab}</b>.
             </Text>
             <Text size="lg" style={{ marginTop: "0.2rem" }}>
-                <b>{LogTabLabels[nextTab as LogTabs]}</b> や <b>{LogTabLabels[lastTab as LogTabs]}</b> を試してみてください
+                Maybe try <b>{nextTab}</b> or <b>{lastTab}</b>
             </Text>
         </div>
     );
@@ -252,12 +262,12 @@ function EmptyLogs({ hasQuery, reset: forceUpdate }: { hasQuery: boolean; reset:
             <Flex flexDirection="column" style={{ position: "relative" }}>
 
                 <Text size="lg">
-                    空っぽです
+                    Empty eh
                 </Text>
 
                 {!hasQuery && (
                     <>
-                        <Tooltip text="ML Enhanced はログを IndexedDB に保存するようになりました。ログフォルダーから古いログをインポートする必要があります。インポートしても既存のログは上書きされません">
+                        <Tooltip text="ML Enhanced now stores logs in indexeddb. You need to import your old logs from the logs directory. Importing wont overwrite existing logs">
                             {({ onMouseEnter, onMouseLeave }) => (
                                 <div
                                     className={cl("modal-info-icon")}
@@ -270,7 +280,7 @@ function EmptyLogs({ hasQuery, reset: forceUpdate }: { hasQuery: boolean; reset:
                         </Tooltip>
 
                         <Button onClick={() => importLogs().then(() => forceUpdate())}>
-                            ログをインポート
+                            Import Logs
                         </Button>
                     </>
                 )}
@@ -284,7 +294,7 @@ function LoadingLogs({ tab }: { tab: LogTabs; }) {
         <div className={cl("modal-empty-logs", "modal-content-inner")} style={{ textAlign: "center" }}>
             <Flex flexDirection="column" style={{ position: "relative" }}>
                 <Text size="lg">
-                    {LogTabLabels[tab]} のログを読み込み中...
+                    Loading {tab} Logs...
                 </Text>
             </Flex>
         </div>
@@ -304,6 +314,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
 
     const channel = ChannelStore.getChannel(message?.channel_id);
     const guild = GuildStore.getGuild(channel?.guild_id);
+    const { deletedTimestamp } = log.message;
 
     return (
         <div
@@ -318,7 +329,9 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="jump-to-message"
                             id="jump-to-message"
-                            label="メッセージへ移動"
+                            label="Jump To Message"
+                            icon={OpenExternalIcon}
+                            leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
                             action={() => {
                                 NavigationRouter.transitionTo(`/channels/${ChannelStore.getChannel(message.channel_id)?.guild_id ?? "@me"}/${message.channel_id}${message.id ? "/" + message.id : ""}`);
                                 closeAllModals();
@@ -327,7 +340,9 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="open-user-profile"
                             id="open-user-profile"
-                            label="ユーザープロフィールを開く"
+                            label="Open user profile"
+                            icon={UserIcon}
+                            leadingAccessory={{ type: "icon", icon: UserIcon }}
                             action={() => {
                                 closeAllModals();
                                 openUserProfile(message.author.id);
@@ -337,28 +352,36 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="copy-content"
                             id="copy-content"
-                            label="内容をコピー"
+                            label="Copy Content"
+                            icon={CopyIcon}
+                            leadingAccessory={{ type: "icon", icon: CopyIcon }}
                             action={() => copyWithToast(message.content)}
                         />
 
                         <Menu.MenuItem
                             key="copy-user-id"
                             id="copy-user-id"
-                            label="ユーザー ID をコピー"
+                            label="Copy User ID"
+                            icon={CopyIdIcon}
+                            leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.author.id)}
                         />
 
                         <Menu.MenuItem
                             key="copy-message-id"
                             id="copy-message-id"
-                            label="メッセージ ID をコピー"
+                            label="Copy Message ID"
+                            icon={CopyIdIcon}
+                            leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.id)}
                         />
 
                         <Menu.MenuItem
                             key="copy-channel-id"
                             id="copy-channel-id"
-                            label="チャンネル ID をコピー"
+                            label="Copy Channel ID"
+                            icon={CopyIdIcon}
+                            leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.channel_id)}
                         />
 
@@ -368,7 +391,9 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                                 <Menu.MenuItem
                                     key="copy-server-id"
                                     id="copy-server-id"
-                                    label="サーバー ID をコピー"
+                                    label="Copy Server ID"
+                                    icon={CopyIdIcon}
+                                    leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                                     action={() => copyWithToast(log.message.guildId!)}
                                 />
                             )
@@ -377,7 +402,9 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="delete-log"
                             id="delete-log"
-                            label="ログを削除"
+                            label="Delete Log"
+                            icon={TrashIcon}
+                            leadingAccessory={{ type: "icon", icon: TrashIcon }}
                             color="danger"
                             action={() =>
                                 deleteMessageIDB(log.message.id).then(() => reset())
@@ -387,8 +414,22 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                     </Menu.Menu>
                 );
             }}>
+            {isGroupStart && (
+                <div className={cl("modal-from")}>
+                    {settings.store.ShowWhereMessageIsFrom && channel?.isDM() && (
+                        <span>From {message.author.username}'s DMs</span>
+                    )}
+                    {settings.store.ShowWhereMessageIsFrom && channel?.isGroupDM() && channel.name && (
+                        <span>From {channel.name} Group DM</span>
+                    )}
+                    {settings.store.ShowWhereMessageIsFrom && channel?.name && guild && (
+                        <span>From {channel.name} in {guild.name}</span>
+                    )}
+                    {deletedTimestamp && <span>Deleted {moment(deletedTimestamp).format("lll")}</span>}
+                </div>
+            )}
             <MessagePreview
-                className={`${cl("modal-msg-preview")} ${message.deleted ? "messagelogger-deleted" : ""}`}
+                className={cl("modal-msg-preview")}
                 author={message.author}
                 message={message}
                 channel={ChannelStore.getChannel(message.channel_id) || new PrivateChannelRecord({ id: "" })}
@@ -396,15 +437,6 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                 isGroupStart={isGroupStart}
                 hideSimpleEmbedContent={false}
             />
-            {settings.store.ShowWhereMessageIsFrom && channel?.isDM() && message?.author && (
-                <span className={`${cl("modal-from")} ${message.deleted ? cl("modal-from-deleted") : cl("modal-from-edited")}`}>{message.author.username} の DM から</span>
-            )}
-            {settings.store.ShowWhereMessageIsFrom && channel?.isGroupDM() && channel?.name && (
-                <span className={`${cl("modal-from")} ${message.deleted ? cl("modal-from-deleted") : cl("modal-from-edited")}`}>{channel.name} グループ DM から</span>
-            )}
-            {settings.store.ShowWhereMessageIsFrom && !channel?.isDM() && !channel?.isGroupDM() && channel?.name && guild?.name && (
-                <span className={`${cl("modal-from")} ${message.deleted ? cl("modal-from-deleted") : cl("modal-from-edited")}`}>{guild.name} の {channel.name} から</span>
-            )}
         </div>
     );
 }
@@ -419,6 +451,10 @@ function isGroupStart(
     if (!currentMessage || !previousMessage) return true;
 
     if (currentMessage.id === previousMessage.id) return true;
+
+    if (currentMessage.channel_id !== previousMessage.channel_id) return true;
+
+    if (currentMessage.deletedTimestamp?.slice(0, 16) !== previousMessage.deletedTimestamp?.slice(0, 16)) return true;
 
     const [newestMessage, oldestMessage] = sortNewest
         ? [previousMessage, currentMessage]

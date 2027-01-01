@@ -7,6 +7,7 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { UserIcon } from "@components/Icons";
 import alwaysExpandProfiles from "@equicordplugins/alwaysExpandProfiles";
 import { Devs } from "@utils/constants";
 import { fetchUserProfile, getCurrentChannel, openUserProfile } from "@utils/discord";
@@ -35,7 +36,9 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
         >
             <Menu.MenuItem
                 id="vc-ap-view-alternate-popout"
-                label={prioritizeServerProfile ? "アカウントプロフィールを表示" : "サーバープロフィールを表示"}
+                label={prioritizeServerProfile ? "View Account Profile" : "View Server Profile"}
+                icon={UserIcon}
+                leadingAccessory={{ type: "icon", icon: UserIcon }}
                 disabled={getCurrentChannel()?.getGuildId() == null}
                 action={async e => {
                     if (isPluginEnabled(alwaysExpandProfiles.name)) {
@@ -50,7 +53,7 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
             />
             <Menu.MenuCheckboxItem
                 id="vc-ap-prioritize-server-profile"
-                label="サーバープロフィールを優先"
+                label="Prioritize Server Profile"
                 checked={prioritizeServerProfile}
                 action={() => settings.store.prioritizeServerProfile = !prioritizeServerProfile}
             />
@@ -61,16 +64,17 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
 const settings = definePluginSettings({
     prioritizeServerProfile: {
         type: OptionType.BOOLEAN,
-        description: "アカウントパネルを左クリックしたときにサーバープロフィールを優先する",
+        description: "Prioritize Server Profile when left clicking your account panel",
         default: false
     }
 });
 
 export default definePlugin({
     name: "AccountPanelServerProfile",
-    description: "左下のアカウントパネルを右クリックすると、現在のサーバーでの自分のプロフィールを表示します",
+    description: "Right click your account panel in the bottom left to view your profile in the current server",
     tags: ["Appearance", "Servers"],
     authors: [Devs.Nuckyz, Devs.relitrix],
+    isModified: true,
     settings,
 
     patches: [

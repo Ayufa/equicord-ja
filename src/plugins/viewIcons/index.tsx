@@ -50,7 +50,7 @@ interface GroupDMContextProps {
 const settings = definePluginSettings({
     format: {
         type: OptionType.SELECT,
-        description: "アニメーションでない画像に使う画像形式を選択。アニメーション画像は常時 .webp を使用します",
+        description: "Choose the image format to use for non-animated images. Animated images will always use .webp",
         options: [
             {
                 label: "webp",
@@ -69,8 +69,8 @@ const settings = definePluginSettings({
     },
     imgSize: {
         type: OptionType.SELECT,
-        displayName: "画像サイズ",
-        description: "使用する画像サイズ",
+        displayName: "Image Size",
+        description: "The image size to use",
         options: ["128", "256", "512", "1024", "2048", "4096"].map(n => ({ label: n, value: n, default: n === "1024" }))
     }
 });
@@ -88,6 +88,10 @@ interface OpenImageProps {
 function openImage({ url, width, height, event }: OpenImageProps) {
     event?.stopPropagation();
     const u = new URL(url, window.location.href);
+    if (![window.location.host, window.GLOBAL_ENV.CDN_HOST].includes(u.host)) {
+        openImageModal({ url, width, height });
+        return;
+    }
 
     const format = url.startsWith("/")
         ? "png"
@@ -120,7 +124,7 @@ const UserContext: NavContextMenuPatchCallback = (children, { user, guildId }: U
         <Menu.MenuGroup>
             <Menu.MenuItem
                 id="view-avatar"
-                label="アバターを表示"
+                label="View Avatar"
                 action={() => openAvatar(IconUtils.getUserAvatarURL(user, true))}
                 icon={ImageIcon}
                 leadingAccessory={{ type: "icon", icon: ImageIcon }}
@@ -128,7 +132,7 @@ const UserContext: NavContextMenuPatchCallback = (children, { user, guildId }: U
             {memberAvatar && (
                 <Menu.MenuItem
                     id="view-server-avatar"
-                    label="サーバーアバターを表示"
+                    label="View Server Avatar"
                     action={() => openAvatar(IconUtils.getGuildMemberAvatarURLSimple({
                         userId: user.id,
                         avatar: memberAvatar,
@@ -142,7 +146,7 @@ const UserContext: NavContextMenuPatchCallback = (children, { user, guildId }: U
             {avatarDecoration && (
                 <Menu.MenuItem
                     id="view-avatar-decoration"
-                    label="アバターデコレーションを表示"
+                    label="View Avatar Decoration"
                     action={() => openAvatar(IconUtils.getAvatarDecorationURL({
                         avatarDecoration,
                         size: 1024,
@@ -168,13 +172,17 @@ const AvatarEditContext: NavContextMenuPatchCallback = (children, { avatarEditCo
         <Menu.MenuGroup>
             <Menu.MenuItem
                 id="view-avatar"
-                label="アバターを表示"
+                label="View Avatar"
+                icon={ImageIcon}
+                leadingAccessory={{ type: "icon", icon: ImageIcon }}
                 action={() => openAvatar(IconUtils.getUserAvatarURL(user, true))}
             />
             {memberAvatar && (
                 <Menu.MenuItem
                     id="view-server-avatar"
-                    label="サーバーアバターを表示"
+                    label="View Server Avatar"
+                    icon={ImageIcon}
+                    leadingAccessory={{ type: "icon", icon: ImageIcon }}
                     action={() => openAvatar(IconUtils.getGuildMemberAvatarURLSimple({
                         userId: user.id,
                         avatar: memberAvatar,
@@ -186,7 +194,9 @@ const AvatarEditContext: NavContextMenuPatchCallback = (children, { avatarEditCo
             {avatarDecoration && (
                 <Menu.MenuItem
                     id="view-avatar-decoration"
-                    label="アバターデコレーションを表示"
+                    label="View Avatar Decoration"
+                    icon={ImageIcon}
+                    leadingAccessory={{ type: "icon", icon: ImageIcon }}
                     action={() => openAvatar(IconUtils.getAvatarDecorationURL({
                         avatarDecoration,
                         size: 1024,
@@ -209,7 +219,7 @@ const GuildContext: NavContextMenuPatchCallback = (children, { guild }: GuildCon
             {icon ? (
                 <Menu.MenuItem
                     id="view-icon"
-                    label="アイコンを表示"
+                    label="View Icon"
                     action={() =>
                         openAvatar(IconUtils.getGuildIconURL({
                             id,
@@ -224,7 +234,7 @@ const GuildContext: NavContextMenuPatchCallback = (children, { guild }: GuildCon
             {banner ? (
                 <Menu.MenuItem
                     id="view-banner"
-                    label="バナーを表示"
+                    label="View Banner"
                     action={() =>
                         openBanner(IconUtils.getGuildBannerURL(guild, true)!)
                     }
@@ -243,7 +253,7 @@ const GroupDMContext: NavContextMenuPatchCallback = (children, { channel }: Grou
         <Menu.MenuGroup>
             <Menu.MenuItem
                 id="view-group-channel-icon"
-                label="アイコンを表示"
+                label="View Icon"
                 action={() =>
                     openAvatar(IconUtils.getChannelIconURL(channel)!)
                 }
@@ -257,9 +267,10 @@ const GroupDMContext: NavContextMenuPatchCallback = (children, { channel }: Grou
 export default definePlugin({
     name: "ViewIcons",
     authors: [Devs.Ven, Devs.TheKodeToad, Devs.Nuckyz, Devs.nyx],
-    description: "ユーザープロフィールのアバターやバナーをクリック可能にし、ユーザー・サーバー・グループチャンネルのコンテキストメニューに、アイコン／バナー／アバターデコレーションを表示する項目を追加します。",
+    description: "Makes avatars and banners in user profiles clickable, adds View Icon/Banner/Avatar Decoration entries in the user, server and group channel context menu.",
     tags: ["Media", "Servers", "Appearance"],
     searchTerms: ["ImageUtilities"],
+    isModified: true,
     dependencies: ["DynamicImageModalAPI"],
 
     settings,

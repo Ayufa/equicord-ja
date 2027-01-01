@@ -21,6 +21,7 @@ import { ApplicationCommandInputType, ApplicationCommandOptionType, findOption, 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { plugins } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
+import { EyeSlashIcon } from "@components/Icons";
 import { openPluginModal } from "@components/settings";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { useForceUpdater } from "@utils/react";
@@ -39,92 +40,92 @@ function triggerChatToggleRerender() {
 const settings = definePluginSettings({
     enabledGlobally: {
         type: OptionType.BOOLEAN,
-        description: "自分の入力中インジケーターの機能を全体で切り替える。",
+        description: "Toggle functionality of your own typing indicator globally.",
         default: true,
     },
     hideChatBoxTypingIndicators: {
         type: OptionType.BOOLEAN,
-        description: "チャットバーの上に表示される他のユーザーの入力中インジケーターを非表示にする。",
+        description: "Hide other users' typing indicators from above the chat bar.",
         default: false,
     },
     hideMembersListTypingIndicators: {
         type: OptionType.BOOLEAN,
-        description: "メンバーリストの他のユーザーの入力中インジケーターを非表示にする。",
+        description: "Hide other users' typing indicators from the members list.",
         default: false,
     },
     hideDmListTypingIndicators: {
         type: OptionType.BOOLEAN,
-        description: "DMリストの会話の入力中インジケーターを非表示にする。",
+        description: "Hide typing indicators on conversations in the Direct Messages list.",
         default: false,
     },
     chatIcon: {
         type: OptionType.BOOLEAN,
-        description: "その場でプラグインを変更できるアイコンをチャットバーに表示する。",
+        description: "Show an icon in the chat bar for modifying the plugin on the go.",
         default: true,
     },
     chatIconLeftClickAction: {
         type: OptionType.SELECT,
-        description: "チャットアイコンを左クリックしたときの動作。",
+        description: "What to do when left clicking the chat icon.",
         options: [
-            { label: "入力中表示を全体で切り替え", value: "global" },
-            { label: "入力中表示をチャンネルで切り替え", value: "channel", default: true },
-            { label: "入力中表示をサーバーで切り替え", value: "guild" },
-            { label: "プラグイン設定を開く", value: "settings" }
+            { label: "Toggle Typing Globally", value: "global" },
+            { label: "Toggle Typing in Channel", value: "channel", default: true },
+            { label: "Toggle Typing in Guild", value: "guild" },
+            { label: "Open Plugin Settings", value: "settings" }
         ]
     },
     chatIconMiddleClickAction: {
         type: OptionType.SELECT,
-        description: "チャットアイコンを中クリックしたときの動作。",
+        description: "What to do when middle clicking the chat icon.",
         options: [
-            { label: "入力中表示を全体で切り替え", value: "global" },
-            { label: "入力中表示をチャンネルで切り替え", value: "channel" },
-            { label: "入力中表示をサーバーで切り替え", value: "guild" },
-            { label: "プラグイン設定を開く", value: "settings", default: true }
+            { label: "Toggle Typing Globally", value: "global" },
+            { label: "Toggle Typing in Channel", value: "channel" },
+            { label: "Toggle Typing in Guild", value: "guild" },
+            { label: "Open Plugin Settings", value: "settings", default: true }
         ]
     },
     chatIconRightClickAction: {
         type: OptionType.SELECT,
-        description: "チャットアイコンを右クリックしたときの動作。",
+        description: "What to do when right clicking the chat icon.",
         options: [
-            { label: "入力中表示を全体で切り替え", value: "global", default: true },
-            { label: "入力中表示をチャンネルで切り替え", value: "channel" },
-            { label: "入力中表示をサーバーで切り替え", value: "guild" },
-            { label: "プラグイン設定を開く", value: "settings" }
+            { label: "Toggle Typing Globally", value: "global", default: true },
+            { label: "Toggle Typing in Channel", value: "channel" },
+            { label: "Toggle Typing in Guild", value: "guild" },
+            { label: "Open Plugin Settings", value: "settings" }
         ]
     },
     chatContextMenu: {
         type: OptionType.BOOLEAN,
-        description: "チャットのコンテキストメニューに、その場でプラグイン設定を変更できるドロップダウンを表示する。",
+        description: "Show a dropdown in the chat context menu to modify plugin settings on the go.",
         default: true
     },
     defaultHidden: {
         type: OptionType.BOOLEAN,
-        description: "有効にすると、下の \"Disabled Locations\" に記載されていない DM／チャンネル／サーバーでは、あなたの入力中状態が他のユーザーから隠されます。無効にすると、下の \"Enabled Locations\" に記載されていない DM／チャンネル／サーバーでは、あなたの入力中状態が他のユーザーに表示されます。",
+        description: "If enabled, the plugin will hide your typing from others in any DMs/channels/guilds not listed in \"Disabled Locations\" below. If disabled, the plugin will show your typing to others for any DMs/channels/guilds not listed in \"Enabled Locations\" below.",
         default: true,
     },
     alwaysEnableInActiveVoiceChat: {
         type: OptionType.BOOLEAN,
-        description: "接続中のボイスチャンネルで入力しているときは、常に入力中インジケーターの表示を許可する。",
+        description: "Always allow your typing indicator to show when typing in a voice channel you are connected to.",
         default: false
     },
     temporaryEnableThresholdServers: {
         type: OptionType.NUMBER,
-        description: "サーバーのチャンネルでメッセージを送信した後、この秒数の間だけ入力中インジケーターの表示を一時的に許可する。そのチャンネルですでに入力中インジケーターが表示されている場合、この設定は効果がありません。",
+        description: "Temporarily allow your typing indicator to show for this many seconds after sending a message in a server channel. If the typing indicator is already visible in the channel, this setting will have no effect.",
         default: 0,
     },
     temporaryEnableThresholdDirectMessages: {
         type: OptionType.NUMBER,
-        description: "DM またはグループ DM でメッセージを送信した後、この秒数の間だけ入力中インジケーターの表示を一時的に許可する。そのチャンネルですでに入力中インジケーターが表示されている場合、この設定は効果がありません。",
+        description: "Temporarily allow your typing indicator to show for this many seconds after sending a message in a DM or Group DM. If the typing indicator is already visible in the channel, this setting will have no effect.",
         default: 0,
     },
     enabledLocations: {
         type: OptionType.STRING,
-        description: "これらの ID に対して機能を有効にする。DM ID、チャンネル ID、サーバー ID のカンマ区切りリストを受け付けます。\"Default Hidden\" が無効な場合にのみ使用されます。",
+        description: "Enable functionality for these IDs. Accepts a comma separated list of DM IDs, channel IDs, and guild IDs. Only used if \"Default Hidden\" is disabled.",
         default: "",
     },
     disabledLocations: {
         type: OptionType.STRING,
-        description: "これらの ID に対して機能を無効にする。DM ID、チャンネル ID、サーバー ID のカンマ区切りリストを受け付けます。\"Default Hidden\" が有効な場合にのみ使用されます。",
+        description: "Disable functionality for these IDs. Accepts a comma separated list of DM IDs, channel IDs, and guild IDs. Only used if \"Default Hidden\" is enabled.",
         default: "",
     },
 });
@@ -183,16 +184,16 @@ const SilentTypingChatToggle: ChatBarButtonFactory = ({ channel, type }) => {
     const effectiveList = getEffectiveList();
     const isLocallyDisallowed = isExplicitlyDisallowed(channel);
     const allowedLocallyImplicitly = isImplicitlyAllowed(channel);
-    const location = channel.guild_id && effectiveList.includes(channel.guild_id) ? "サーバー" : effectiveList.includes(channel.id) ? "チャンネル" : "全体";
+    const location = channel.guild_id && effectiveList.includes(channel.guild_id) ? "Guild" : effectiveList.includes(channel.id) ? "Channel" : "Global";
 
     const tooltip = enabledGlobally ? (
         allowedLocallyImplicitly === 1
-            ? "接続中のボイスチャンネルのチャットでは入力中が常に表示されます"
+            ? "Typing Always Visible In The Connected Voice Channel Chat"
             : allowedLocallyImplicitly === 2
-                ? "最近のメッセージにより、このチャンネルでは入力中が一時的に表示されます"
+                ? "Typing Temporarily Visible In This Channel Due To A Recent Message"
                 : isLocallyDisallowed
-                    ? `入力中は非表示（${location}）` : `入力中は表示（${location}）`
-    ) : "入力中は表示（全体）";
+                    ? `Typing Hidden (${location})` : `Typing Visible (${location})`
+    ) : "Typing Visible (Global)";
 
     function performAction(action: string): void {
         switch (action) {
@@ -342,18 +343,23 @@ const ChatBarContextCheckbox: NavContextMenuPatchCallback = children => {
     const idx = group.findIndex(c => c?.props?.id === "submit-button");
 
     group.splice(idx >= 0 ? idx : 0, 0,
-        <Menu.MenuItem id="vc-silent-typing" label="Silent Typing">
-            <Menu.MenuCheckboxItem id="vc-silent-typing-enabled" label="有効" checked={enabledGlobally}
+        <Menu.MenuItem
+            id="vc-silent-typing"
+            label="Silent Typing"
+            icon={EyeSlashIcon}
+            leadingAccessory={{ type: "icon", icon: EyeSlashIcon }}
+        >
+            <Menu.MenuCheckboxItem id="vc-silent-typing-enabled" label="Enabled" checked={enabledGlobally}
                 action={() => settings.store.enabledGlobally = !settings.store.enabledGlobally} />
-            <Menu.MenuCheckboxItem id="vc-silent-typing-chat-bar-indicators" label="チャットバーのインジケーター" checked={settings.store.hideChatBoxTypingIndicators}
+            <Menu.MenuCheckboxItem id="vc-silent-typing-chat-bar-indicators" label="Chat Bar Indicators" checked={settings.store.hideChatBoxTypingIndicators}
                 action={() => settings.store.hideChatBoxTypingIndicators = !settings.store.hideChatBoxTypingIndicators} />
-            <Menu.MenuCheckboxItem id="vc-silent-typing-members-list-indicators" label="メンバーリストのインジケーター" checked={settings.store.hideMembersListTypingIndicators}
+            <Menu.MenuCheckboxItem id="vc-silent-typing-members-list-indicators" label="Members List Indicators" checked={settings.store.hideMembersListTypingIndicators}
                 action={() => settings.store.hideMembersListTypingIndicators = !settings.store.hideMembersListTypingIndicators} />
-            <Menu.MenuCheckboxItem id="vc-silent-typing-dm-list-indicators" label="DMリストのインジケーター" checked={settings.store.hideDmListTypingIndicators}
+            <Menu.MenuCheckboxItem id="vc-silent-typing-dm-list-indicators" label="DM List Indicators" checked={settings.store.hideDmListTypingIndicators}
                 action={() => settings.store.hideDmListTypingIndicators = !settings.store.hideDmListTypingIndicators} />
-            <Menu.MenuCheckboxItem id="vc-silent-typing-chat-icon" label="チャットアイコン" checked={chatIcon}
+            <Menu.MenuCheckboxItem id="vc-silent-typing-chat-icon" label="Chat Icon" checked={chatIcon}
                 action={() => settings.store.chatIcon = !settings.store.chatIcon} />
-            <Menu.MenuCheckboxItem id="vc-silent-typing-default" label="デフォルトで非表示" checked={defaultHidden}
+            <Menu.MenuCheckboxItem id="vc-silent-typing-default" label="Default Hidden" checked={defaultHidden}
                 action={() => settings.store.defaultHidden = !settings.store.defaultHidden} />
         </Menu.MenuItem>
     );
@@ -374,7 +380,7 @@ function shouldHideDmListTypingIndicators(): boolean {
 export default definePlugin({
     name: "SilentTyping",
     authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, EquicordDevs.Etorix],
-    description: "入力中であることを隠します",
+    description: "Hide that you are typing",
     dependencies: ["CommandsAPI", "ChatInputButtonAPI"],
     tags: ["Chat", "Privacy"],
     isModified: true,
@@ -472,54 +478,54 @@ export default definePlugin({
     commands: [
         {
             name: "silent-typing",
-            description: "チャットで自分の入力中インジケーターを非表示にします。",
+            description: "Hide your typing indicator from chat.",
             inputType: ApplicationCommandInputType.BUILT_IN,
 
             options: [
                 {
                     name: "toggle",
-                    description: "全体／チャンネル／サーバー単位で機能を切り替えます。",
+                    description: "Toggle functionality globally, for the channel, or for the guild.",
                     required: false,
                     type: ApplicationCommandOptionType.STRING,
                     choices: [
-                        { name: "Global", label: "全体", value: "global" },
-                        { name: "Channel", label: "チャンネル", value: "channel" },
-                        { name: "Guild", label: "サーバー", value: "guild" },
+                        { name: "Global", label: "Global", value: "global" },
+                        { name: "Channel", label: "Channel", value: "channel" },
+                        { name: "Guild", label: "Guild", value: "guild" },
                     ]
                 },
                 {
                     name: "chat-bar-indicators",
-                    description: "チャットバーの上に表示される他のユーザーの入力中インジケーターを非表示にします。",
+                    description: "Hide other users' typing indicators from above the chat bar.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 },
                 {
                     name: "members-list-indicators",
-                    description: "メンバーリストの他のユーザーの入力中インジケーターを非表示にします。",
+                    description: "Hide other users' typing indicators from the members list.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 },
                 {
                     name: "dm-list-indicators",
-                    description: "DMリストの会話の入力中インジケーターを非表示にする。",
+                    description: "Hide typing indicators on conversations in the Direct Messages list.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 },
                 {
                     name: "chat-icon",
-                    description: "その場でプラグインを切り替えられるアイコンをチャットバーに表示します。",
+                    description: "Show an icon in the chat bar for toggling the plugin on the go.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 },
                 {
                     name: "chat-context-menu",
-                    description: "チャットのコンテキストメニューに、その場でプラグイン設定を切り替えられるドロップダウンを表示します。",
+                    description: "Show a dropdown in the chat context menu to toggle plugin settings on the go.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 },
                 {
                     name: "default-hidden",
-                    description: "DM／チャンネル／サーバーで入力中表示をデフォルトで隠すかどうか。",
+                    description: "Whether to hide typing in DMs/channels/guilds by default or not.",
                     required: false,
                     type: ApplicationCommandOptionType.BOOLEAN,
                 }

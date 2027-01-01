@@ -295,6 +295,8 @@ const messageContextMenuPatch: NavContextMenuPatchCallback = (children, props) =
         group.push(
             <Menu.MenuItem
                 label={`Upload to ${serviceName}`}
+                icon={ExternalIcon}
+                leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                 key="file-upload"
                 id="file-upload"
                 action={() => uploadFile(url)}
@@ -320,6 +322,8 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
         <Menu.MenuGroup id="file-upload-group">
             <Menu.MenuItem
                 label={`Upload to ${serviceName}`}
+                icon={ExternalIcon}
+                leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                 key="file-upload"
                 id="file-upload"
                 action={() => uploadFile(url)}
@@ -333,12 +337,12 @@ async function handleUploadFileFromDraft(upload: CloudUpload) {
     if (!file) return;
 
     if (!isFileTypeAllowed(file)) {
-        showToast({ text: "現在のフィルターで許可されていないファイル形式です", variant: "critical" });
+        showToast({ text: "File type not allowed by current filter", variant: "critical" });
         return;
     }
 
     if (!isConfigured()) {
-        showToast({ text: "先にFileUploadの設定を行ってください", variant: "critical" });
+        showToast({ text: "Please configure FileUpload settings first", variant: "critical" });
         return;
     }
 
@@ -366,7 +370,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
             <Menu.MenuItem
                 id="file-upload-uploads"
                 key="file-upload-uploads"
-                label="ホストにアップロード"
+                label="Upload to Host"
                 iconLeft={ExternalIcon}
                 leadingAccessory={{
                     type: "icon",
@@ -385,7 +389,9 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
                 <Menu.MenuItem
                     id="file-upload-manual"
                     key="file-upload-manual"
-                    label="ファイルを選択..."
+                    label="Choose File..."
+                    icon={ExternalIcon}
+                    leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                     action={() => uploadPickedFile()}
                 />
             </Menu.MenuItem>
@@ -395,7 +401,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
             <Menu.MenuItem
                 id="file-upload-manual"
                 key="file-upload-manual"
-                label="ホストにアップロード"
+                label="Upload to Host"
                 iconLeft={ExternalIcon}
                 leadingAccessory={{
                     type: "icon",
@@ -409,7 +415,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
 
 export default definePlugin({
     name: "FileUpload",
-    description: "Zipline、Nest、S3、WebDAVなどのホスティングサービスにファイルをアップロードします",
+    description: "Upload files to hosting services like Zipline, Nest, S3, and WebDAV",
     tags: ["Media"],
     authors: [Devs.creations, EquicordDevs.keircn, Devs.ScattrdBlade],
     settings,

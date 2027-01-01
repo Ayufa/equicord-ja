@@ -9,6 +9,7 @@ import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
+import { StickerIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
 import { classes } from "@utils/misc";
 import definePlugin, { OptionType } from "@utils/types";
@@ -22,25 +23,25 @@ const MessageContentClasses = findCssClassesLazy("messageContent", "messageConte
 const settings = definePluginSettings({
     showGif: {
         type: OptionType.BOOLEAN,
-        description: "おしゃれな猫のGIFを表示するかどうか",
+        description: "Whether to show a snazzy cat gif",
         default: true,
         restartNeeded: true
     },
     showMessage: {
         type: OptionType.BOOLEAN,
-        description: "どのIDがブロックされたかを示すメッセージを表示するかどうか",
+        description: "Whether to show a message detailing which id was blocked",
         default: false,
         restartNeeded: true
     },
     showButton: {
         type: OptionType.BOOLEAN,
-        description: "GIFのブロックを解除するボタンを表示するかどうか",
+        description: "Whether to show a button to unblock the gif",
         default: true,
         restartNeeded: true
     },
     blockedStickers: {
         type: OptionType.STRING,
-        description: "ブロックされたステッカーIDのリスト（内容を理解していない場合は編集しないでください）",
+        description: "The list of blocked sticker IDs (don't edit unless you know what you're doing)",
         default: ""
     }
 });
@@ -103,7 +104,9 @@ function buildMenuItem(name) {
         <Menu.MenuItem
             id="add-sticker-block"
             key="add-sticker-block"
-            label={(isStickerBlocked(name)) ? "ステッカーのブロックを解除" : "ステッカーをブロック"}
+            label={(isStickerBlocked(name)) ? "Unblock Sticker" : "Block Sticker"}
+            icon={StickerIcon}
+            leadingAccessory={{ type: "icon", icon: StickerIcon }}
             action={() => toggleBlock(name)}
         />
     );
@@ -130,7 +133,7 @@ function isStickerBlocked(name) {
 
 export default definePlugin({
     name: "StickerBlocker",
-    description: "スタンプが表示されないようにブロックできます。",
+    description: "Allows you to block stickers from being displayed.",
     tags: ["Chat", "Emotes", "Utility"],
     authors: [Devs.Samwich],
     patches: [
@@ -156,6 +159,6 @@ export default definePlugin({
 
         return false;
     },
-    renderBlockedComponent: ErrorBoundary.wrap(blockedComponentRender, { fallback: () => <p style={{ color: "red" }}>レンダリングに失敗しました :(</p> }),
+    renderBlockedComponent: ErrorBoundary.wrap(blockedComponentRender, { fallback: () => <p style={{ color: "red" }}>Failed to render :(</p> }),
     settings,
 });

@@ -5,6 +5,7 @@
  */
 
 import { Button } from "@components/Button";
+import { ImageIcon } from "@components/Icons";
 import { closeModal, Menu, Modal, openModalLazy, Slider, TextInput, useState } from "@webpack/common";
 
 import { folderIconsData, settings } from "./settings";
@@ -28,7 +29,7 @@ export function ImageModal(folderProps: folderProp) {
             {data && <>
                 <div style={{
                     color: "#FFF"
-                }}>フォルダアイコンのサイズを変更</div>
+                }}>Change the size of the folder icon</div>
                 <Slider
                     initialValue={100}
                     onValueChange={(v: number) => {
@@ -91,14 +92,16 @@ export function makeContextItem(a: folderProp) {
         <Menu.MenuItem
             id="custom-folder-icons"
             key="custom-folder-icons"
-            label="アイコンを変更"
+            label="Change Icon"
+            icon={ImageIcon}
+            leadingAccessory={{ type: "icon", icon: ImageIcon }}
             action={() => {
                 openModalLazy(async () => {
                     return props => (
                         <Modal
                             {...props}
                             size="sm"
-                            title="新しいアイコンを設定。"
+                            title="Set a New Icon."
                         >
                             <ImageModal folderId={a.folderId} folderColor={a.folderColor} />
                             <div style={{

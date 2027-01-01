@@ -5,6 +5,7 @@
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { LogsIcon } from "@components/Icons";
 import { Devs, EquicordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { ChannelType } from "@vencord/discord-types/enums";
@@ -45,7 +46,9 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
     children.push(
         <Menu.MenuItem
             id="vc-view-voice-channel-logs"
-            label="ボイスチャンネルのログを表示"
+            label="View Voice Channel Logs"
+            icon={LogsIcon}
+            leadingAccessory={{ type: "icon", icon: LogsIcon }}
             action={() => openVoiceChannelLog(channel)}
         />
     );
@@ -53,7 +56,7 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
 
 export default definePlugin({
     name: "VoiceChannelLog",
-    description: "入室、退出、サウンドボード、ミュート、カメラ、画面共有など、ボイスチャンネルのアクティビティを記録します。",
+    description: "Logs voice channel activity including joins, leaves, soundboard, mute, camera, screenshare, and more.",
     tags: ["Servers", "Utility", "Voice"],
     authors: [Devs.Sqaaakoi, Devs.thororen, Devs.nyx, Devs.Moxxie, EquicordDevs.Fres, Devs.amy],
     dependencies: ["AudioPlayerAPI", "HeaderBarAPI"],
@@ -63,7 +66,7 @@ export default definePlugin({
     },
 
     toolboxActions: {
-        "ボイスチャンネルのログ"() {
+        "Voice Channel Logs"() {
             const channelId = SelectedChannelStore.getVoiceChannelId();
             if (!channelId) return;
             const channel = ChannelStore.getChannel(channelId);
@@ -221,7 +224,7 @@ export default definePlugin({
             if (app) {
                 logWithName(app.name);
             } else {
-                fetchApplication(appId).then(fetched => logWithName(fetched?.name ?? "不明なアクティビティ")).catch(() => logWithName("不明なアクティビティ"));
+                fetchApplication(appId).then(fetched => logWithName(fetched?.name ?? "Unknown activity")).catch(() => logWithName("Unknown activity"));
             }
         },
 

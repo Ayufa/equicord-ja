@@ -25,43 +25,49 @@ export const cl = classNameFactory("vc-boo-");
 export const settings = definePluginSettings({
     showIndicator: {
         type: OptionType.BOOLEAN,
-        description: "サーバーリストの上部にゴーストカウンターを表示します",
+        description: "Show the ghost counter at the top of the server list",
         default: true,
         restartNeeded: false
     },
     showDmIcons: {
         type: OptionType.BOOLEAN,
-        description: "個別のDMの横にゴーストアイコンを表示します",
+        description: "Show ghost icons next to individual DMs",
         default: true,
         restartNeeded: false
     },
     ignoreGroupDms: {
         type: OptionType.BOOLEAN,
-        description: "すべてのグループDMをゴースト化から除外します",
+        description: "Exclude all group dms from ghosting",
         default: false
     },
     exemptedChannels: {
         type: OptionType.STRING,
-        description: "ゴースト化から除外するチャンネルIDのカンマ区切りリスト（DMチャンネルを右クリックしてIDをコピー）",
+        description: "Comma-separated list of channel IDs to exempt from ghosting (right-click a DM channel to copy its ID)",
         default: "",
         restartNeeded: false
     },
     ignoreBots: {
         type: OptionType.BOOLEAN,
-        description: "ボットからのDMを無視します",
+        description: "Ignore DMs from bots",
         default: true,
         restartNeeded: false
     },
     maxInactiveTimeMs: {
         type: OptionType.SELECT,
-        description: "この期間内にアクティブなDMだけをゴースト化します",
+        description: "Only ghost DMs active within this timeframe",
         options: [
-            { label: "無制限", value: 0, default: true },
-            { label: "1時間", value: 60 * 60 * 1000 },
-            { label: "1日", value: 24 * 60 * 60 * 1000 },
-            { label: "1週間", value: 7 * 24 * 60 * 60 * 1000 },
-            { label: "1か月", value: 30 * 24 * 60 * 60 * 1000 },
+            { label: "No limit", value: 0, default: true },
+            { label: "1 hour", value: 60 * 60 * 1000 },
+            { label: "1 day", value: 24 * 60 * 60 * 1000 },
+            { label: "1 week", value: 7 * 24 * 60 * 60 * 1000 },
+            { label: "1 month", value: 30 * 24 * 60 * 60 * 1000 },
         ],
+        restartNeeded: false
+    },
+    minMessageLength: {
+        type: OptionType.NUMBER,
+        description: "Ignore messages shorter than this many characters",
+        default: 0,
         restartNeeded: false
     }
 });
@@ -130,7 +136,9 @@ function makeContextItem(props) {
     return <Menu.MenuItem
         id="ec-ghosted-clear"
         key="ec-ghosted-clear"
-        label="ゴースト解除"
+        label="unghost"
+        icon={IconGhost}
+        leadingAccessory={{ type: "icon", icon: IconGhost }}
         action={() => {
             clearChannelFromGhost(props.channel.id);
         }}
@@ -139,7 +147,7 @@ function makeContextItem(props) {
 
 export default definePlugin({
     name: "Ghosted",
-    description: "DMに返信しないと、かわいいゴーストが現れます",
+    description: "A cute ghost will appear if you don't answer their DMs",
     tags: ["Chat", "Utility"],
     authors: [EquicordDevs.vei, Devs.sadan, EquicordDevs.justjxke, Devs.iamme],
     settings,
