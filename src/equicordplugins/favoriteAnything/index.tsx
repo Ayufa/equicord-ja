@@ -23,20 +23,20 @@ export const settings = definePluginSettings({
     localThumbnails: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Generate file thumbnails locally instead of using an external service (placeholder.nin0.dev). Not compatible with mobile. Toggling this option will not affect existing favorites.",
+        description: "外部サービス（placeholder.nin0.dev）を使わず、ファイルのサムネイルをローカルで生成します。モバイルには対応していません。このオプションを切り替えても既存のお気に入りには影響しません。",
     },
     uploadMedia: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Upload images and videos picked from the Media tab as files instead of sending a link. Only applies to media hosted on Discord.",
+        description: "メディアタブで選んだ画像と動画を、リンクではなくファイルとしてアップロードします。Discordにホストされたメディアにのみ適用されます",
     }
 });
 
 migratePluginSettings("FavoriteAnything", "FavouriteAnything");
 export default definePlugin({
     name: "FavoriteAnything",
-    description: "Favorite any image, video, or file attachment",
-    tags: ["Chat", "Media", "Utility"],
+    description: "画像、動画、ファイルの添付ファイルをお気に入りに登録できます",
+    tags: ["チャット", "メディア", "Utility"],
     authors: [Devs.Davri, Devs.nin0dev],
     searchTerms: ["favorite"],
     managedStyle,

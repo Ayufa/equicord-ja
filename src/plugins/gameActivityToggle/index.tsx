@@ -37,7 +37,7 @@ const DURATIONS = [
     { label: "For 8 Hours", duration: 8 * 60 * 60 * 1000 },
     { label: "For 24 Hours", duration: 24 * 60 * 60 * 1000 },
     { label: "For 3 Days", duration: 3 * 24 * 60 * 60 * 1000 },
-    { label: "Forever", duration: undefined }
+    { label: "無期限", duration: undefined }
 ];
 
 let resumeInterval: number | undefined;
@@ -45,15 +45,15 @@ let resumeInterval: number | undefined;
 const settings = definePluginSettings({
     oldIcon: {
         type: OptionType.BOOLEAN,
-        description: "Use the old icon style before Discord icon redesign",
+        description: "Discord のアイコンデザイン変更前の、古いアイコンスタイルを使う",
         default: false
     },
     location: {
         type: OptionType.SELECT,
-        description: "Where to show the game activity toggle button",
+        description: "ゲームアクティビティの切り替えボタンを表示する場所",
         options: [
-            { label: "Next to Mute/Deafen", value: "PANEL", default: true },
-            { label: "Equicord Toolbox", value: "TOOLBOX" }
+            { label: "ミュート/スピーカーオフの隣", value: "PANEL", default: true },
+            { label: "Equicord ツールボックス", value: "TOOLBOX" }
         ],
         get hidden() {
             return !isPluginEnabled(equicordToolbox.name);
@@ -101,7 +101,7 @@ function renderToggleItem(id: string, name: string, enabled: boolean, toggle: (d
         <Menu.MenuItem
             key={id}
             id={id}
-            label={`${enabled ? "Disable" : "Enable"} ${name}`}
+            label={`${enabled ? "無効化" : "有効化"} ${name}`}
             action={() => toggle()}
         >
             {enabled && DURATIONS.map(({ label, duration }) => (
@@ -211,8 +211,8 @@ function GameActivityToggleButton(props: UserAreaRenderProps) {
 
 export default definePlugin({
     name: "GameActivityToggle",
-    description: "Adds a button next to the mic and deafen button to toggle game activity. Right click it to toggle Spotify activity or disable either for a set time.",
-    tags: ["Activity", "Shortcuts"],
+    description: "マイクとスピーカーミュートのボタンの横に、ゲームアクティビティを切り替えるボタンを追加します。右クリックでSpotifyアクティビティの切り替えや、一定時間の無効化ができます",
+    tags: ["アクティビティ", "Shortcuts"],
     authors: [Devs.Nuckyz, Devs.RuukuLada],
     dependencies: ["UserSettingsAPI", "UserAreaAPI"],
     isModified: true,

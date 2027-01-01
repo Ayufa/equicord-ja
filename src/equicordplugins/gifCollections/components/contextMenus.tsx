@@ -172,9 +172,9 @@ export function RemoveItemContextMenuItems({ type, nameOrId }: { type: "collecti
                     Alerts.show({
                         title: "本当によろしいですか？",
                         body: `本当に${type === "collection" ? "このコレクションを削除" : "このアイテムを削除"}しますか？`,
-                        confirmText: type === "collection" ? "Delete" : "Remove",
+                        confirmText: type === "collection" ? "削除" : "削除",
                         confirmColor: "danger",
-                        cancelText: "Nevermind",
+                        cancelText: "やめる",
                         onConfirm: doDelete,
                     });
                 }}

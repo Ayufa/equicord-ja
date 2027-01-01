@@ -36,7 +36,7 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
         >
             <Menu.MenuItem
                 id="vc-ap-view-alternate-popout"
-                label={prioritizeServerProfile ? "View Account Profile" : "View Server Profile"}
+                label={prioritizeServerProfile ? "アカウントプロフィールを表示" : "サーバープロフィールを表示"}
                 icon={UserIcon}
                 leadingAccessory={{ type: "icon", icon: UserIcon }}
                 disabled={getCurrentChannel()?.getGuildId() == null}
@@ -53,7 +53,7 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
             />
             <Menu.MenuCheckboxItem
                 id="vc-ap-prioritize-server-profile"
-                label="Prioritize Server Profile"
+                label="サーバープロフィールを優先"
                 checked={prioritizeServerProfile}
                 action={() => settings.store.prioritizeServerProfile = !prioritizeServerProfile}
             />
@@ -64,15 +64,15 @@ const AccountPanelContextMenu = ErrorBoundary.wrap(() => {
 const settings = definePluginSettings({
     prioritizeServerProfile: {
         type: OptionType.BOOLEAN,
-        description: "Prioritize Server Profile when left clicking your account panel",
+        description: "アカウントパネルを左クリックしたときにサーバープロフィールを優先する",
         default: false
     }
 });
 
 export default definePlugin({
     name: "AccountPanelServerProfile",
-    description: "Right click your account panel in the bottom left to view your profile in the current server",
-    tags: ["Appearance", "Servers"],
+    description: "左下のアカウントパネルを右クリックすると、現在のサーバーでの自分のプロフィールを表示します",
+    tags: ["外観", "サーバー"],
     authors: [Devs.Nuckyz, Devs.relitrix],
     isModified: true,
     settings,

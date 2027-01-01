@@ -51,11 +51,11 @@ const enum MenuItemParentType {
 
 export const settings = definePluginSettings({
     permissionsSortOrder: {
-        description: "The sort method used for defining which role grants an user a certain permission",
+        description: "ユーザーにある権限がどのロールによって付与されたかを定義する際の並び替え方法",
         type: OptionType.SELECT,
         options: [
-            { label: "Highest Role", value: PermissionsSortOrder.HighestRole, default: true },
-            { label: "Lowest Role", value: PermissionsSortOrder.LowestRole }
+            { label: "最も高いロール", value: PermissionsSortOrder.HighestRole, default: true },
+            { label: "最も低いロール", value: PermissionsSortOrder.LowestRole }
         ]
     },
 });
@@ -66,7 +66,7 @@ function MenuItem(guildId: string, { id, type }: { id?: string, type?: MenuItemP
     return (
         <Menu.MenuItem
             id="perm-viewer-permissions"
-            label="View Permissions"
+            label="権限を表示"
             icon={SafetyIcon}
             leadingAccessory={{ type: "icon", icon: SafetyIcon }}
             action={() => {
@@ -153,7 +153,7 @@ function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentT
             return group.push(item);
         }
 
-        // "roles" may not be present due to the member not having any roles. In that case, add it above "Copy ID"
+        // "roles" may not be present due to the member not having any roles. In that case, add it above "IDをコピー"
         if (childId === "roles" && props.guildId) {
             children.splice(-1, 0, <Menu.MenuGroup>{item}</Menu.MenuGroup>);
         }
@@ -162,8 +162,8 @@ function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentT
 
 export default definePlugin({
     name: "PermissionsViewer",
-    description: "View the permissions a user or channel has, and the roles of a server",
-    tags: ["Servers", "Roles", "Utility"],
+    description: "ユーザーやチャンネルが持つ権限と、サーバーのロールを表示します",
+    tags: ["サーバー", "ロール", "Utility"],
     authors: [Devs.Nuckyz, Devs.Ven],
     isModified: true,
     settings,
@@ -197,7 +197,7 @@ export default definePlugin({
                 )}
             >
                 {popoutProps => (
-                    <TooltipContainer text="View Permissions">
+                    <TooltipContainer text="権限を表示">
                         <Button
                             {...popoutProps}
                             ref={buttonRef}

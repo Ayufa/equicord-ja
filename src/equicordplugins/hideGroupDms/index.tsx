@@ -21,18 +21,18 @@ const cl = classNameFactory("vc-hide-group-dms-");
 const settings = definePluginSettings({
     unhideOnMessage: {
         type: OptionType.BOOLEAN,
-        description: "Unhide a group when it gets a new message, like closed DMs do.",
+        description: "閉じたDMと同じように、新しいメッセージが来たらグループの非表示を解除します",
         default: false
     },
     hiddenGroups: {
         type: OptionType.CUSTOM,
-        description: "Hidden group DMs",
+        description: "非表示のグループDM",
         default: [] as string[],
         hidden: true
     },
     showHidden: {
         type: OptionType.BOOLEAN,
-        description: "Show hidden group DMs",
+        description: "非表示のグループDMを表示",
         default: false,
         hidden: true
     }
@@ -40,7 +40,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "HideGroupDMs",
-    description: "Hide group DMs from your DM list without leaving them by right clicking them.",
+    description: "グループDMを右クリックして、退出せずにDMリストから非表示にします",
     tags: ["Organisation", "Utility"],
     searchTerms: ["archive", "gdm", "group chat"],
     authors: [Devs.thororen],
@@ -78,7 +78,7 @@ export default definePlugin({
             findGroupChildrenByChildId("leave-channel", children)?.unshift(
                 <Menu.MenuItem
                     id="vc-hide-group-dm"
-                    label={hidden ? "Unhide Group" : "Hide Group"}
+                    label={hidden ? "グループの非表示を解除" : "グループを非表示"}
                     icon={icon}
                     leadingAccessory={{ type: "icon", icon }}
                     action={() => {

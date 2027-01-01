@@ -104,7 +104,7 @@ export default definePlugin({
     name: "RoleColorEverywhere",
     authors: [Devs.KingFish, Devs.lewisakura, Devs.AutumnVN, Devs.Kyuuhachi, Devs.jamesbt365],
     description: "最上位ロールの色を、可能な限りあらゆる場所に反映します",
-    tags: ["Roles", "Appearance"],
+    tags: ["ロール", "外観"],
     settings,
 
     patches: [

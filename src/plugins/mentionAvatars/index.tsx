@@ -50,7 +50,7 @@ function DefaultRoleIcon() {
 export default definePlugin({
     name: "MentionAvatars",
     description: "メンション内にユーザーのアバターとロールアイコンを表示します",
-    tags: ["Appearance", "Customisation"],
+    tags: ["外観", "Customisation"],
     authors: [Devs.Ven, Devs.SerStars],
     patches: [
         {

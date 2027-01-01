@@ -16,10 +16,10 @@ import { CosmeticType, getShopProduct } from "./shop";
 const cl = classNameFactory("vc-editEverything-");
 
 const cosmeticTypes = [
-    { key: "decoration", label: "Avatar Decoration", type: CosmeticType.AvatarDecoration },
-    { key: "profileEffect", label: "Profile Effect", type: CosmeticType.ProfileEffect },
+    { key: "decoration", label: "アバターデコレーション", type: CosmeticType.AvatarDecoration },
+    { key: "profileEffect", label: "プロフィールエフェクト", type: CosmeticType.ProfileEffect },
     { key: "nameplate", label: "Nameplate", type: CosmeticType.Nameplate },
-    { key: "profileFrame", label: "Profile Frame", type: CosmeticType.ProfileFrame },
+    { key: "profileFrame", label: "プロフィールフレーム", type: CosmeticType.ProfileFrame },
 ] as const;
 
 type Cosmetic = typeof cosmeticTypes[number]["key"];
@@ -270,7 +270,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
     return (
         <>
             <section className={cl("section")}>
-                <Heading>Cosmetic Overrides</Heading>
+                <Heading>コスメティックの上書き</Heading>
                 <Card className={cl("cosmeticList")} defaultPadding={false}>
                     {cosmeticTypes.map(({ key, label }) => (
                         <OverrideRow
@@ -286,20 +286,20 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             </section>
 
             <section className={cl("section")} onKeyDown={event => event.key === "Enter" && event.stopPropagation()}>
-                <Heading>Add From the Shop</Heading>
+                <Heading>ショップから追加</Heading>
                 <Paragraph size="sm" className={cl("description")}>
                     Use Share on a shop item to copy its link, or enter its SKU ID.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="Shop link or SKU ID"
-                        placeholder="Shop link or SKU ID"
+                        aria-label="ショップリンクまたはSKU ID"
+                        placeholder="ショップリンクまたはSKU ID"
                         value={link}
                         onChange={setLink}
                         onKeyDown={({ key }) => key === "Enter" && link.trim() && void addShopItem()}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>Apply Item</Button>
+                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>アイテムを適用</Button>
                 </div>
                 <Button
                     className={cl("shopButton")}
@@ -312,20 +312,20 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             </section>
 
             <section className={cl("section")} onKeyDown={event => event.key === "Enter" && event.stopPropagation()}>
-                <Heading>Copy From a User</Heading>
+                <Heading>ユーザーからコピー</Heading>
                 <Paragraph size="sm" className={cl("description")}>
                     Copy someone's cosmetics. Will prefer decorations from the currently selected server's profile if available.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="User ID"
-                        placeholder="User ID"
+                        aria-label="ユーザーID"
+                        placeholder="ユーザーID"
                         value={userId}
                         onChange={setUserId}
                         onKeyDown={({ key }) => key === "Enter" && userId.trim() && void copyProfile()}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>Copy Cosmetics</Button>
+                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>コスメティックをコピー</Button>
                 </div>
             </section>
         </>

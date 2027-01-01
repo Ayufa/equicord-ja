@@ -69,7 +69,7 @@ function SearchableReactors({ ReactorList, ...props }: ReactorListProps & { Reac
                     await sleep(250);
                 }
             } catch {
-                if (!cancelled) showToast({ text: "Could not load everyone who reacted, so some people may be missing.", variant: "critical" });
+                if (!cancelled) showToast({ text: "リアクションした全員を読み込めなかったため、一部の人が表示されていない可能性があります", variant: "critical" });
             }
             if (!cancelled) setLoading(false);
         }
@@ -97,7 +97,7 @@ function SearchableReactors({ ReactorList, ...props }: ReactorListProps & { Reac
 
 export default definePlugin({
     name: "ReactionSearch",
-    description: "Adds a search bar to the reactions list to find who reacted to a message.",
+    description: "リアクション一覧に検索バーを追加し、メッセージにリアクションした人を探せるようにします",
     authors: [Devs.thororen],
     tags: ["Reactions", "Chat", "Utility"],
 

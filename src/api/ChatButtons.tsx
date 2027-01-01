@@ -177,7 +177,7 @@ addContextMenuPatch("textarea-context", (children, args) => {
         <Menu.MenuItem
             id="vc-chat-buttons"
             key="vencord-chat-buttons"
-            label="Vencord Buttons"
+            label="Vencord ボタン"
             icon={PluginIcon}
             leadingAccessory={{ type: "icon", icon: PluginIcon }}
         >

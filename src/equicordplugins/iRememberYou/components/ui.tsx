@@ -52,20 +52,20 @@ function UsersCollectionRows({ usersCollection }: { usersCollection: Data["users
                                                     <Menu.Menu
                                                         navId="guild-id-context-menu"
                                                         onClose={ContextMenuApi.closeContextMenu}
-                                                        aria-label="Server Options"
+                                                        aria-label="サーバーのオプション"
                                                     >
                                                         <Menu.MenuItem
                                                             id="copy-server-id"
-                                                            label="Copy Server ID"
+                                                            label="サーバー ID をコピー"
                                                             icon={CopyIdIcon}
                                                             leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
-                                                            action={() => copyWithToast(id, "Server ID copied to clipboard")}
+                                                            action={() => copyWithToast(id, "サーバーIDをクリップボードにコピーしました")}
                                                         />
                                                     </Menu.Menu>
                                                 ));
                                             }}
                                         >
-                                            <Clickable onClick={() => copyWithToast(id, "Server ID copied to clipboard")}>
+                                            <Clickable onClick={() => copyWithToast(id, "サーバーIDをクリップボードにコピーしました")}>
                                                 ({id})
                                             </Clickable>
                                         </span>
@@ -85,7 +85,7 @@ function UsersCollectionRows({ usersCollection }: { usersCollection: Data["users
 function UserRow({ user, allowOwner = true }: { user: IStorageUser, allowOwner?: boolean; }) {
     return (
         <div key={user.id} className={cl("user-row")}>
-            <div className={cl("user")}>
+            <div className={cl("ユーザー")}>
                 <Clickable onClick={() => openUserProfile(user.id)}>
                     <span className={cl("user-avatar")}>
                         <Avatar src={user.iconURL} size="SIZE_24" />
@@ -95,7 +95,7 @@ function UserRow({ user, allowOwner = true }: { user: IStorageUser, allowOwner?:
                     <Tooltip text={tooltipText(user)}>
                         {props =>
                             <Paragraph {...props} className={cl("user-username")}>
-                                {user.tag} {allowOwner && user.extra?.isOwner && "(owner)"}
+                                {user.tag} {allowOwner && user.extra?.isOwner && "(オーナー)"}
                             </Paragraph>
                         }
                     </Tooltip>
@@ -109,18 +109,18 @@ function UserRow({ user, allowOwner = true }: { user: IStorageUser, allowOwner?:
                                     <Menu.Menu
                                         navId="user-context-menu"
                                         onClose={ContextMenuApi.closeContextMenu}
-                                        aria-label="User Options"
+                                        aria-label="ユーザーのオプション"
                                     >
                                         <Menu.MenuItem
                                             id="copy-user-id"
-                                            label="Copy User ID"
+                                            label="ユーザーIDをコピー"
                                             icon={CopyIdIcon}
                                             leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
-                                            action={() => copyWithToast(user.id, "User ID copied to clipboard")}
+                                            action={() => copyWithToast(user.id, "ユーザーIDをクリップボードにコピーしました")}
                                         />
                                         <Menu.MenuItem
                                             id="view-profile"
-                                            label="View Profile"
+                                            label="プロフィールを表示"
                                             icon={UserIcon}
                                             leadingAccessory={{ type: "icon", icon: UserIcon }}
                                             action={() => openUserProfile(user.id)}
@@ -130,7 +130,7 @@ function UserRow({ user, allowOwner = true }: { user: IStorageUser, allowOwner?:
                             }
                         }}
                     >
-                        <Clickable onClick={() => copyWithToast(user.id, "User ID copied to clipboard")}>
+                        <Clickable onClick={() => copyWithToast(user.id, "ユーザーIDをクリップボードにコピーしました")}>
                             <Paragraph>
                                 {user.id}
                             </Paragraph>
@@ -148,7 +148,7 @@ function SearchElement({ usersCollection }: { usersCollection: Data["usersCollec
 
     return (
         <section className={cl("search")}>
-            <TextInput placeholder="Filter by tag, username" name="Filter" onChange={setCurrent} />
+            <TextInput placeholder="タグ、ユーザー名で絞り込み" name="Filter" onChange={setCurrent} />
             {current && (
                 <div className={cl("search-user")}>
                     {list.filter(user => user.tag.includes(current) || user.username.includes(current))

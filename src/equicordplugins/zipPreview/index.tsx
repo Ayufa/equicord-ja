@@ -18,14 +18,14 @@ import { clearZipPreviewCache, getAttachmentFileName, isZipFile, Native, ZipPrev
 const settings = definePluginSettings({
     resetConfirmation: {
         type: OptionType.COMPONENT,
-        description: "Ask for confirmation before previewing again.",
+        description: "次回プレビュー前に確認を求めます",
         hidden: IS_WEB,
         component: () => (
             <Button
                 size="small"
                 onClick={async () => {
                     await Native?.resetConfirmation();
-                    showToast({ text: "ZIP previews will ask for confirmation again", variant: "success" });
+                    showToast({ text: "ZIPプレビューで再度確認を求めるようになります", variant: "success" });
                 }}
             >
                 Reset Confirmation Prompt
@@ -37,7 +37,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "ZipPreview",
     description: "ファイル添付内のZIPの中身をプレビューします。",
-    tags: ["Chat", "Utility"],
+    tags: ["チャット", "Utility"],
     authors: [EquicordDevs.justjxke],
     managedStyle,
     settings,
@@ -62,6 +62,6 @@ export default definePlugin({
     },
 
     fileClassName(className: string) {
-        return classes(className, cl("file"));
+        return classes(className, cl("ファイル"));
     }
 });

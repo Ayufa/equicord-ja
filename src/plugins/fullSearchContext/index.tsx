@@ -102,7 +102,7 @@ const userContextMenuPatch: NavContextMenuPatchCallback = (children, { user, sho
 migratePluginSettings("FullSearchContext", "SearchReply");
 export default definePlugin({
     name: "FullSearchContext",
-    description: "Makes the message context menu in message search results, pins and the inbox have all options you'd expect and adds a mention option for users in voice channels.",
+    description: "メッセージ検索結果、ピン留め、受信箱のメッセージコンテキストメニューに通常ある全オプションを表示し、ボイスチャンネルのユーザーへのメンションオプションを追加します",
     tags: ["Utility"],
     authors: [Devs.Ven, Devs.Aria],
     isModified: true,

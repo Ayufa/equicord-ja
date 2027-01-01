@@ -14,8 +14,8 @@ let recoder: MediaRecorder;
 
 export default definePlugin({
     name: "ScreenRecorder",
-    description: "Adds an option to record your screen and upload the recording to the channel",
-    tags: ["Chat"],
+    description: "画面を録画して、その録画をチャンネルにアップロードするオプションを追加します",
+    tags: ["チャット"],
     authors: [Devs.AutumnVN],
     contextMenus: {
         "channel-attach": startRecording
@@ -26,7 +26,7 @@ function startRecording(children) {
     children.push(
         <Menu.MenuItem
             id="start-recording"
-            label="Start Recording"
+            label="録画を開始"
             icon={ScreenshareIcon}
             leadingAccessory={{ type: "icon", icon: ScreenshareIcon }}
             action={async () => {
@@ -44,7 +44,7 @@ function stopRecording(children, props) {
     children.push(
         <Menu.MenuItem
             id="stop-recording"
-            label="Stop Recording"
+            label="録画を停止"
             icon={ScreenshareIcon}
             leadingAccessory={{ type: "icon", icon: ScreenshareIcon }}
             action={() => {

@@ -34,7 +34,7 @@ function renderListOption(listType: ListType, IdType: idKeys, props: any) {
     const isBlocked = ids.every(id => settings.store[listType].includes(id));
     const oppositeListType = listType === "blacklistedIds" ? "whitelistedIds" : "blacklistedIds";
     const isOppositeBlocked = ids.some(id => settings.store[oppositeListType].includes(id));
-    const list = listType === "blacklistedIds" ? "Blacklist" : "Whitelist";
+    const list = listType === "blacklistedIds" ? "ブラックリスト" : "ホワイトリスト";
 
     const addToList = () => ids.forEach(id => addToXAndRemoveFromOpposite(listType, id));
     const removeFromList = () => ids.forEach(id => removeFromX(listType, id));
@@ -62,7 +62,7 @@ function renderOpenLogs(idType: idKeys, props: any) {
     return (
         <Menu.MenuItem
             id={`open-logs-for-${idType.toLowerCase()}`}
-            label={`Open Logs For ${idType}`}
+            label={`${idType} のログを開く`}
             icon={LogIcon}
             leadingAccessory={{ type: "icon", icon: LogIcon }}
             action={() => openLogModal(`${idType.toLowerCase()}:${id}`)}
@@ -85,7 +85,7 @@ const removeMessageAction = async (props: any) => {
         }
     } catch (e) {
         console.error("Failed to remove message", e);
-        showToast({ text: "Failed to remove message. Check console for details.", variant: "critical" });
+        showToast({ text: "メッセージの削除に失敗しました。詳細はコンソールを確認してください。", variant: "critical" });
     }
 };
 
@@ -111,7 +111,7 @@ export const contextMenuPath: NavContextMenuPatchCallback = (children, props) =>
 
                 <Menu.MenuItem
                     id="open-logs"
-                    label="Open Logs"
+                    label="ログを開く"
                     icon={LogIcon}
                     leadingAccessory={{ type: "icon", icon: LogIcon }}
                     action={() => openLogModal()}
@@ -136,7 +136,7 @@ export const contextMenuPath: NavContextMenuPatchCallback = (children, props) =>
                             <Menu.MenuSeparator />
                             <Menu.MenuItem
                                 id="remove-message"
-                                label={props.message?.deleted ? "Remove Message (Permanent)" : "Remove Message History (Permanent)"}
+                                label={props.message?.deleted ? "メッセージを削除（完全に）" : "メッセージ履歴を削除（完全に）"}
                                 icon={TrashIcon}
                                 leadingAccessory={{ type: "icon", icon: TrashIcon }}
                                 color="danger"
@@ -156,7 +156,7 @@ export const contextMenuPath: NavContextMenuPatchCallback = (children, props) =>
                             <Menu.MenuSeparator />
                             <Menu.MenuItem
                                 id="hide-from-message-loggers"
-                                label="Delete Message (Hide From Message Loggers)"
+                                label="メッセージを削除（メッセージロガーから隠す）"
                                 icon={TrashIcon}
                                 leadingAccessory={{ type: "icon", icon: TrashIcon }}
                                 color="danger"

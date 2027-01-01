@@ -91,7 +91,7 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                         </TabBar.Item>
                     </TabBar>
                     <div className={cl("modal-filter")}>
-                        <TextInput value={queryEh} onChange={e => setQuery(e)} placeholder="Filter Messages" />
+                        <TextInput value={queryEh} onChange={e => setQuery(e)} placeholder="メッセージをフィルター" />
                         <Tooltip
                             tooltipClassName={cl("modal-filter-help")}
                             text={
@@ -102,7 +102,7 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                                     <div>message:ID</div>
                                     <div>has:attachment, image, video, embed or link</div>
                                     <div>before:, after: or around:2026-01-31</div>
-                                    <div>Start a filter with ! to exclude matches</div>
+                                    <div>フィルターの先頭に ! を付けると一致を除外します</div>
                                 </>
                             }
                         >
@@ -113,7 +113,7 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
             }
             actions={[
                 {
-                    text: `Sort ${sortNewest ? "Oldest First" : "Newest First"}`,
+                    text: `Sort ${sortNewest ? "古い順" : "新しい順"}`,
                     variant: "secondary",
                     onClick: () => {
                         setSortNewest(e => {
@@ -125,15 +125,15 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                     }
                 },
                 {
-                    text: "Clear Visible Logs",
+                    text: "表示中のログをクリア",
                     variant: "critical-secondary",
                     disabled: messages?.length === 0,
                     onClick: () => Alerts.show({
-                        title: "Clear Logs",
+                        title: "ログをクリア",
                         body: `Are you sure you want to clear ${messages.length} logs`,
-                        confirmText: "Clear",
+                        confirmText: "クリア",
                         confirmVariant: "critical-primary",
-                        cancelText: "Cancel",
+                        cancelText: "キャンセル",
                         onConfirm: async () => {
                             await deleteMessagesBulkIDB(messages.map(e => e.message_id));
                             reset();
@@ -141,14 +141,14 @@ export function LogsModal({ modalProps, initalQuery }: Props) {
                     })
                 },
                 {
-                    text: "Clear All Logs",
+                    text: "すべてのログをクリア",
                     variant: "critical-primary",
                     onClick: () => Alerts.show({
-                        title: "Clear Logs",
-                        body: "Are you sure you want to clear all the logs",
-                        confirmText: "Clear",
+                        title: "ログをクリア",
+                        body: "すべてのログをクリアしてもよろしいですか？",
+                        confirmText: "クリア",
                         confirmVariant: "critical-primary",
-                        cancelText: "Cancel",
+                        cancelText: "キャンセル",
                         onConfirm: async () => {
                             await clearLogs();
                             reset();
@@ -267,7 +267,7 @@ function EmptyLogs({ hasQuery, reset: forceUpdate }: { hasQuery: boolean; reset:
 
                 {!hasQuery && (
                     <>
-                        <Tooltip text="ML Enhanced now stores logs in indexeddb. You need to import your old logs from the logs directory. Importing wont overwrite existing logs">
+                        <Tooltip text="ML Enhanced はログを IndexedDB に保存するようになりました。ログフォルダーから古いログをインポートする必要があります。インポートしても既存のログは上書きされません">
                             {({ onMouseEnter, onMouseLeave }) => (
                                 <div
                                     className={cl("modal-info-icon")}
@@ -329,7 +329,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="jump-to-message"
                             id="jump-to-message"
-                            label="Jump To Message"
+                            label="メッセージへ移動"
                             icon={OpenExternalIcon}
                             leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
                             action={() => {
@@ -340,7 +340,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="open-user-profile"
                             id="open-user-profile"
-                            label="Open user profile"
+                            label="ユーザープロフィールを開く"
                             icon={UserIcon}
                             leadingAccessory={{ type: "icon", icon: UserIcon }}
                             action={() => {
@@ -352,7 +352,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="copy-content"
                             id="copy-content"
-                            label="Copy Content"
+                            label="内容をコピー"
                             icon={CopyIcon}
                             leadingAccessory={{ type: "icon", icon: CopyIcon }}
                             action={() => copyWithToast(message.content)}
@@ -361,7 +361,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="copy-user-id"
                             id="copy-user-id"
-                            label="Copy User ID"
+                            label="ユーザーIDをコピー"
                             icon={CopyIdIcon}
                             leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.author.id)}
@@ -370,7 +370,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="copy-message-id"
                             id="copy-message-id"
-                            label="Copy Message ID"
+                            label="メッセージ ID をコピー"
                             icon={CopyIdIcon}
                             leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.id)}
@@ -379,7 +379,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="copy-channel-id"
                             id="copy-channel-id"
-                            label="Copy Channel ID"
+                            label="チャンネル ID をコピー"
                             icon={CopyIdIcon}
                             leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                             action={() => copyWithToast(message.channel_id)}
@@ -391,7 +391,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                                 <Menu.MenuItem
                                     key="copy-server-id"
                                     id="copy-server-id"
-                                    label="Copy Server ID"
+                                    label="サーバー ID をコピー"
                                     icon={CopyIdIcon}
                                     leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                                     action={() => copyWithToast(log.message.guildId!)}
@@ -402,7 +402,7 @@ function LMessage({ log, isGroupStart, reset, }: LMessageProps) {
                         <Menu.MenuItem
                             key="delete-log"
                             id="delete-log"
-                            label="Delete Log"
+                            label="ログを削除"
                             icon={TrashIcon}
                             leadingAccessory={{ type: "icon", icon: TrashIcon }}
                             color="danger"

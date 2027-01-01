@@ -56,7 +56,7 @@ const define: typeof Object.defineProperty =
         });
     };
 
-const notLoadedOnStartup = ["Checkbox", "PinActions", "SearchableSelect", "Timestamp"];
+const notLoadedOnStartup = ["Checkbox", "PinActions", "SearchableSelect", "タイムスタンプ"];
 
 function makeShortcuts() {
     function newFindWrapper(filterFactory: (...props: any[]) => Webpack.FilterFn, topLevelOnly = false) {
@@ -133,7 +133,7 @@ function makeShortcuts() {
         Api: { getter: () => Vencord.Api },
         Util: { getter: () => Vencord.Util },
         reload: () => location.reload(),
-        restart: IS_WEB ? DESKTOP_ONLY("restart") : relaunch,
+        restart: IS_WEB ? DESKTOP_ONLY("再起動") : relaunch,
         canonicalizeMatch,
         canonicalizeReplace,
         canonicalizeReplacement,

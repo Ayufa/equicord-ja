@@ -187,12 +187,12 @@ function BookmarkRow({ isExpanded, isInBar, folderArrow: FolderArrow = isExpande
                 } />}
             </Clickable>
             {isFolder && onOpenAll && bookmark.bookmarks.length > 0 && (
-                <Tooltip text="Open All in Tabs">
+                <Tooltip text="すべてタブで開く">
                     {tooltipProps => (
                         <Clickable
                             {...tooltipProps}
                             className={cl("open-all")}
-                            aria-label="Open All in Tabs"
+                            aria-label="すべてタブで開く"
                             onClick={() => onOpenAll(bookmark)}
                         >
                             <OpenExternalIcon width={16} height={16} />
@@ -240,7 +240,7 @@ function BookmarkPopout({ bookmarks, methods, expandedFolders, onToggleFolder, c
                 size="sm"
                 value={query}
                 onChange={setQuery}
-                placeholder="Search bookmarks"
+                placeholder="ブックマークを検索"
                 onKeyDown={e => {
                     if (e.key !== "Enter" || !search) return;
                     const result = rows.map(row => row.bookmark).find(bookmark => !isBookmarkFolder(bookmark));
@@ -256,7 +256,7 @@ function BookmarkPopout({ bookmarks, methods, expandedFolders, onToggleFolder, c
                     }
                 >
                     {saved ? <StarFilled width={16} height={16} /> : <StarOutlined width={16} height={16} />}
-                    <Text size="sm" className={cl("name-text")}>{saved ? "Remove from Bookmarks" : "Add to Bookmarks"}</Text>
+                    <Text size="sm" className={cl("name-text")}>{saved ? "ブックマークから削除" : "ブックマークに追加"}</Text>
                 </Clickable>
             )}
             <div className={cl("rows")}>
@@ -275,7 +275,7 @@ function BookmarkPopout({ bookmarks, methods, expandedFolders, onToggleFolder, c
                         onToggle={onToggleFolder}
                     />
                 ))}
-                {!rows.length && <Text size="sm" className={cl("empty")}>{search ? "No bookmarks found" : "No bookmarks yet"}</Text>}
+                {!rows.length && <Text size="sm" className={cl("empty")}>{search ? "No bookmarks found" : "まだブックマークがありません"}</Text>}
             </div>
         </div>
     );
@@ -318,7 +318,7 @@ function BookmarkBarItem({ isExpanded, onToggle, ...props }: BookmarkProps & {
             targetElementRef={ref}
             renderPopout={() => (
                 <div className={cl("popout", "folder-popout")}>
-                    {children && children.length ? children : <Text size="sm" className={cl("empty")}>No bookmarks yet</Text>}
+                    {children && children.length ? children : <Text size="sm" className={cl("empty")}>まだブックマークがありません</Text>}
                 </div>
             )}
         >
@@ -392,7 +392,7 @@ export default function BookmarkButton() {
     if (showBookmarkBar) return (
         <HeaderBarButton
             icon={isSaved ? StarFilled : StarOutlined}
-            tooltip={isSaved ? "Remove from Bookmarks" : "Add to Bookmarks"}
+            tooltip={isSaved ? "ブックマークから削除" : "ブックマークに追加"}
             onClick={() => {
                 const viewed = getViewedBookmark();
                 const location = viewed ? getSavedLocation({ guildId: "@me", channelId: viewed }) : ChannelTabsStore.getActiveTab();
@@ -431,8 +431,8 @@ export default function BookmarkButton() {
                     <HeaderBarButton
                         ref={ref}
                         icon={isSaved ? StarFilled : StarOutlined}
-                        tooltip={isShown ? null : "Bookmarks"}
-                        aria-label="Bookmarks"
+                        tooltip={isShown ? null : "ブックマーク"}
+                        aria-label="ブックマーク"
                         selected={isShown}
                         onClick={() => setIsOpen(open => !open)}
                     />

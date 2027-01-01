@@ -106,13 +106,13 @@ function CategoryContextMenu({ type, id, name }: { type: ExpressionType; id: str
         <Menu.Menu
             navId="vc-expression-category"
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="Expression Category Options"
+            aria-label="エクスプレッションカテゴリのオプション"
         >
             {name == null
                 ? (
                     <Menu.MenuItem
                         id="reset-position"
-                        label="Reset Position"
+                        label="位置をリセット"
                         icon={ResetIcon}
                         leadingAccessory={{ type: "icon", icon: ResetIcon }}
                         disabled={!servers.includes(id)}
@@ -130,14 +130,14 @@ function CategoryContextMenu({ type, id, name }: { type: ExpressionType; id: str
                         />
                         <Menu.MenuItem
                             id="delete-collection"
-                            label="Delete Collection"
+                            label="コレクションを削除"
                             icon={TrashIcon}
                             leadingAccessory={{ type: "icon", icon: TrashIcon }}
                             action={() => {
                                 if (settings.store.stopWarnings) return void deleteExpressionCollection(type, id);
 
                                 Alerts.show({
-                                    title: "Are you sure?",
+                                    title: "本当によろしいですか？",
                                     body: "Do you really want to delete this collection?",
                                     confirmText: "Delete",
                                     confirmColor: "danger",
@@ -188,7 +188,7 @@ export const expressionContextMenuPatch: NavContextMenuPatchCallback = (children
     children.push(
         <Menu.MenuItem
             id="add-to-collection"
-            label="Add To Collection"
+            label="コレクションに追加"
             icon={FolderIcon}
             leadingAccessory={{ type: "icon", icon: FolderIcon }}
         >
@@ -204,7 +204,7 @@ export const expressionContextMenuPatch: NavContextMenuPatchCallback = (children
             {collections.length > 0 && <Menu.MenuSeparator />}
             <Menu.MenuItem
                 id="create-collection"
-                label="Create Collection"
+                label="コレクションを作成"
                 icon={PlusIcon}
                 leadingAccessory={{ type: "icon", icon: PlusIcon }}
                 action={() => openCreateCollectionModal(newName => createExpressionCollection(type, newName, item))}

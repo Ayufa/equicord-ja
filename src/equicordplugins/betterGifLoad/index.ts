@@ -56,7 +56,7 @@ function clearLoadedGifs() {
 const settings = definePluginSettings({
     quality: {
         type: OptionType.SELECT,
-        description: "Quality of GIFs in the picker. Klipy favorites keep the quality they were saved in. Changing this clears the cached GIFs.",
+        description: "ピッカー内GIFの画質。Klipyのお気に入りは保存時の画質のままです。変更するとキャッシュ済みGIFが消去されます",
         options: [
             { label: "Original", value: "original" },
             { label: "Medium", value: "medium", default: true },
@@ -71,7 +71,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "BetterGifLoad",
-    description: "Caches your favorite GIFs and loads smaller previews in the GIF picker so it opens faster on slow connections.",
+    description: "お気に入りGIFをキャッシュし、GIFピッカーでは小さいプレビューを読み込むことで、遅い接続でも速く開けるようにします",
     tags: ["Media", "Utility"],
     authors: [EquicordDevs.Leon135, EquicordDevs.nexpid, Devs.thororen],
     settings,

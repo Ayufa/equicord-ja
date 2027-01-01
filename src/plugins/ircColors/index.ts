@@ -76,7 +76,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "IrcColors",
     description: "IRCクライアントのように、チャット内のユーザー名の色をそれぞれ固有のものにします",
-    tags: ["Appearance", "Customisation"],
+    tags: ["外観", "Customisation"],
     authors: [Devs.Grzesiek11, Devs.jamesbt365],
     settings,
 

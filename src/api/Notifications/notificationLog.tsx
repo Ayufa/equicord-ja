@@ -174,7 +174,7 @@ function LogModal(props: RenderModalProps) {
         <Modal
             {...props}
             size="xl"
-            title="Notification Log"
+            title="通知ログ"
             actions={[
                 {
                     text: "Notification Settings",
@@ -182,13 +182,13 @@ function LogModal(props: RenderModalProps) {
                     onClick: openNotificationSettingsModal
                 },
                 {
-                    text: "Clear Notification Log",
+                    text: "通知ログを消去",
                     variant: "critical-primary",
                     disabled: !log.length,
                     onClick() {
                         confirmAction({
-                            title: "Are you sure?",
-                            subtitle: `This will permanently remove ${log.length} notification${log.length === 1 ? "" : "s"}. This action cannot be undone.`,
+                            title: "本当によろしいですか？",
+                            subtitle: `${log.length} 件の通知を完全に削除します。この操作は元に戻せません。`,
                             confirmText: "Do it!",
                             async onConfirm() {
                                 await DataStore.set(KEY, []);

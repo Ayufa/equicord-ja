@@ -111,7 +111,7 @@ export function notify(text: string, icon?: string, userId?: string) {
         });
 
     showNotification({
-        title: "Relationship Notifier",
+        title: "関係の変更通知",
         body: text,
         icon,
         onClick: userId ? () => openDms ? openPrivateChannel(userId) : openUserProfile(userId) : undefined,

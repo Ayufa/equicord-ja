@@ -148,13 +148,13 @@ const settings = definePluginSettings({
         restartNeeded: true
     },
     enableFavoritesBypass: {
-        description: "Allow adding unlimited favorite channels. Any over Discord's limit are only saved on this client.",
+        description: "お気に入りチャンネルを無制限に追加できます。Discordの上限を超えた分はこのクライアントにのみ保存されます",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     localFavorites: {
-        description: "Favorite channels over Discord's limit per account",
+        description: "アカウントごとのDiscordの上限を超えたお気に入りチャンネル",
         type: OptionType.CUSTOM,
         default: {} as Record<string, Record<string, object>>,
         hidden: true
@@ -303,10 +303,10 @@ function CannotEmbedNoticeModal({ modalProps, resolve }: { modalProps: RenderMod
     return (
         <ConfirmModal
             {...modalProps}
-            title="Hold on!"
-            subtitle="You are trying to send/edit a message that contains a FakeNitro emoji or sticker, however you do not have permissions to embed links in the current channel. Are you sure you want to send this message? Your FakeNitro items will appear as a link only."
-            confirmText="Send Anyway"
-            cancelText="Cancel"
+            title="ちょっと待って！"
+            subtitle="FakeNitroの絵文字またはスタンプを含むメッセージを送信／編集しようとしていますが、現在のチャンネルでリンクを埋め込む権限がありません。本当にこのメッセージを送信しますか？FakeNitroのアイテムはリンクとしてのみ表示されます。"
+            confirmText="それでも送信"
+            cancelText="キャンセル"
             onConfirm={() => resolve(true)}
             onCloseCallback={() => setImmediate(() => resolve(false))}
             checkboxProps={{
@@ -327,7 +327,7 @@ export default definePlugin({
     name: "FakeNitro",
     authors: [Devs.Arjix, Devs.D3SOX, Devs.Ven, Devs.fawn, Devs.captain, Devs.Nuckyz, Devs.AutumnVN, Devs.sadan],
     description: "偽の絵文字やステッカーの送信、Nitro テーマの使用、Nitro 画質での配信ができるようにします",
-    tags: ["Emotes", "Appearance", "Customisation", "Chat"],
+    tags: ["Emotes", "外観", "Customisation", "チャット"],
     dependencies: ["MessageEventsAPI"],
     isModified: true,
 
@@ -782,7 +782,7 @@ export default definePlugin({
             if (contentItems.length > 1 && !settings.store.transformCompoundSentence && !hyperLinkOnlyRegex.test(message.content)) return false;
 
             switch (embed.type) {
-                case "image": {
+                case "画像": {
                     const url = embed.url ?? embed.image?.url;
                     if (!url) return false;
                     if (
@@ -947,7 +947,7 @@ export default definePlugin({
                         openModal(props => (
                             <ConfirmModal
                                 {...props}
-                                title="Hold on!"
+                                title="ちょっと待って！"
                                 confirmText="OK"
                                 variant="primary"
                             >

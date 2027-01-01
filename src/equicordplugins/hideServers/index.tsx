@@ -51,7 +51,7 @@ const Patch: NavContextMenuPatchCallback = (
     group.push(
         <Menu.MenuItem
             id="vc-hide-server"
-            label={isHidden ? "Unhide Server" : "Hide Server"}
+            label={isHidden ? "サーバーの非表示を解除" : "サーバーを非表示"}
             icon={isHidden ? EyeIcon : EyeSlashIcon}
             leadingAccessory={{ type: "icon", icon: isHidden ? EyeIcon : EyeSlashIcon }}
             action={() => {
@@ -76,9 +76,9 @@ export function removeIndicator() {
 export default definePlugin({
     name: "HideServers",
     description: "右クリックでサーバーをギルドリストとクイックスイッチャーから非表示にできます",
-    tags: ["Servers", "Utility"],
+    tags: ["サーバー", "Utility"],
     authors: [EquicordDevs.bep, EquicordDevs.Panniku],
-    searchTerms: ["guild", "server", "hide", "folder"],
+    searchTerms: ["guild", "サーバー", "hide", "folder"],
 
     dependencies: ["ServerListAPI"],
     contextMenus: {
@@ -97,7 +97,7 @@ export default definePlugin({
                 menuItems.push(
                     <Menu.MenuItem
                         id="vc-hide-folder"
-                        label={isHidden ? "Unhide Folder" : "Hide Folder"}
+                        label={isHidden ? "フォルダの非表示を解除" : "フォルダを非表示"}
                         icon={isHidden ? EyeIcon : EyeSlashIcon}
                         leadingAccessory={{ type: "icon", icon: isHidden ? EyeIcon : EyeSlashIcon }}
                         action={() => {

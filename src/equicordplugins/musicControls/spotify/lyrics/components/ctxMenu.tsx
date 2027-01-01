@@ -25,13 +25,13 @@ export function LyricsContextMenu() {
         <Menu.Menu
             navId="spotify-lyrics-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Spotify Lyrics Menu"
+            aria-label="Spotify 歌詞メニュー"
         >
 
             <Menu.MenuItem
                 key="copy-lyric"
                 id="copy-lyric"
-                label="Copy current lyric"
+                label="現在の歌詞をコピー"
                 disabled={!currLyric?.text}
                 action={() => copyWithToast(currLyric!.text!, "Lyric copied!")}
                 icon={CopyIcon}
@@ -41,7 +41,7 @@ export function LyricsContextMenu() {
             <Menu.MenuItem
                 navId="spotify-lyrics-provider"
                 id="spotify-lyrics-provider"
-                label="Lyrics Provider"
+                label="歌詞プロバイダー"
                 icon={NotesIcon}
                 leadingAccessory={{ type: "icon", icon: NotesIcon }}
             >
@@ -50,7 +50,7 @@ export function LyricsContextMenu() {
                         key={`lyrics-provider-${provider}`}
                         id={`switch-provider-${provider.toLowerCase()}`}
                         group="vc-spotify-lyrics-switch-provider"
-                        label={`${provider}${lyricsInfo?.lyricsVersions[provider] ? " (saved)" : ""}`}
+                        label={`${provider}${lyricsInfo?.lyricsVersions[provider] ? "（保存済み）" : ""}`}
                         checked={provider === lyricsInfo?.useLyric}
                         disabled={lyricsAlternative.includes(provider) && !hasLyrics}
                         action={() => {

@@ -36,7 +36,7 @@ window.addEventListener("focus", () => {
     if (!missed) return;
     if (missedCount > 0 && timeout > 0 && useNative === "never") {
         showNotification({
-            title: "While you were away",
+            title: "不在の間",
             body: `${missedCount} notifications received`,
             onClick: () => openNotificationLogModal(),
         });

@@ -110,12 +110,12 @@ const aliasResultCache = new Map<string, EmojiResult | null>();
 const settings = definePluginSettings({
     aliases: {
         type: OptionType.COMPONENT,
-        description: "Manage your emoji aliases.",
+        description: "絵文字のエイリアスを管理します。",
         component: AliasListSetting
     },
     clearAll: {
         type: OptionType.COMPONENT,
-        description: "Delete all aliases.",
+        description: "すべてのエイリアスを削除します。",
         component: ClearAllAliasesSetting
     }
 });
@@ -148,8 +148,8 @@ function normalizeEmojiNameForCompare(input: string | undefined): string {
 
 function getAliasValidationError(input: string): string | null {
     const normalized = normalizeAlias(input);
-    if (!normalized.length) return "Alias is required.";
-    if (!/^[a-z0-9_]{2,32}$/.test(normalized)) return "Alias must be 2-32 characters and only use lowercase letters, numbers, or underscores.";
+    if (!normalized.length) return "エイリアスを入力してください。";
+    if (!/^[a-z0-9_]{2,32}$/.test(normalized)) return "エイリアスは2〜32文字で、半角小文字・数字・アンダースコアのみ使用できます。";
     return null;
 }
 
@@ -653,7 +653,7 @@ async function saveAlias(aliasInput: string, ref: StoredEmojiRef, previousAlias?
     const existing = aliasMap[alias];
 
     if (existing && !isSameEmoji(existing, ref)) {
-        return { ok: false, error: "Duplicate alias" };
+        return { ok: false, error: "エイリアスが重複しています" };
     }
 
     const normalizedRef = ref.kind === "unicode"
@@ -673,7 +673,7 @@ async function saveAlias(aliasInput: string, ref: StoredEmojiRef, previousAlias?
         return { ok: true };
     } catch (error) {
         logger.error("Failed to save emoji alias.", error);
-        return { ok: false, error: "Failed to save alias." };
+        return { ok: false, error: "エイリアスの保存に失敗しました。" };
     }
 }
 
@@ -685,10 +685,10 @@ async function removeAlias(alias: string) {
 
     try {
         await persistAliases(nextMap);
-        showToast({ text: `Removed alias :${alias}:`, variant: "success" });
+        showToast({ text: `エイリアス :${alias}: を削除しました`, variant: "success" });
     } catch (error) {
         logger.error("Failed to remove emoji alias.", error);
-        showToast({ text: "Failed to remove alias.", variant: "critical" });
+        showToast({ text: "エイリアスの削除に失敗しました。", variant: "critical" });
     }
 }
 
@@ -697,10 +697,10 @@ async function clearAliases() {
 
     try {
         await persistAliases({});
-        showToast({ text: "Deleted all emoji aliases.", variant: "success" });
+        showToast({ text: "すべての絵文字エイリアスを削除しました。", variant: "success" });
     } catch (error) {
         logger.error("Failed to clear emoji aliases.", error);
-        showToast({ text: "Failed to delete aliases.", variant: "critical" });
+        showToast({ text: "エイリアスの削除に失敗しました。", variant: "critical" });
     }
 }
 
@@ -718,7 +718,7 @@ function openSetAliasModal(ref: StoredEmojiRef) {
             onSave={async input => {
                 const result = await saveAlias(input, ref);
                 if (!result.ok) return result;
-                showToast({ text: `Alias added for ${getEmojiDisplayName(ref)}.`, variant: "success" });
+                showToast({ text: `${getEmojiDisplayName(ref)} のエイリアスを追加しました`, variant: "success" });
                 return result;
             }}
         />
@@ -876,7 +876,7 @@ function insertSetAliasMenuItem(children: Array<React.ReactElement<any> | null>,
     const menuItem = (
         <Menu.MenuItem
             id="vc-emoji-alias-set"
-            label="Add alias"
+            label="エイリアスを追加"
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
             action={() => openSetAliasModal(emojiRef)}
@@ -999,7 +999,7 @@ function AliasListSetting() {
     const entries = getAliasMapEntries();
 
     if (!entries.length) {
-        return <Paragraph>No aliases set yet.</Paragraph>;
+        return <Paragraph>まだエイリアスが設定されていません</Paragraph>;
     }
 
     return (
@@ -1032,7 +1032,7 @@ const expressionPickerPatch: NavContextMenuPatchCallback = (children, { target }
     children.push(
         <Menu.MenuItem
             id="vc-emoji-alias-set"
-            label="Add alias"
+            label="エイリアスを追加"
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
             action={() => openSetAliasModal(emojiRef)}
@@ -1069,7 +1069,7 @@ export default definePlugin({
     name: "FavoriteEmojiFirst",
     authors: [Devs.Aria, Devs.Ven, EquicordDevs.justjxke],
     tags: ["Emotes", "Customisation"],
-    description: "Puts your favorite emoji first in the emoji autocomplete and also has emoji alias.",
+    description: "お気に入りの絵文字を絵文字の自動補完の先頭に表示し、絵文字エイリアス機能も備えています。",
     dependencies: ["MessagePopoverAPI"],
     settings,
     contextMenus: {

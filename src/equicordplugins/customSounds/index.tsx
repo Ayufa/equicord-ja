@@ -218,7 +218,7 @@ const soundSettings = Object.fromEntries(
         type.id,
         {
             type: OptionType.STRING,
-            description: `Override for ${type.name}`,
+            description: `${type.name} の上書き`,
             default: JSON.stringify(makeEmptyOverride()),
             hidden: true
         }
@@ -229,16 +229,16 @@ export const settings = definePluginSettings({
     ...soundSettings,
     userRingtones: {
         type: OptionType.CUSTOM,
-        description: "Ringtones for specific users",
+        description: "特定のユーザー向け着信音",
         default: {} as Record<string, SoundOverride>,
         hidden: true
     },
     soundpack: {
         type: OptionType.SELECT,
-        description: "Soundpack to use instead of the one set in Discord.",
+        description: "Discordで設定されているものの代わりに使用するサウンドパック。",
         get options() {
             return [
-                { label: "Discord Default", value: "", default: true },
+                { label: "Discordのデフォルト", value: "", default: true },
                 ...Object.entries(Soundpacks).map(([key, value]) => ({
                     label: key.toLowerCase().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
                     value
@@ -270,7 +270,7 @@ export const settings = definePluginSettings({
                 settings.store.userRingtones = {};
                 dataUriCache.clear();
                 setResetTrigger(prev => prev + 1);
-                showToast({ text: "All overrides reset successfully!" });
+                showToast({ text: "すべての上書き設定をリセットしました！" });
             };
 
             const triggerFileUpload = () => {
@@ -305,10 +305,10 @@ export const settings = definePluginSettings({
                             await preloadDataURIs();
 
                             setResetTrigger(prev => prev + 1);
-                            showToast({ text: "Settings imported successfully!" });
+                            showToast({ text: "設定をインポートしました！" });
                         } catch (error) {
                             console.error("Error importing settings:", error);
-                            showToast({ text: "Error importing settings. Check console for details." });
+                            showToast({ text: "設定のインポートエラー。詳細はコンソールを確認してください。" });
                         }
                     };
 
@@ -343,7 +343,7 @@ export const settings = definePluginSettings({
                 a.click();
                 URL.revokeObjectURL(url);
 
-                showToast({ text: `Exported ${overrides.length} settings (audio files not included)` });
+                showToast({ text: `${overrides.length}件の設定をエクスポートしました（音声ファイルは含まれません）` });
             };
 
             const filteredSoundTypes = (tab === "messages" ? messageSoundTypes : soundTypes).filter(type =>
@@ -356,12 +356,12 @@ export const settings = definePluginSettings({
                     <div className="vc-custom-sounds-buttons">
                         <Button variant="primary" onClick={triggerFileUpload}>Import</Button>
                         <Button variant="secondary" onClick={downloadSettings}>Export</Button>
-                        <Button variant="dangerPrimary" onClick={resetOverrides}>Reset All</Button>
+                        <Button variant="dangerPrimary" onClick={resetOverrides}>すべてリセット</Button>
                         <Button variant="overlayPrimary" onClick={debugCustomSounds}>Debug</Button>
                         <input
                             className={cl("file-input")}
                             ref={fileInputRef}
-                            type="file"
+                            type="ファイル"
                             accept=".json"
                             onChange={handleSettingsUpload}
                         />
@@ -386,7 +386,7 @@ export const settings = definePluginSettings({
                         <TextInput
                             value={searchQuery}
                             onChange={e => setSearchQuery(e)}
-                            placeholder={tab === "friends" ? "Search friends" : "Search by name or ID"}
+                            placeholder={tab === "friends" ? "フレンドを検索" : "名前または ID で検索"}
                         />
                     </div>
 
@@ -410,7 +410,7 @@ export const settings = definePluginSettings({
                                                 await ensureDataURICached(currentOverride.selectedFileId);
                                             } catch (error) {
                                                 console.error(`[CustomSounds] Failed to cache data URI for ${type.id}:`, error);
-                                                showToast({ text: "Error loading custom sound file" });
+                                                showToast({ text: "カスタムサウンドファイルの読み込みエラー" });
                                             }
                                         }
 
@@ -437,9 +437,9 @@ export function findOverride(id: string): SoundOverride | null {
 
 export default definePlugin({
     name: "CustomSounds",
-    description: "Customize Discord's sounds.",
+    description: "Discord のサウンドをカスタマイズします。",
     dependencies: ["AudioPlayerAPI"],
-    tags: ["Customisation", "Notifications", "Voice"],
+    tags: ["Customisation", "通知", "ボイス"],
     authors: [Devs.ScattrdBlade, Devs.TheKodeToad],
     settings,
     patches: [

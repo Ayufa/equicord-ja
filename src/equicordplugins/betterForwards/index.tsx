@@ -49,7 +49,7 @@ export const ForwardOptionsContext = proxyLazyWebpack(() =>
 
 let ignore = false;
 const getId = ({ id, type }: { id: string; type: string; }) => {
-    if (type !== "user") return id;
+    if (type !== "ユーザー") return id;
     return (
         ChannelStore.getDMFromUserId(id) ??
         (ChannelActionCreators.getOrEnsurePrivateChannel(id) as Promise<string | void>)
@@ -89,34 +89,34 @@ export const settings = definePluginSettings({
         restartNeeded: true
     },
     multiForward: {
-        description: "Forward every message you have highlighted when you click Forward on one of them.",
+        description: "ハイライトしたメッセージのどれかで「転送」を押すと、ハイライトした全メッセージを転送します",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     baseDelay: {
-        description: "Delay between each highlighted message in milliseconds.",
+        description: "ハイライトしたメッセージ同士の間隔（ミリ秒）",
         type: OptionType.NUMBER,
         default: 2500,
         hidden: () => !settings.store.multiForward,
         isValid: isValidDelay
     },
     randomizeDelay: {
-        description: "Add or subtract up to this many milliseconds from each delay.",
+        description: "各遅延に加減するミリ秒の上限",
         type: OptionType.NUMBER,
         default: 500,
         hidden: () => !settings.store.multiForward,
         isValid: isValidDelay
     },
     cooldownCount: {
-        description: "Take a longer break after this many messages. Set to 0 to disable.",
+        description: "この件数ごとに長めの休止を取ります。0で無効",
         type: OptionType.NUMBER,
         default: 5,
         hidden: () => !settings.store.multiForward,
         isValid: isValidDelay
     },
     cooldownDelay: {
-        description: "Extra time to wait during that break in milliseconds.",
+        description: "その休止中に追加で待つ時間（ミリ秒）",
         type: OptionType.NUMBER,
         default: 5000,
         hidden: () => !settings.store.multiForward,
@@ -128,7 +128,7 @@ migratePluginSettings("BetterForwards", "ForwardAnywhere");
 export default definePlugin({
     name: "BetterForwards",
     description: "NSFW 制限の回避や UI の改良を含むメッセージ転送ユーティリティ",
-    tags: ["Chat", "Utility"],
+    tags: ["チャット", "Utility"],
     searchTerms: ["selfForward", "betterForwardMeta", "multiForward"],
     authors: [Devs.thororen, Devs.sadan, Devs.nin0dev, EquicordDevs.VillainsRule, Devs.Davri, EquicordDevs.ELJoOker],
     settings,

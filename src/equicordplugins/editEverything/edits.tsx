@@ -17,7 +17,7 @@ import { ImageBackup, openEntityEditModal, openUserEditModal } from "./modal";
 const cl = classNameFactory("vc-editEverything-");
 
 const tabs = [
-    { id: "log", label: "Edit Log" },
+    { id: "log", label: "編集ログ" },
     { id: "guild", label: "Servers" },
     { id: "channel", label: "Channels" },
     { id: "role", label: "Roles" },
@@ -46,7 +46,7 @@ function EditedItem({ kind, id }: { kind: EditKind; id: string; }) {
             await resetEdits(kind, id);
         } catch (error) {
             logger.error("Could not reset edits", error);
-            showToast({ text: "Could not reset edits.", variant: "critical" });
+            showToast({ text: "編集をリセットできませんでした", variant: "critical" });
             setBusy(false);
         }
     }
@@ -145,7 +145,7 @@ export function openEditsModal() {
 export function PluginSettings() {
     return (
         <div className={cl("backup")}>
-            <Button className={cl("shopButton")} onClick={openEditsModal}>View Edits</Button>
+            <Button className={cl("shopButton")} onClick={openEditsModal}>編集を表示</Button>
             <ImageBackup />
         </div>
     );

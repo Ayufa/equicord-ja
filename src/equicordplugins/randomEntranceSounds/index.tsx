@@ -27,11 +27,11 @@ function SoundPicker() {
 
     return (
         <section>
-            <Heading>Entrance Sounds</Heading>
+            <Heading>入室サウンド</Heading>
             <SearchableSelect
                 options={options}
                 value={sounds.map(s => s.soundId)}
-                placeholder="Select sounds"
+                placeholder="サウンドを選択"
                 maxVisibleItems={6}
                 closeOnSelect={false}
                 isDisabled={!isLoaded}
@@ -63,7 +63,7 @@ const SoundButtonContext: NavContextMenuPatchCallback = (children, { sound: { so
         <Menu.MenuGroup>
             <Menu.MenuCheckboxItem
                 id="vc-random-entrance-sound"
-                label="Random Entrance Sound"
+                label="ランダム入室サウンド"
                 checked={isPicked}
                 action={() => {
                     settings.store.sounds = isPicked
@@ -77,7 +77,7 @@ const SoundButtonContext: NavContextMenuPatchCallback = (children, { sound: { so
 
 export default definePlugin({
     name: "RandomEntranceSounds",
-    description: "Plays a random entrance sound from the ones you picked when you join a voice channel. Requires Nitro.",
+    description: "ボイスチャンネルに参加したとき、選んだサウンドの中からランダムに入室サウンドを再生します。Nitroが必要です",
     tags: ["Fun", "Voice"],
     authors: [Devs.thororen],
     settings,

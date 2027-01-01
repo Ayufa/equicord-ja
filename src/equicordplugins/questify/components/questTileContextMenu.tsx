@@ -39,7 +39,7 @@ export function QuestTileContextMenu(
             {canLaunchActivity && (
                 <Menu.MenuItem
                     id={q("launch-activity")}
-                    label="Launch Activity"
+                    label="アクティビティを起動"
                     icon={OpenExternalIcon}
                     leadingAccessory={{ type: "icon", icon: OpenExternalIcon }}
                     action={async () => {
@@ -51,7 +51,7 @@ export function QuestTileContextMenu(
             {canEnroll && (
                 <Menu.MenuItem
                     id={q("enroll-in-quest")}
-                    label="Enroll in Quest"
+                    label="クエストに参加"
                     icon={PlusIcon}
                     leadingAccessory={{ type: "icon", icon: PlusIcon }}
                     action={async () => {
@@ -64,7 +64,7 @@ export function QuestTileContextMenu(
             {isAutoCompleting ? (
                 <Menu.MenuItem
                     id={q("stop-auto-complete")}
-                    label="Stop Auto-Complete"
+                    label="自動完了を停止"
                     icon={XSmallIcon}
                     leadingAccessory={{ type: "icon", icon: XSmallIcon }}
                     action={() => {
@@ -79,7 +79,7 @@ export function QuestTileContextMenu(
             ) : canStartAutoComplete ? (
                 <Menu.MenuItem
                     id={q("start-auto-complete")}
-                    label="Start Auto-Complete"
+                    label="自動完了を開始"
                     icon={RobotIcon}
                     leadingAccessory={{ type: "icon", icon: RobotIcon }}
                     action={async () => {
@@ -92,7 +92,7 @@ export function QuestTileContextMenu(
             {!isClaimedMenu && (!isIgnored ? (
                 <Menu.MenuItem
                     id={q("ignore-quest")}
-                    label="Mark as Ignored"
+                    label="無視済みにする"
                     icon={EyeSlashIcon}
                     leadingAccessory={{ type: "icon", icon: EyeSlashIcon }}
                     action={() => addIgnoredQuest(quest.id)}
@@ -100,7 +100,7 @@ export function QuestTileContextMenu(
             ) : (
                 <Menu.MenuItem
                     id={q("unignore-quest")}
-                    label="Unmark as Ignored"
+                    label="無視済みを解除"
                     icon={EyeIcon}
                     leadingAccessory={{ type: "icon", icon: EyeIcon }}
                     action={() => removeIgnoredQuest(quest.id)}
@@ -108,7 +108,7 @@ export function QuestTileContextMenu(
             ))}
             <Menu.MenuItem
                 id={q("copy-quest-id")}
-                label="Copy Quest ID"
+                label="クエストIDをコピー"
                 icon={CopyIdIcon}
                 leadingAccessory={{ type: "icon", icon: CopyIdIcon }}
                 action={() => copyToClipboard(quest.id)}

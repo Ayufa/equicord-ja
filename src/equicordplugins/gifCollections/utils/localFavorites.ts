@@ -34,7 +34,7 @@ export function addLocalFavorite(url: string, gif: FavoriteGif) {
     if (!gif.format) return false;
 
     void saveLocalFavorites({ ...localFavorites, [url]: gif });
-    showToast({ text: "Discord's favorite limit is reached, saved on this device instead", variant: "success", duration: 3000, position: "bottom" });
+    showToast({ text: "Discordのお気に入り上限に達したため、このデバイスに保存しました", variant: "success", duration: 3000, position: "bottom" });
     return true;
 }
 

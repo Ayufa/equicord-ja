@@ -70,7 +70,7 @@ const LastOnlineSection = ErrorBoundary.wrap(({ userId, isSideBar }: { userId: s
 
 export default definePlugin({
     name: "LastOnline",
-    description: "Shows when your friends were last online in the friends list and on their profile.",
+    description: "フレンドリストとプロフィールに、フレンドが最後にオンラインだった時刻を表示します",
     tags: ["Friends", "Utility"],
     searchTerms: ["last seen", "offline"],
     authors: [Devs.thororen],

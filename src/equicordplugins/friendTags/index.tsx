@@ -103,10 +103,10 @@ function TagConfigCard(props) {
         <>
             <Text size="md" tag="h5">Name</Text>
             <TextInput value={tagName} onChange={setTagName}></TextInput>
-            <Text size="md" tag="h5">Users (Seperated by comma)</Text>
+            <Text size="md" tag="h5">ユーザー（カンマ区切り）</Text>
             <TextInput value={userIds} onChange={setUserIDs}></TextInput>
             <div className={"vc-friend-tags-user-header-container"}>
-                <Text>User List (Click A User To Remove)</Text>
+                <Text>ユーザーリスト（クリックで削除）</Text>
                 <div className={"vc-friend-tags-user-header-btns"}>
                     {
                         userIds.split(", ").map(user => {
@@ -166,7 +166,7 @@ function TagConfigurationComponent() {
 const settings = definePluginSettings({
     tagConfiguration: {
         type: OptionType.COMPONENT,
-        description: "The tag configuration component",
+        description: "タグ設定コンポーネント",
         component: () => {
             return (
                 <TagConfigurationComponent />
@@ -189,7 +189,7 @@ const userPatch: NavContextMenuPatchCallback = (children, { user }) => {
     const buttonElement =
         <Menu.MenuItem
             id="vc-tag-group"
-            label="Tag"
+            label="タグ"
             icon={BookmarkIcon}
             leadingAccessory={{ type: "icon", icon: BookmarkIcon }}
         >
@@ -198,7 +198,7 @@ const userPatch: NavContextMenuPatchCallback = (children, { user }) => {
 
                 return (
                     <Menu.MenuItem
-                        label={`${isTagged ? "Remove from" : "Add to"} ${tag.tagName}`}
+                        label={`${isTagged ? "から削除" : "に追加"} ${tag.tagName}`}
                         key={`vc-tag-${tag.tagName}`}
                         id={`vc-tag-${tag.tagName}`}
                         action={() => { UserToTagID(user.id, tag.tagName, isTagged); }}
@@ -212,7 +212,7 @@ const userPatch: NavContextMenuPatchCallback = (children, { user }) => {
 
 export default definePlugin({
     name: "FriendTags",
-    description: "Allows you to filter by custom tags in the quick switcher by starting a search with &",
+    description: "&で検索を始めることで、クイックスイッチャーでカスタムタグによる絞り込みができます",
     tags: ["Shortcuts"],
     authors: [Devs.Samwich],
     settings,

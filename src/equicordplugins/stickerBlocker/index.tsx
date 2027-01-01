@@ -23,25 +23,25 @@ const MessageContentClasses = findCssClassesLazy("messageContent", "messageConte
 const settings = definePluginSettings({
     showGif: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show a snazzy cat gif",
+        description: "おしゃれな猫のGIFを表示するかどうか",
         default: true,
         restartNeeded: true
     },
     showMessage: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show a message detailing which id was blocked",
+        description: "どのIDがブロックされたかを示すメッセージを表示するかどうか",
         default: false,
         restartNeeded: true
     },
     showButton: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show a button to unblock the gif",
+        description: "GIFのブロックを解除するボタンを表示するかどうか",
         default: true,
         restartNeeded: true
     },
     blockedStickers: {
         type: OptionType.STRING,
-        description: "The list of blocked sticker IDs (don't edit unless you know what you're doing)",
+        description: "ブロックされたステッカーIDのリスト（内容を理解していない場合は編集しないでください）",
         default: ""
     }
 });
@@ -104,7 +104,7 @@ function buildMenuItem(name) {
         <Menu.MenuItem
             id="add-sticker-block"
             key="add-sticker-block"
-            label={(isStickerBlocked(name)) ? "Unblock Sticker" : "Block Sticker"}
+            label={(isStickerBlocked(name)) ? "ステッカーのブロックを解除" : "ステッカーをブロック"}
             icon={StickerIcon}
             leadingAccessory={{ type: "icon", icon: StickerIcon }}
             action={() => toggleBlock(name)}
@@ -133,8 +133,8 @@ function isStickerBlocked(name) {
 
 export default definePlugin({
     name: "StickerBlocker",
-    description: "Allows you to block stickers from being displayed.",
-    tags: ["Chat", "Emotes", "Utility"],
+    description: "スタンプが表示されないようにブロックできます。",
+    tags: ["チャット", "Emotes", "Utility"],
     authors: [Devs.Samwich],
     patches: [
         {
@@ -159,6 +159,6 @@ export default definePlugin({
 
         return false;
     },
-    renderBlockedComponent: ErrorBoundary.wrap(blockedComponentRender, { fallback: () => <p style={{ color: "red" }}>Failed to render :(</p> }),
+    renderBlockedComponent: ErrorBoundary.wrap(blockedComponentRender, { fallback: () => <p style={{ color: "red" }}>描画に失敗しました :(</p> }),
     settings,
 });

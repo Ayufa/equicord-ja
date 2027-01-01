@@ -29,7 +29,7 @@ export default definePlugin({
     name: "UserMessagesPronouns",
     authors: [Devs.Tyman, Devs.TheKodeToad, Devs.Ven, Devs.Elvyra],
     description: "チャットのユーザーメッセージに代名詞（プロナウン）を追加します",
-    tags: ["Chat", "Appearance"],
+    tags: ["チャット", "外観"],
     isModified: true,
     settings,
 

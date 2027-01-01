@@ -20,7 +20,7 @@ const settings = definePluginSettings({
         restartNeeded: true // Because of the setInterval patch
     },
     offlineTimeout: {
-        description: "Minutes of inactivity before going from idle to invisible (0 to disable)",
+        description: "退席中からオンライン状態を隠すに切り替わるまでの非アクティブ時間（分、0で無効）",
         type: OptionType.SLIDER,
         markers: makeRange(0, 240, 30),
         default: 0,
@@ -38,7 +38,7 @@ let isOffline = false;
 export default definePlugin({
     name: "CustomIdle",
     description: "Discord が退席中になるまでの時間を設定（または自動退席を無効化）できるようにします",
-    tags: ["Activity", "Customisation"],
+    tags: ["アクティビティ", "Customisation"],
     authors: [Devs.newwares],
     isModified: true,
     settings,

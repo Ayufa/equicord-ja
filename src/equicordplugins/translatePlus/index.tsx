@@ -54,7 +54,7 @@ const channelCtxPatch: NavContextMenuPatchCallback = (children, { channel }: { c
     group.push(
         <Menu.MenuCheckboxItem
             id="ec-trans-auto"
-            label="Auto Translate"
+            label="自動翻訳"
             checked={enabled}
             action={() => {
                 settings.store.autoChannels = (enabled ? ids.filter(id => id !== channel.id) : [...ids, channel.id]).join(", ");
@@ -67,7 +67,7 @@ export default definePlugin({
     name: "Translate+",
     description: "Vencordの翻訳プラグインに、芸術的な言語のサポートを追加したものです！",
     dependencies: ["MessageAccessoriesAPI", "MessagePopoverAPI"],
-    tags: ["Chat", "Utility"],
+    tags: ["チャット", "Utility"],
     authors: [Devs.Ven, EquicordDevs.Prince527],
     settings,
     contextMenus: {

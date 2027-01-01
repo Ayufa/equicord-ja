@@ -176,7 +176,7 @@ async function fetchAttachment(attachment: MessageAttachment): Promise<File> {
 
     const { content_type, filename } = attachment;
     const url = URL.parse(attachment.url);
-    if (!url || !isAllowedHost(url.hostname)) throw new Error("Invalid URL");
+    if (!url || !isAllowedHost(url.hostname)) throw new Error("無効なURL");
 
     const res = await fetch(url, { headers: { Accept: "*/*" } });
     if (!res.ok) throw new Error("Server error");

@@ -42,19 +42,19 @@ function RuleRow({ rule, onChange, onRemove }: RuleRowProps) {
     return (
         <div className={cl("rule")}>
             <TextInput
-                placeholder="Notice contains"
+                placeholder="通知に含まれるテキスト"
                 value={text}
                 onChange={setText}
                 onBlur={() => onChange({ ...rule, text: text.trim() })}
             />
             <SearchableSelect
-                placeholder="Any server"
+                placeholder="すべてのサーバー"
                 options={GuildStore.getGuildsArray().map(g => ({ value: g.id, label: g.name }))}
                 value={rule.guildId}
                 onChange={guildId => onChange({ ...rule, guildId: guildId ?? undefined })}
                 clearable
             />
-            <Button variant="secondary" size="iconOnly" aria-label="Delete rule" onClick={onRemove}>
+            <Button variant="secondary" size="iconOnly" aria-label="ルールを削除" onClick={onRemove}>
                 <DeleteIcon width={20} height={20} />
             </Button>
         </div>
@@ -89,13 +89,13 @@ const settings = definePluginSettings({
     rules: {
         type: OptionType.CUSTOM,
         default: [] as Rule[],
-        description: "Rules for which notices to dismiss."
+        description: "どの通知を閉じるかのルール"
     }
 });
 
 export default definePlugin({
     name: "NoticeDismisser",
-    description: "Automatically dismisses notices that contain specific text, optionally only in a specific server.",
+    description: "特定のテキストを含む通知を自動で閉じます。特定のサーバーだけに限定することもできます",
     tags: ["Notifications", "Servers", "Utility"],
     searchTerms: ["banner", "nagbar"],
     authors: [Devs.thororen],

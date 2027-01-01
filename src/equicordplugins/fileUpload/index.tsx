@@ -157,11 +157,11 @@ function extractFilesFromValue(value: unknown): File[] {
 
         if (!entry || typeof entry !== "object") return [];
 
-        const uploadFile = "file" in entry ? entry.file : null;
+        const uploadFile = "ファイル" in entry ? entry.file : null;
         if (uploadFile instanceof File) return [uploadFile];
 
         const item = "item" in entry && entry.item && typeof entry.item === "object" ? entry.item : null;
-        if (!item || !("file" in item)) return [];
+        if (!item || !("ファイル" in item)) return [];
 
         return item.file instanceof File ? [item.file] : [];
     });
@@ -294,7 +294,7 @@ const messageContextMenuPatch: NavContextMenuPatchCallback = (children, props) =
 
         group.push(
             <Menu.MenuItem
-                label={`Upload to ${serviceName}`}
+                label={`${serviceName} にアップロード`}
                 icon={ExternalIcon}
                 leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                 key="file-upload"
@@ -321,7 +321,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
     children.push(
         <Menu.MenuGroup id="file-upload-group">
             <Menu.MenuItem
-                label={`Upload to ${serviceName}`}
+                label={`${serviceName} にアップロード`}
                 icon={ExternalIcon}
                 leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                 key="file-upload"
@@ -337,12 +337,12 @@ async function handleUploadFileFromDraft(upload: CloudUpload) {
     if (!file) return;
 
     if (!isFileTypeAllowed(file)) {
-        showToast({ text: "File type not allowed by current filter", variant: "critical" });
+        showToast({ text: "現在のフィルターで許可されていないファイル形式です", variant: "critical" });
         return;
     }
 
     if (!isConfigured()) {
-        showToast({ text: "Please configure FileUpload settings first", variant: "critical" });
+        showToast({ text: "先にFileUploadの設定を行ってください", variant: "critical" });
         return;
     }
 
@@ -370,7 +370,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
             <Menu.MenuItem
                 id="file-upload-uploads"
                 key="file-upload-uploads"
-                label="Upload to Host"
+                label="ホストにアップロード"
                 iconLeft={ExternalIcon}
                 leadingAccessory={{
                     type: "icon",
@@ -389,7 +389,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
                 <Menu.MenuItem
                     id="file-upload-manual"
                     key="file-upload-manual"
-                    label="Choose File..."
+                    label="ファイルを選択..."
                     icon={ExternalIcon}
                     leadingAccessory={{ type: "icon", icon: ExternalIcon }}
                     action={() => uploadPickedFile()}
@@ -401,7 +401,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
             <Menu.MenuItem
                 id="file-upload-manual"
                 key="file-upload-manual"
-                label="Upload to Host"
+                label="ホストにアップロード"
                 iconLeft={ExternalIcon}
                 leadingAccessory={{
                     type: "icon",
@@ -415,8 +415,8 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
 
 export default definePlugin({
     name: "FileUpload",
-    description: "Upload files to hosting services like Zipline, Nest, S3, and WebDAV",
-    tags: ["Media"],
+    description: "Zipline、Nest、S3、WebDAVなどのホスティングサービスにファイルをアップロードします",
+    tags: ["メディア"],
     authors: [Devs.creations, EquicordDevs.keircn, Devs.ScattrdBlade],
     settings,
     patches: [

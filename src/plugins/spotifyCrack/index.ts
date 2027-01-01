@@ -22,13 +22,13 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     noSpotifyAutoPause: {
-        description: "Disable Spotify auto-pause",
+        description: "Spotify の自動一時停止を無効化する",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     keepSpotifyActivityOnIdle: {
-        description: "Keep Spotify activity playing when idling",
+        description: "アイドル時も Spotify アクティビティの再生を続ける",
         type: OptionType.BOOLEAN,
         default: false,
         restartNeeded: true
@@ -37,8 +37,8 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "SpotifyCrack",
-    description: "Skips Discord's Spotify Premium check for listen along (playback still needs Premium), no auto-pausing in voice chat, and allows activity to continue playing when idling.",
-    tags: ["Media", "Utility", "Activity"],
+    description: "一緒に聴くのSpotify Premiumチェックをスキップし（再生自体にはPremiumが必要）、ボイスチャットでの自動一時停止をなくし、アイドル時もアクティビティの再生を続けられるようにします",
+    tags: ["メディア", "Utility", "アクティビティ"],
     authors: [Devs.Cyn, Devs.Nuckyz],
     isModified: true,
     settings,

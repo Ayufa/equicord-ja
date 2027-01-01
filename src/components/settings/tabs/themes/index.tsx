@@ -36,8 +36,8 @@ enum ThemeFilter {
     All = "all",
     Online = "online",
     Local = "local",
-    Enabled = "enabled",
-    Disabled = "disabled"
+    Enabled = "有効化",
+    Disabled = "無効化"
 }
 
 const filterOptions = [
@@ -95,7 +95,7 @@ function CspErrorCard() {
     const allowableHosts = new Set(allowableUrls.map(url => new URL(url).host));
 
     const allowUrls = async (urls: string[]) => {
-        const result = await VencordNative.csp.requestAddOverride(urls.map(url => new URL(url).origin), ["connect-src", "img-src", "style-src", "font-src"], "Equicord Themes");
+        const result = await VencordNative.csp.requestAddOverride(urls.map(url => new URL(url).origin), ["connect-src", "img-src", "style-src", "font-src"], "Equicord テーマ");
         if (result !== "ok") return;
 
         const hosts = new Set(urls.map(url => new URL(url).host));
@@ -208,7 +208,7 @@ function ThemesTab({ query = "" }: { query?: string; }) {
         useEffect(() => {
             const onDragOver = (e: DragEvent) => {
                 if (!e.dataTransfer?.items.length) return;
-                if (!Array.from(e.dataTransfer.items).some(item => item.kind === "file" && item.getAsFile()?.name.endsWith(".css")))
+                if (!Array.from(e.dataTransfer.items).some(item => item.kind === "ファイル" && item.getAsFile()?.name.endsWith(".css")))
                     return;
 
                 e.preventDefault();

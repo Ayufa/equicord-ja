@@ -22,17 +22,17 @@ export function SetAliasModal({
 
     const validationError = getValidationError(input);
     const duplicateAlias = isDuplicateAlias(input);
-    const finalError = duplicateAlias ? "Duplicate alias" : error ?? validationError;
+    const finalError = duplicateAlias ? "エイリアスが重複しています" : error ?? validationError;
     const canSave = !validationError && !duplicateAlias;
 
     return (
         <Modal
             {...modalProps}
             size="sm"
-            title="Add alias"
+            title="エイリアスを追加"
             actions={[
                 {
-                    text: "Save",
+                    text: "保存",
                     variant: "primary",
                     disabled: !canSave,
                     onClick: async () => {

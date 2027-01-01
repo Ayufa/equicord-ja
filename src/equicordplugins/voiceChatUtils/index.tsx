@@ -78,7 +78,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
         -1,
         0,
         <Menu.MenuItem
-            label="Voice Tools"
+            label="ボイスツール"
             icon={Microphone}
             leadingAccessory={{ type: "icon", icon: Microphone }}
             key="voice-tools"
@@ -87,7 +87,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-mention-all"
                 id="voice-tools-mention-all"
-                label="Mention all Users"
+                label="全ユーザーにメンション"
                 icon={AtIcon}
                 leadingAccessory={{ type: "icon", icon: AtIcon }}
                 action={() => mentionVoiceUsers(channel)}
@@ -96,7 +96,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-disconnect-all"
                 id="voice-tools-disconnect-all"
-                label="Disconnect all"
+                label="全員を切断"
                 icon={XSmallIcon}
                 leadingAccessory={{ type: "icon", icon: XSmallIcon }}
                 action={() => sendPatch(channel, {
@@ -107,7 +107,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-mute-all"
                 id="voice-tools-mute-all"
-                label="Mute all"
+                label="全員をミュート"
                 icon={Microphone}
                 leadingAccessory={{ type: "icon", icon: Microphone }}
                 action={() => sendPatch(channel, {
@@ -118,7 +118,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-unmute-all"
                 id="voice-tools-unmute-all"
-                label="Unmute all"
+                label="全員のミュートを解除"
                 icon={Microphone}
                 leadingAccessory={{ type: "icon", icon: Microphone }}
                 action={() => sendPatch(channel, {
@@ -129,7 +129,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-deafen-all"
                 id="voice-tools-deafen-all"
-                label="Deafen all"
+                label="全員をスピーカーミュート"
                 icon={HeadphonesIcon}
                 leadingAccessory={{ type: "icon", icon: HeadphonesIcon }}
                 action={() => sendPatch(channel, {
@@ -140,7 +140,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             <Menu.MenuItem
                 key="voice-tools-undeafen-all"
                 id="voice-tools-undeafen-all"
-                label="Undeafen all"
+                label="全員のスピーカーミュートを解除"
                 icon={HeadphonesIcon}
                 leadingAccessory={{ type: "icon", icon: HeadphonesIcon }}
                 action={() => sendPatch(channel, {
@@ -149,7 +149,7 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
             />
 
             <Menu.MenuItem
-                label="Move all"
+                label="全員を移動"
                 icon={RightArrow}
                 leadingAccessory={{ type: "icon", icon: RightArrow }}
                 key="voice-tools-move-all"
@@ -176,13 +176,13 @@ const VoiceChannelContext: NavContextMenuPatchCallback = (children, { channel }:
 const settings = definePluginSettings({
     waitAfter: {
         type: OptionType.SLIDER,
-        description: "Amount of API actions to perform before waiting (to avoid rate limits)",
+        description: "待機するまでに実行するAPIアクションの数（レート制限回避のため）",
         default: 5,
         markers: makeRange(1, 20),
     },
     waitSeconds: {
         type: OptionType.SLIDER,
-        description: "Time to wait between each action (in seconds)",
+        description: "各アクションの間の待機時間（秒）",
         default: 2,
         markers: makeRange(1, 10, .5),
     }
@@ -190,8 +190,8 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "VoiceChatUtilities",
-    description: "This plugin allows you to perform multiple actions on an entire channel (move, mute, disconnect, etc.) (originally by dutake)",
-    tags: ["Chat", "Servers", "Voice"],
+    description: "チャンネル全体に対して複数のアクション（移動、ミュート、切断など）を実行できるプラグインです（原作者：dutake）",
+    tags: ["チャット", "サーバー", "ボイス"],
     authors: [Devs.D3SOX, EquicordDevs.nickwoah],
 
     settings,

@@ -117,7 +117,7 @@ function ResultSection({ guildId, query, firstPage, onClose }: Section & { onClo
             setPage({ ...next, results: [...page.results, ...next.results] });
         } catch (e) {
             logger.error("Failed to load more results", e);
-            showToast({ text: "Could not load more results.", variant: "critical" });
+            showToast({ text: "これ以上結果を読み込めませんでした", variant: "critical" });
         }
         setLoading(false);
     }
@@ -154,7 +154,7 @@ function ResultSection({ guildId, query, firstPage, onClose }: Section & { onClo
                     </ErrorBoundary>
                 </div>
             ))}
-            {page.nextOffset < page.total ? <Button size="small" variant="secondary" disabled={loading} onClick={loadMore}>Load more</Button> : null}
+            {page.nextOffset < page.total ? <Button size="small" variant="secondary" disabled={loading} onClick={loadMore}>さらに読み込む</Button> : null}
         </div>
     );
 }
@@ -228,7 +228,7 @@ function openSearch() {
 
 export default definePlugin({
     name: "SearchEverywhere",
-    description: "Search messages across your DMs and all your servers at once.",
+    description: "DMと参加中の全サーバーのメッセージをまとめて検索します",
     authors: [Devs.thororen],
     tags: ["Servers", "Utility"],
     searchTerms: ["global search"],

@@ -85,7 +85,7 @@ function addBulkToAllowedList(items: ContextMenuEmoji[]) {
         const validItemsToAdd = items.filter(item => !itemAlreadyInList(item)).map(buildSaveData);
         await setAllowedList([...cache_allowedList, ...validItemsToAdd]);
 
-        showToast(`Added ${validItemsToAdd.length} emojis to the list, ${items.length - validItemsToAdd.length} already in the list`);
+        showToast(`${validItemsToAdd.length}個の絵文字をリストに追加しました。${items.length - validItemsToAdd.length}個は既にリストにありました`);
     });
 }
 
@@ -94,31 +94,31 @@ function removeBulkFromAllowedList(items: ContextMenuEmoji[]) {
         const itemsToRemove = items.filter(item => itemAlreadyInList(item));
         await setAllowedList(cache_allowedList.filter(emoji => !itemsToRemove.some(item => item.name === emoji.name)));
 
-        showToast(`Removed ${itemsToRemove.length} emojis from the list`);
+        showToast(`${itemsToRemove.length}個の絵文字をリストから削除しました`);
     });
 }
 
 function addToAllowedList(item: ContextMenuEmoji) {
     return withWriteLock(async () => {
         if (itemAlreadyInList(item)) {
-            showToast(`"${item.name}" is already in the list`, "critical");
+            showToast(`「${item.name}」は既にリストにあります`, "critical");
             return;
         }
 
         await setAllowedList([...cache_allowedList, buildSaveData(item)]);
-        showToast(`Added "${item.name}" to the list`);
+        showToast(`「${item.name}」をリストに追加しました`);
     });
 }
 
 function removeFromAllowedList(item: ContextMenuEmoji) {
     return withWriteLock(async () => {
         if (!itemAlreadyInList(item)) {
-            showToast(`"${item.name}" is not in the list`, "critical");
+            showToast(`「${item.name}」はリストにありません`, "critical");
             return;
         }
 
         await setAllowedList(cache_allowedList.filter(emoji => emoji.name !== item.name));
-        showToast(`Removed "${item.name}" from the list`);
+        showToast(`「${item.name}」をリストから削除しました`);
     });
 }
 
@@ -145,7 +145,7 @@ const buildGuildContextPatch = (guild: { id: string; name: string; }) => {
             <Menu.MenuItem
                 id="add-white-list-guild-emojis"
                 key="add-white-list-guild-emojis"
-                label="Add All Guild Emojis"
+                label="サーバーの絵文字をすべて追加"
                 icon={PlusIcon}
                 leadingAccessory={{ type: "icon", icon: PlusIcon }}
                 action={() => {
@@ -160,7 +160,7 @@ const buildGuildContextPatch = (guild: { id: string; name: string; }) => {
             <Menu.MenuItem
                 id="remove-white-list-guild-emojis"
                 key="remove-white-list-guild-emojis"
-                label="Remove All Guild Emojis"
+                label="サーバーの絵文字をすべて削除"
                 icon={TrashIcon}
                 leadingAccessory={{ type: "icon", icon: TrashIcon }}
                 action={() => {
@@ -184,7 +184,7 @@ function buildMenuItems(emoji: ContextMenuEmoji) {
             <Menu.MenuItem
                 id="white-list-emoji"
                 key="white-list-emoji"
-                label={isInList ? "Remove from Whitelist" : "Add to Whitelist"}
+                label={isInList ? "ホワイトリストから削除" : "ホワイトリストに追加"}
                 icon={isInList ? TrashIcon : PlusIcon}
                 leadingAccessory={{ type: "icon", icon: isInList ? TrashIcon : PlusIcon }}
                 action={() => isInList ? removeFromAllowedList(emoji) : addToAllowedList(emoji)}
@@ -236,7 +236,7 @@ const WhiteListedEmojisComponent = (): JSX.Element => {
                 <div key={guildId} className="guild-section">
                     <div className="guild-header">
                         <h3 className="guild-name" onClick={() => toggleGroupCollapse(guildId)}>
-                            {guildId === "default" ? "Default Emojis" : `${GuildStore.getGuild(guildId)?.name || `Guild ${guildId}`} Emojis`}
+                            {guildId === "default" ? "デフォルトの絵文字" : `${GuildStore.getGuild(guildId)?.name || `Guild ${guildId}`} Emojis`}
                         </h3>
                         <Button
                             className="remove-all-button"
@@ -276,7 +276,7 @@ const WhiteListedEmojisComponent = (): JSX.Element => {
                 </div>
             ))}
             {whitelistedEmojis.length === 0 && (
-                <span className="no-emoji-message">No emojis in the whitelist.</span>
+                <span className="no-emoji-message">ホワイトリストに絵文字がありません</span>
             )}
         </div>
     );
@@ -293,7 +293,7 @@ const exportEmojis = async () => {
         DiscordNative.fileManager.saveWithDialog(new TextEncoder().encode(json), fileName);
     }
 
-    showToast("Successfully exported emojis");
+    showToast("絵文字をエクスポートしました");
 };
 
 const uploadEmojis = async () => {
@@ -306,7 +306,7 @@ const uploadEmojis = async () => {
     } else {
         const [file] = await DiscordNative.fileManager.openFiles({
             filters: [
-                { name: "Whitelisted Emojis", extensions: ["json"] },
+                { name: "ホワイトリスト登録済み絵文字", extensions: ["json"] },
                 { name: "all", extensions: ["*"] }
             ]
         });
@@ -322,79 +322,79 @@ const importEmojis = (data: string) => withWriteLock(async () => {
         const parsed = JSON.parse(data);
         if (parsed && typeof parsed === "object" && Array.isArray(parsed.emojis)) {
             await setAllowedList(parsed.emojis);
-            showToast("Successfully imported emojis");
+            showToast("絵文字をインポートしました");
         } else {
-            showToast("Invalid JSON data", "critical");
+            showToast("無効なJSONデータ", "critical");
         }
     } catch (err) {
-        showToast(`Failed to import emojis: ${err}`, "critical");
+        showToast(`絵文字のインポートに失敗しました: ${err}`, "critical");
     }
 });
 
 const resetEmojis = () => withWriteLock(async () => {
     await setAllowedList([]);
-    showToast("Reset emojis");
+    showToast("絵文字をリセットしました");
 });
 
 const settings = definePluginSettings({
     defaultEmojis: {
         type: OptionType.BOOLEAN,
-        description: "Hide default Unicode emojis from the autocomplete unless whitelisted.",
+        description: "ホワイトリストに登録されていないデフォルトのUnicode絵文字を自動補完から隠します。",
         default: true
     },
     serverEmojis: {
         type: OptionType.BOOLEAN,
-        description: "Hide custom server emojis from the autocomplete unless whitelisted.",
+        description: "ホワイトリストに登録されていないカスタムサーバー絵文字を自動補完から隠します。",
         default: true
     },
     disableToasts: {
         type: OptionType.BOOLEAN,
-        description: "Don't show toasts when adding or removing emojis.",
+        description: "絵文字の追加や削除のときにトーストを表示しません。",
         default: false
     },
     whiteListedEmojis: {
         type: OptionType.COMPONENT,
-        description: "Whitelisted Emojis",
+        description: "ホワイトリスト登録済み絵文字",
         component: WhiteListedEmojisComponent
     },
     exportEmojis: {
         type: OptionType.COMPONENT,
-        description: "Export Emojis",
+        description: "絵文字をエクスポート",
         component: () => (
-            <Button onClick={exportEmojis}>Export Emojis</Button>
+            <Button onClick={exportEmojis}>絵文字をエクスポート</Button>
         )
     },
     importEmojis: {
         type: OptionType.COMPONENT,
-        description: "Import Emojis",
+        description: "絵文字をインポート",
         component: () => (
             <Button onClick={() =>
                 Alerts.show({
-                    title: "Are you sure?",
-                    body: "This will overwrite your current whitelist.",
-                    confirmText: "Import",
+                    title: "本当によろしいですか？",
+                    body: "現在のホワイトリストが上書きされます。",
+                    confirmText: "インポート",
                     confirmColor: "danger",
-                    cancelText: "Cancel",
+                    cancelText: "キャンセル",
                     onConfirm: uploadEmojis
                 })}>
-                Import Emojis
+                絵文字をインポート
             </Button>
         )
     },
     resetEmojis: {
         type: OptionType.COMPONENT,
-        description: "Reset Emojis",
+        description: "絵文字をリセット",
         component: () => (
             <Button onClick={() =>
                 Alerts.show({
-                    title: "Are you sure?",
-                    body: "This will remove all emojis from your whitelist.",
-                    confirmText: "Reset",
+                    title: "本当によろしいですか？",
+                    body: "ホワイトリストからすべての絵文字が削除されます。",
+                    confirmText: "リセット",
                     confirmColor: "danger",
-                    cancelText: "Cancel",
+                    cancelText: "キャンセル",
                     onConfirm: resetEmojis
                 })}>
-                Reset Emojis
+                絵文字をリセット
             </Button>
         )
     }
@@ -402,8 +402,8 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "WhitelistedEmojis",
-    description: "Adds the ability to disable all message emojis except for a whitelisted set.",
-    tags: ["Chat", "Emotes"],
+    description: "ホワイトリストに登録した絵文字以外の、すべてのメッセージ絵文字を無効化できるようにします。",
+    tags: ["チャット", "Emotes"],
     authors: [Devs.creations],
     patches: [
         {

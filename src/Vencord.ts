@@ -59,8 +59,8 @@ async function syncSettings() {
         if (Settings.cloud.authenticated) {
             // User switched to an account that isn't connected to cloud
             showNotification({
-                title: "Cloud Settings",
-                body: "Cloud sync was disabled because this account isn't connected to the cloud App. You can enable it again by connecting this account in Cloud Settings. (note: it will store your preferences separately)",
+                title: "クラウド設定",
+                body: "このアカウントがクラウドアプリに接続されていないため、クラウド同期が無効になりました。クラウド設定でこのアカウントを接続すれば、再度有効にできます。（注: 設定は別々に保存されます）",
                 color: "var(--yellow-360)",
                 onClick: () => SettingsRouter.openUserSettings("equicord_cloud_panel")
             });
@@ -77,9 +77,8 @@ async function syncSettings() {
     ) {
         // show a notification letting them know and tell them how to fix it
         showNotification({
-            title: "Cloud Integrations",
-            body: "We've noticed you have cloud integrations enabled in another client! Due to limitations, you will " +
-                "need to re-authenticate to continue using them. Click here to go to the settings page to do so!",
+            title: "クラウド連携",
+            body: "別のクライアントでクラウド連携が有効になっているようです。制限のため、使い続けるには再認証が必要です。ここをクリックして設定ページへ移動してください",
             color: "var(--yellow-360)",
             onClick: () => SettingsRouter.openUserSettings("equicord_cloud_panel"),
             noPersist: true
@@ -100,8 +99,8 @@ async function syncSettings() {
             // there was an error to notify the user, but besides that we only want to show one notification instead of all
             // of the possible ones it has (such as when your settings are newer).
             showNotification({
-                title: "Cloud Settings",
-                body: "Your settings have been updated! Click here to restart to fully apply changes!",
+                title: "クラウド設定",
+                body: "設定が更新されました！ここをクリックして再起動すると、変更が完全に適用されます",
                 color: "var(--green-360)",
                 onClick: relaunch
             });

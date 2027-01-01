@@ -21,8 +21,8 @@ export function openCollectionInfoModal(collection: Collection) {
         <InfoModal props={props} title="コレクション情報" rows={[
             { label: "名前", value: stripPrefix(collection.name) },
             { label: "GIF", value: String(collection.gifs.length) },
-            { label: "作成日時", value: collection.createdAt ? new Date(collection.createdAt).toLocaleString() : "Unknown" },
-            { label: "最終更新", value: collection.lastUpdated ? new Date(collection.lastUpdated).toLocaleString() : "Unknown" },
+            { label: "作成日時", value: collection.createdAt ? new Date(collection.createdAt).toLocaleString() : "不明" },
+            { label: "最終更新", value: collection.lastUpdated ? new Date(collection.lastUpdated).toLocaleString() : "不明" },
         ]} />
     ));
 }
@@ -30,7 +30,7 @@ export function openCollectionInfoModal(collection: Collection) {
 export function openGifInfoModal(gif: Gif) {
     openModal(props => (
         <InfoModal props={props} title="情報" rows={[
-            { label: "追加日時", value: gif.addedAt ? new Date(gif.addedAt).toLocaleString() : "Unknown" },
+            { label: "追加日時", value: gif.addedAt ? new Date(gif.addedAt).toLocaleString() : "不明" },
             { label: "幅", value: String(gif.width) },
             { label: "高さ", value: String(gif.height) },
         ]} />

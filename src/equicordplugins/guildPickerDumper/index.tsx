@@ -23,14 +23,14 @@ const Patch: NavContextMenuPatchCallback = (children, { guild }: { guild: Guild;
             <>
                 <Menu.MenuItem
                     id="emoji.download"
-                    label="Download Emojis"
+                    label="絵文字をダウンロード"
                     icon={CloudDownloadIcon}
                     leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
                     action={() => zipGuildAssets(guild, "emojis")}
                 ></Menu.MenuItem>
                 <Menu.MenuItem
                     id="sticker.download"
-                    label="Download Stickers"
+                    label="スタンプをダウンロード"
                     icon={CloudDownloadIcon}
                     leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
                     action={() => zipGuildAssets(guild, "stickers")}
@@ -109,8 +109,8 @@ async function zipGuildAssets(guild: Guild, type: "emojis" | "stickers") {
 
 export default definePlugin({
     name: "GuildPickerDumper",
-    description: "Context menu to dump and download a server's emojis and stickers.",
-    tags: ["Emotes", "Servers", "Utility"],
+    description: "サーバーの絵文字とスタンプを一括抽出してダウンロードするコンテキストメニューを追加します。",
+    tags: ["Emotes", "サーバー", "Utility"],
     authors: [EquicordDevs.Cortex, Devs.Samwich, EquicordDevs.Synth, Devs.thororen],
     contextMenus: {
         "guild-context": Patch,

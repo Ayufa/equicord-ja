@@ -55,7 +55,7 @@ const addEditUser: NavContextMenuPatchCallback = (children, { user }: { user?: U
     children.push(
         <Menu.MenuItem
             id="vc-edit-user"
-            label="Edit User"
+            label="ユーザーを編集"
             action={() => openUserEditModal(user)}
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
@@ -71,7 +71,7 @@ const addEditServer: NavContextMenuPatchCallback = (children, { guild }: { guild
     findGroupChildrenByChildId("privacy", children)?.push(
         <Menu.MenuItem
             id="vc-edit-server"
-            label="Edit Server Locally"
+            label="サーバーをローカルで編集"
             action={() => openEntityEditModal("guild", guild.id)}
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
@@ -87,7 +87,7 @@ const addEditChannel: NavContextMenuPatchCallback = (children, { channel }: { ch
     children.push(
         <Menu.MenuItem
             id="vc-edit-channel"
-            label={channel.isGroupDM() ? "Edit Group Locally" : "Edit Channel Locally"}
+            label={channel.isGroupDM() ? "グループをローカルで編集" : "チャンネルをローカルで編集"}
             action={() => openEntityEditModal("channel", channel.id)}
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
@@ -105,7 +105,7 @@ const addEditRole: NavContextMenuPatchCallback = (children, props: { id?: string
     children.push(
         <Menu.MenuItem
             id="vc-edit-role-locally"
-            label="Edit Role Locally"
+            label="ロールをローカルで編集"
             action={() => openEntityEditModal("role", role.id)}
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
@@ -167,7 +167,7 @@ migratePluginSettings("EditEverything", "EditUsers");
 
 export default definePlugin({
     name: "EditEverything",
-    description: "Customize how users, servers, roles, channels and group DMs appear in your Discord client.",
+    description: "ユーザー、サーバー、ロール、チャンネル、グループDMのDiscordクライアント上での見た目をカスタマイズします",
     authors: [Devs.Ven, Devs.thororen],
     tags: ["Appearance", "Customisation"],
     searchTerms: ["EditUsers", "EditServers", "EditServersLocally", "EditChannels", "EditRoles"],

@@ -40,11 +40,11 @@ const cl = classNameFactory("vc-equitweaks-");
 const fetchSafetyHub: () => Promise<void> = findByCodeLazy("SAFETY_HUB_FETCH_START");
 
 const StandingConfig: Record<number, { label: string; hoverColor: string; Icon: ComponentType<any>; }> = {
-    [StandingState.ALL_GOOD]: { label: "All good!", hoverColor: "var(--status-positive)", Icon: ShieldIcon },
-    [StandingState.LIMITED]: { label: "Limited", hoverColor: "var(--status-warning)", Icon: WarningIcon },
-    [StandingState.VERY_LIMITED]: { label: "Very limited", hoverColor: "var(--orange-345)", Icon: WarningIcon },
-    [StandingState.AT_RISK]: { label: "At risk", hoverColor: "var(--status-danger)", Icon: WarningIcon },
-    [StandingState.SUSPENDED]: { label: "Suspended", hoverColor: "var(--interactive-muted)", Icon: WarningIcon },
+    [StandingState.ALL_GOOD]: { label: "問題なし！", hoverColor: "var(--status-positive)", Icon: ShieldIcon },
+    [StandingState.LIMITED]: { label: "制限あり", hoverColor: "var(--status-warning)", Icon: WarningIcon },
+    [StandingState.VERY_LIMITED]: { label: "大幅な制限あり", hoverColor: "var(--orange-345)", Icon: WarningIcon },
+    [StandingState.AT_RISK]: { label: "停止の危険あり", hoverColor: "var(--status-danger)", Icon: WarningIcon },
+    [StandingState.SUSPENDED]: { label: "停止中", hoverColor: "var(--interactive-muted)", Icon: WarningIcon },
 };
 
 function StandingButton() {
@@ -97,7 +97,7 @@ const addAutoCorrectMenuItem: NavContextMenuPatchCallback = children => {
     group.splice(idx + 1, 0,
         <Menu.MenuCheckboxItem
             id="vc-enable-autocorrect"
-            label="Enable Autocorrect"
+            label="自動修正を有効化"
             checked={autoCorrect}
             action={() => settings.store.autoCorrect = !settings.store.autoCorrect}
         />
@@ -112,142 +112,142 @@ const listener = async (channelId, msg) => {
 const settings = definePluginSettings({
     chatGroup: {
         type: OptionType.COMPONENT,
-        component: () => <SettingsGroup id="chat" name="Chat" />,
+        component: () => <SettingsGroup id="chat" name="チャット" />,
     },
     forceRoleIcon: {
         type: OptionType.BOOLEAN,
-        description: "Forces role icons to display next to messages in compact mode",
+        description: "コンパクトモードでメッセージの横にロールアイコンを強制表示します",
         restartNeeded: true,
         default: false
     },
     restoreFileDownloadButton: {
         type: OptionType.BOOLEAN,
-        description: "Adds back the Download button at the top right corner of files",
+        description: "ファイルの右上にダウンロードボタンを復活させます",
         restartNeeded: true,
         default: false
     },
     noBulletPoints: {
         type: OptionType.BOOLEAN,
-        description: "Stops you from typing markdown bullet points (stinky)",
+        description: "Markdownの箇条書きを入力するのを止めます（臭い）",
         restartNeeded: true,
         default: false
     },
     gifPickerTyping: {
         type: OptionType.BOOLEAN,
-        description: "Shows you as typing while the GIF picker is open",
+        description: "GIF ピッカーを開いている間、入力中として表示します",
         restartNeeded: true,
         default: false,
     },
     undoGifUnfavorite: {
         type: OptionType.BOOLEAN,
-        description: "Keeps unfavorited GIFs grayed out in the GIF picker until you close it, so you can favorite them again",
+        description: "お気に入りを外したGIFを、GIFピッカーを閉じるまでグレー表示のままにして、再度お気に入り登録できるようにします",
         restartNeeded: true,
         default: false,
     },
     refreshSlashCommands: {
         type: OptionType.BOOLEAN,
-        description: "Refreshes Slash Commands to show newly added commands without restarting your client.",
+        description: "クライアントを再起動せずに、新しく追加されたコマンドを表示するようスラッシュコマンドを更新します。",
         default: false,
     },
     enableAutoCorrect: {
         type: OptionType.BOOLEAN,
-        description: "Adds a chat box context menu toggle for native autocorrection and text replacements",
+        description: "チャットボックスのコンテキストメニューに、ネイティブの自動修正とテキスト置換の切り替えを追加します",
         restartNeeded: true,
         default: false
     },
     autoCorrect: {
         type: OptionType.BOOLEAN,
-        description: "Use native autocorrection and text replacements in message editors",
+        description: "メッセージエディターでネイティブの自動修正とテキスト置換を使用します",
         hidden: true,
         default: false
     },
     serversGroup: {
         type: OptionType.COMPONENT,
-        component: () => <SettingsGroup id="servers" name="Servers" />,
+        component: () => <SettingsGroup id="servers" name="サーバー" />,
     },
     removeActivitySection: {
         type: OptionType.BOOLEAN,
-        description: "Removes the activity section above member list",
+        description: "メンバーリスト上のアクティビティセクションを削除します",
         restartNeeded: true,
         default: false,
     },
     hideVoiceIndicatorForMutedChannels: {
         type: OptionType.BOOLEAN,
-        description: "Hide voice indicator in server list when only active channels are muted",
+        description: "アクティブなチャンネルだけがミュートされているとき、サーバーリストのボイスインジケーターを隠します",
         restartNeeded: true,
         default: false,
     },
     removeChannelSuggestions: {
         type: OptionType.BOOLEAN,
-        description: "Removes the Suggested channels category from the server sidebar",
+        description: "サーバーのサイドバーから「おすすめチャンネル」カテゴリを削除します",
         restartNeeded: true,
         default: false,
     },
     noOnboarding: {
         type: OptionType.BOOLEAN,
-        description: "Skips the server onboarding by gaslighting it",
+        description: "サーバーを言いくるめてオンボーディングをスキップします",
         restartNeeded: true,
         default: false,
     },
     disableAdoptTagPrompt: {
         type: OptionType.BOOLEAN,
-        description: "Disable the prompt to adopt tags",
+        description: "タグを引き継ぐ確認プロンプトを無効化します",
         restartNeeded: true,
         default: false,
     },
     profilesGroup: {
         type: OptionType.COMPONENT,
-        component: () => <SettingsGroup id="profiles" name="Profiles" />,
+        component: () => <SettingsGroup id="profiles" name="プロフィール" />,
     },
     showAllBadges: {
         type: OptionType.BOOLEAN,
-        description: "Shows every profile badge instead of collapsing the rest behind +n",
+        description: "残りを +n に折りたたまず、すべてのプロフィールバッジを表示します",
         restartNeeded: true,
         default: false,
     },
     showYourOwnActivityButtons: {
         type: OptionType.BOOLEAN,
-        description: "Discord hides your own activity buttons for some reason",
+        description: "Discordはなぜか自分のアクティビティボタンを隠します",
         restartNeeded: true,
         default: false,
     },
     miscGroup: {
         type: OptionType.COMPONENT,
-        component: () => <SettingsGroup id="misc" name="Misc" />,
+        component: () => <SettingsGroup id="misc" name="その他" />,
     },
     accountStandingButton: {
         type: OptionType.BOOLEAN,
-        description: "Show an account standing button in the header bar",
+        description: "ヘッダーバーにアカウント状態ボタンを表示します",
         restartNeeded: true,
         default: false,
     },
     removeChannelTabs: {
         type: OptionType.BOOLEAN,
-        description: "Removes Discord's channel tabs",
+        description: "Discordのチャンネルタブを削除します",
         restartNeeded: true,
         default: false,
     },
     noMirroredCamera: {
         type: OptionType.BOOLEAN,
-        description: "Prevents the camera from being mirrored on your screen",
+        description: "自分の画面でカメラが鏡像表示されるのを防ぎます",
         restartNeeded: true,
         default: false,
     },
     noModalAnimation: {
         type: OptionType.BOOLEAN,
-        description: "Remove the 300ms long animation when opening or closing modals",
+        description: "モーダルを開閉するときの300msのアニメーションを削除します",
         restartNeeded: true,
         default: false
     },
     disableHolidayNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Always use Discord's default notification sounds",
+        description: "常にDiscordのデフォルト通知音を使用します",
         restartNeeded: true,
         default: false,
     },
     jsonGateway: {
         type: OptionType.BOOLEAN,
-        description: "Forces JSON on gateway reconnect",
+        description: "ゲートウェイ再接続時にJSONを強制します",
         restartNeeded: true,
         default: false,
     }
@@ -255,8 +255,8 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "EquiTweaks",
-    description: "A collection of small tweaks and fixes for Discord.",
-    tags: ["Appearance", "Commands", "Utility"],
+    description: "Discord向けの小さな調整と修正を集めたプラグインです。",
+    tags: ["外観", "Commands", "Utility"],
     dependencies: ["CommandsAPI", "HeaderBarAPI"],
     authors: [
         Devs.thororen,
@@ -573,17 +573,17 @@ export default definePlugin({
     commands: [
         {
             name: "refresh-commands",
-            description: "Refresh Slash Commands",
+            description: "スラッシュコマンドを更新",
             inputType: ApplicationCommandInputType.BUILT_IN,
             predicate: () => settings.store.refreshSlashCommands,
             execute: async (opts, ctx) => {
                 try {
                     ApplicationCommandIndexStore.indices = {};
-                    sendBotMessage(ctx.channel.id, { content: "Slash Commands refreshed successfully." });
+                    sendBotMessage(ctx.channel.id, { content: "スラッシュコマンドを更新しました。" });
                 }
                 catch (e) {
                     console.error("[refreshSlashCommands] Failed to refresh commands:", e);
-                    sendBotMessage(ctx.channel.id, { content: "Failed to refresh commands. Check console for details." });
+                    sendBotMessage(ctx.channel.id, { content: "コマンドの更新に失敗しました。詳細はコンソールを確認してください。" });
                 }
             }
         }

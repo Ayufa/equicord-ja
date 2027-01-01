@@ -53,7 +53,7 @@ function onKeyDown(e: KeyboardEvent) {
 export default definePlugin({
     name: "ChannelTabs",
     description: "Discordのチャンネルタブにブックマーク、コンパクトタブ、その他のオプションを追加します",
-    tags: ["Appearance", "Customisation", "Organisation", "Servers"],
+    tags: ["外観", "Customisation", "Organisation", "サーバー"],
     authors: [Devs.TheSun, Devs.TheKodeToad, EquicordDevs.keifufu, Devs.Nickyux, EquicordDevs.DiabeloDEV, EquicordDevs.justjxke, EquicordDevs.keircn],
     dependencies: ["ContextMenuAPI", "ConcatenatedModules"],
     contextMenus: {

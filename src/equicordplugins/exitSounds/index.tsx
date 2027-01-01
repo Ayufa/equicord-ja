@@ -31,7 +31,7 @@ function GuildSelector() {
         <SearchableSelect
             options={options}
             value={options.find(o => o.value === soundGuildId)?.value}
-            placeholder="Select a server..."
+            placeholder="サーバーを選択..."
             maxVisibleItems={6}
             closeOnSelect={true}
             onChange={v => settings.store.soundGuildId = v}
@@ -58,7 +58,7 @@ function SoundIdInput() {
                 <TextInput
                     value={soundId}
                     onChange={v => settings.store.soundId = v}
-                    placeholder="Enter sound ID..."
+                    placeholder="サウンドIDを入力..."
                 />
             </div>
             <Button
@@ -74,12 +74,12 @@ function SoundIdInput() {
 const settings = definePluginSettings({
     soundGuildId: {
         type: OptionType.COMPONENT,
-        description: "Select the server containing the sound.",
+        description: "サウンドのあるサーバーを選択してください。",
         component: GuildSelector
     },
     soundId: {
         type: OptionType.COMPONENT,
-        description: "Enter the ID of the sound you want to play.",
+        description: "再生したいサウンドのIDを入力してください。",
         component: SoundIdInput
     }
 });
@@ -89,7 +89,7 @@ const SoundButtonContext: NavContextMenuPatchCallback = (children, { sound }: { 
         <Menu.MenuGroup>
             <Menu.MenuItem
                 id="set-global-exit-sound"
-                label="Set as global exit sound"
+                label="グローバルな退出音に設定"
                 icon={PlayIcon}
                 leadingAccessory={{ type: "icon", icon: PlayIcon }}
                 action={() => {
@@ -103,8 +103,8 @@ const SoundButtonContext: NavContextMenuPatchCallback = (children, { sound }: { 
 
 export default definePlugin({
     name: "ExitSounds",
-    description: "Play soundboard sounds when you disconnect from voice.",
-    tags: ["Fun", "Voice"],
+    description: "ボイスチャンネルから切断したときにサウンドボードのサウンドを再生します。",
+    tags: ["Fun", "ボイス"],
     authors: [Devs.prism],
     dependencies: ["AudioPlayerAPI"],
     settings,
@@ -136,7 +136,7 @@ export default definePlugin({
                 }
             });
         } catch {
-            showToast({ text: "Oops! Something went wrong.", variant: "critical" });
+            showToast({ text: "おっと！何か問題が発生しました。", variant: "critical" });
         }
     }
 });

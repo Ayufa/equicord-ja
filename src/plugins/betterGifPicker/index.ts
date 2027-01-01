@@ -10,13 +10,13 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     openFavorites: {
-        description: "Open the favorites category by default.",
+        description: "デフォルトでお気に入りカテゴリを開きます",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     keepOpen: {
-        description: "Keep the GIF picker open after selecting a GIF.",
+        description: "GIFを選択した後もGIFピッカーを開いたままにします",
         type: OptionType.BOOLEAN,
         default: false,
         restartNeeded: true

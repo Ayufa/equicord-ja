@@ -54,7 +54,7 @@ function openApplyModal({ name, plugins }: PluginPreset, changed: string[]) {
             {...props}
             variant="primary"
             title={`Apply ${name}`}
-            confirmText="Apply and restart"
+            confirmText="適用して再起動"
             onConfirm={async () => {
                 for (const p of changed) Settings.plugins[p].enabled = plugins[p].enabled;
 
@@ -84,7 +84,7 @@ function SavePresetModal({ presets, onSave, ...props }: RenderModalProps & { pre
     return (
         <Modal
             {...props}
-            title="Save preset"
+            title="プリセットを保存"
             actions={[
                 { text: "Cancel", variant: "secondary", onClick: props.onClose },
                 {
@@ -98,7 +98,7 @@ function SavePresetModal({ presets, onSave, ...props }: RenderModalProps & { pre
                 }
             ]}
         >
-            <TextInput placeholder="Preset name" value={nameInput} onChange={setNameInput} autoFocus />
+            <TextInput placeholder="プリセット名" value={nameInput} onChange={setNameInput} autoFocus />
         </Modal>
     );
 }
@@ -121,7 +121,7 @@ function PresetRow({ preset, onDelete }: { preset: PluginPreset; onDelete?(): vo
             <Button
                 size="iconOnly"
                 variant="none"
-                aria-label={`Options for ${preset.name}`}
+                aria-label={`${preset.name} のオプション`}
                 className={cl("menu")}
                 onClick={e => ContextMenuApi.openContextMenu(e, () => (
                     <Menu.Menu navId="vc-plugin-preset-options" onClose={ContextMenuApi.closeContextMenu}>
@@ -190,7 +190,7 @@ function PluginPresetsTab() {
             updatePresets([...presets, { name: importedName, plugins }]);
         } catch (err) {
             logger.error("Failed to import preset:", err);
-            showToast({ text: "Could not import preset. Choose a preset or a settings backup.", variant: "critical" });
+            showToast({ text: "プリセットをインポートできませんでした。プリセットか設定のバックアップを選択してください。", variant: "critical" });
         }
     };
 

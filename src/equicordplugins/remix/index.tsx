@@ -24,7 +24,7 @@ const UploadContextMenuPatch: NavContextMenuPatchCallback = (children, props) =>
 
     children.push(<Menu.MenuItem
         id="vc-remix"
-        label="Remix"
+        label="リミックス"
         icon={PaintbrushIcon}
         leadingAccessory={{ type: "icon", icon: PaintbrushIcon }}
         action={() => {
@@ -48,7 +48,7 @@ const MessageContextMenuPatch: NavContextMenuPatchCallback = (children, props) =
 
     group.splice(index + 1, 0, <Menu.MenuItem
         id="vc-remix"
-        label="Remix"
+        label="リミックス"
         icon={PaintbrushIcon}
         leadingAccessory={{ type: "icon", icon: PaintbrushIcon }}
         action={() => {

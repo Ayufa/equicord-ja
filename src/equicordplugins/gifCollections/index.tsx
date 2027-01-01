@@ -51,8 +51,8 @@ const gifPickerContextMenuPatch: NavContextMenuPatchCallback = (children, props)
 
 export default definePlugin({
     name: "GifCollections",
-    description: "Allows you to create collections of gifs, emojis and stickers, and keep favoriting gifs past Discord's limit.",
-    tags: ["Chat", "Emotes"],
+    description: "GIF、絵文字、スタンプのコレクションを作れるようにし、Discordの上限を超えてGIFをお気に入り登録し続けられるようにします",
+    tags: ["チャット", "Emotes"],
     searchTerms: ["folders", "sort", "reorder"],
     authors: [Devs.creations],
     settings,
@@ -441,7 +441,7 @@ export default definePlugin({
             <Menu.Menu
                 navId="gif-picker-category"
                 onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-                aria-label="GIF Picker Category Options"
+                aria-label="GIFピッカーのカテゴリオプション"
             >
                 {children}
             </Menu.Menu>

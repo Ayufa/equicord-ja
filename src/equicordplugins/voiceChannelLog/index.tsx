@@ -46,7 +46,7 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
     children.push(
         <Menu.MenuItem
             id="vc-view-voice-channel-logs"
-            label="View Voice Channel Logs"
+            label="ボイスチャンネルのログを表示"
             icon={LogsIcon}
             leadingAccessory={{ type: "icon", icon: LogsIcon }}
             action={() => openVoiceChannelLog(channel)}
@@ -56,8 +56,8 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
 
 export default definePlugin({
     name: "VoiceChannelLog",
-    description: "Logs voice channel activity including joins, leaves, soundboard, mute, camera, screenshare, and more.",
-    tags: ["Servers", "Utility", "Voice"],
+    description: "入室、退出、サウンドボード、ミュート、カメラ、画面共有など、ボイスチャンネルのアクティビティを記録します。",
+    tags: ["サーバー", "Utility", "ボイス"],
     authors: [Devs.Sqaaakoi, Devs.thororen, Devs.nyx, Devs.Moxxie, EquicordDevs.Fres, Devs.amy],
     dependencies: ["AudioPlayerAPI", "HeaderBarAPI"],
     settings,
@@ -66,7 +66,7 @@ export default definePlugin({
     },
 
     toolboxActions: {
-        "Voice Channel Logs"() {
+        "ボイスチャンネルのログ"() {
             const channelId = SelectedChannelStore.getVoiceChannelId();
             if (!channelId) return;
             const channel = ChannelStore.getChannel(channelId);
@@ -224,7 +224,7 @@ export default definePlugin({
             if (app) {
                 logWithName(app.name);
             } else {
-                fetchApplication(appId).then(fetched => logWithName(fetched?.name ?? "Unknown activity")).catch(() => logWithName("Unknown activity"));
+                fetchApplication(appId).then(fetched => logWithName(fetched?.name ?? "不明なアクティビティ")).catch(() => logWithName("不明なアクティビティ"));
             }
         },
 

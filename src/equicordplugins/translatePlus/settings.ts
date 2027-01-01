@@ -16,7 +16,7 @@ export const settings = definePluginSettings({
     },
     autoChannels: {
         type: OptionType.STRING,
-        description: "Channel, forum or category IDs to automatically translate, separated by commas. You can also right click a channel to toggle it.",
+        description: "自動翻訳するチャンネル、フォーラム、カテゴリのID（カンマ区切り）。チャンネルを右クリックして切り替えることもできます",
         default: ""
     },
     toki: {

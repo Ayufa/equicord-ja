@@ -85,7 +85,7 @@ function ColorContextMenu({ colorKeys }: { colorKeys: string[]; }) {
         <Menu.Menu
             navId="vc-ic-colors-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Icon Viewer Colors"
+            aria-label="アイコンビューアーの色"
         >
             <Menu.MenuControlItem
                 id="vc-ic-colors-search"
@@ -159,18 +159,18 @@ function OtherContextMenu({ iconName, Icon, color }: { iconName: string; Icon: I
         <Menu.Menu
             navId="vc-ic-other-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Icon Options"
+            aria-label="アイコンのオプション"
         >
             <Menu.MenuItem
                 id="log-console"
-                label="Log to Console"
+                label="コンソールにログ出力"
                 icon={BugIcon}
                 leadingAccessory={{ type: "icon", icon: BugIcon }}
                 action={() => logger.info(Icon)}
             />
             <Menu.MenuItem
                 id="save"
-                label="Save As..."
+                label="名前を付けて保存..."
                 icon={CloudDownloadIcon}
                 leadingAccessory={{ type: "icon", icon: CloudDownloadIcon }}
             >
@@ -244,7 +244,7 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
             title={iconName}
             actions={[
                 {
-                    text: "Actions",
+                    text: "アクション",
                     variant: "primary",
                     onClick: openOtherMenu
                 }
@@ -276,10 +276,10 @@ function IconModal({ iconName, Icon, onClose, transitionState }: { iconName: str
             </Flex>
             <div className="vc-ic-use-as">
                 <Text size="md" weight="semibold">Usage</Text>
-                <Text size="sm" color="text-muted">Click to copy</Text>
+                <Text size="sm" color="text-muted">クリックでコピー</Text>
             </div>
             {/* for some reason i cant make this shit codeblock full width, FF 15 */}
-            <Clickable className="vc-ic-codeblock-wrapper" onClick={() => copyWithToast(findCode, "Copied!")}>
+            <Clickable className="vc-ic-codeblock-wrapper" onClick={() => copyWithToast(findCode, "コピーしました！")}>
                 <CodeBlock content={findCode} lang="ts" />
             </Clickable>
         </Modal>
@@ -296,15 +296,15 @@ export function SettingsAbout() {
             <Heading tag="h3" className={Margins.bottom8}>Features</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
-                    <li>Preview icons</li>
-                    <li>Copy icon names and CSS variables</li>
-                    <li>Download icons in different formats (SVG, PNG, GIF, etc.)</li>
-                    <li>Copy pre-made icon finds for your plugins</li>
-                    <li>Find icons by function context</li>
-                    <li>Search for colors by right-clicking the color name</li>
+                    <li>アイコンをプレビュー</li>
+                    <li>アイコン名とCSS変数をコピー</li>
+                    <li>アイコンを各種形式（SVG、PNG、GIFなど）でダウンロード</li>
+                    <li>プラグイン用に用意されたアイコンのfindをコピー</li>
+                    <li>関数のコンテキストからアイコンを探す</li>
+                    <li>色名を右クリックして色を検索</li>
                 </ul>
             </Paragraph>
-            <Heading tag="h3" className={Margins.bottom8}>Special thanks</Heading>
+            <Heading tag="h3" className={Margins.bottom8}>スペシャルサンクス</Heading>
             <Paragraph>
                 <ul className="vc-ic-unordered-list">
                     <li>krystalskullofficial._.</li>

@@ -47,12 +47,12 @@ export const settings = definePluginSettings({
     },
     autoLoad: {
         type: OptionType.BOOLEAN,
-        description: "Slowly load missing pronouns for people in the chat you have open. Sends extra requests to Discord.",
+        description: "開いているチャット内の人の不足しているプロノウンをゆっくり読み込みます。Discordへ追加のリクエストを送信します",
         default: false
     },
     autoLoadDelay: {
         type: OptionType.SLIDER,
-        description: "Seconds to wait between each loaded profile",
+        description: "プロフィールを読み込むごとの待機時間（秒）",
         markers: [2, 5, 10, 20, 30, 60],
         default: 5
     }

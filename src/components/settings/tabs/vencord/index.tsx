@@ -128,8 +128,8 @@ export function getSwitches() {
         },
         IS_DISCORD_DESKTOP && IS_WINDOWS && {
             key: "minimizeOnClose",
-            title: "Minimize When Closing to Tray",
-            description: "Minimizes Discord instead of hiding it when you close it to the tray, which can lower background CPU usage. Discord will still show up in Alt+Tab.",
+            title: "トレイへ閉じるときに最小化",
+            description: "トレイへ閉じるときにDiscordを非表示にせず最小化します。バックグラウンドのCPU使用率を下げられます。DiscordはAlt+Tabには引き続き表示されます。",
             restartRequired: true
         },
         !IS_WEB && {
@@ -339,7 +339,7 @@ function EquicordSettings() {
     );
 }
 
-export default wrapTab(EquicordSettings, "Equicord Settings");
+export default wrapTab(EquicordSettings, "Equicord 設定");
 
 export function isEquicordDonor(userId: string): boolean {
     const donorBadges = BadgeAPI.getEquicordDonorBadges(userId);

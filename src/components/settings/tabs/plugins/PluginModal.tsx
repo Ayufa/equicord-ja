@@ -300,7 +300,7 @@ function resetSettings(plugin: Plugin, onRestartNeeded?: (pluginName: string) =>
     let restartNeeded = false;
 
     for (const key in defaultSettings) {
-        if (key === "enabled") continue;
+        if (key === "有効化") continue;
 
         const setting = defaultSettings[key];
         setting.type = setting.type ?? OptionType.STRING;

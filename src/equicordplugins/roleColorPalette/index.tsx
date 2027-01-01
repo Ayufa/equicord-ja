@@ -53,7 +53,7 @@ function PaletteSetting({ setValue, option }: PluginSettingComponentProps) {
                         <Button
                             variant="secondary"
                             size="iconOnly"
-                            aria-label="Remove Color"
+                            aria-label="色を削除"
                             onClick={() => update(colors.toSpliced(i, 1))}
                         >
                             <DeleteIcon width={18} height={18} />
@@ -61,7 +61,7 @@ function PaletteSetting({ setValue, option }: PluginSettingComponentProps) {
                     </div>
                 ))}
             </div>
-            <Button variant="secondary" size="small" onClick={() => update([...colors, "#ffffff"])}>Add Color</Button>
+            <Button variant="secondary" size="small" onClick={() => update([...colors, "#ffffff"])}>色を追加</Button>
         </section>
     );
 }
@@ -69,7 +69,7 @@ function PaletteSetting({ setValue, option }: PluginSettingComponentProps) {
 const settings = definePluginSettings({
     usePalette: {
         type: OptionType.BOOLEAN,
-        description: "Replace role colors with the closest color in your palette. Turn off to limit their saturation and brightness instead.",
+        description: "ロールの色を、パレットの中で最も近い色に置き換えます。オフにすると代わりに彩度と明るさを制限します",
         default: true,
         restartNeeded: true
     },
@@ -84,7 +84,7 @@ const settings = definePluginSettings({
     },
     minSaturation: {
         type: OptionType.SLIDER,
-        description: "Lowest saturation allowed. Gray roles stay gray.",
+        description: "許容する彩度の下限。グレーのロールはグレーのままになります",
         markers: makeRange(0, 100, 10),
         default: 0,
         stickToMarkers: false,
@@ -92,7 +92,7 @@ const settings = definePluginSettings({
     },
     maxSaturation: {
         type: OptionType.SLIDER,
-        description: "Highest saturation allowed.",
+        description: "許容する彩度の上限",
         markers: makeRange(0, 100, 10),
         default: 60,
         stickToMarkers: false,
@@ -100,7 +100,7 @@ const settings = definePluginSettings({
     },
     minBrightness: {
         type: OptionType.SLIDER,
-        description: "Lowest brightness allowed.",
+        description: "許容する明るさの下限",
         markers: makeRange(0, 100, 10),
         default: 80,
         stickToMarkers: false,
@@ -108,7 +108,7 @@ const settings = definePluginSettings({
     },
     maxBrightness: {
         type: OptionType.SLIDER,
-        description: "Highest brightness allowed.",
+        description: "許容する明るさの上限",
         markers: makeRange(0, 100, 10),
         default: 100,
         stickToMarkers: false,
@@ -176,7 +176,7 @@ function recolor(color: string) {
 
 export default definePlugin({
     name: "RoleColorPalette",
-    description: "Restrict role colors to your own palette or a readable range.",
+    description: "ロールの色を自分のパレットか、読みやすい範囲に制限します",
     tags: ["Roles", "Appearance", "Accessibility"],
     searchTerms: ["catppuccin", "contrast", "readable", "hsv"],
     authors: [Devs.thororen],

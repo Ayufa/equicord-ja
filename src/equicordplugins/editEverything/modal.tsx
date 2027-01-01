@@ -20,10 +20,10 @@ import { getChanges, getOriginalName, logEdit } from "./log";
 const cl = classNameFactory("vc-editEverything-");
 
 const tabs = [
-    { id: "name", label: "Display Name" },
-    { id: "avatar", label: "Avatar" },
-    { id: "banner", label: "Banner" },
-    { id: "profile", label: "Profile" },
+    { id: "name", label: "表示名" },
+    { id: "avatar", label: "アバター" },
+    { id: "banner", label: "バナー" },
+    { id: "profile", label: "プロフィール" },
 ] as const;
 
 type Tab = typeof tabs[number]["id"];
@@ -142,7 +142,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
         : url.trim() || placeholder;
     const buttons = (
         <Flex gap="8px">
-            <FileButton label="Choose Image" accept={imageTypes} disabled={disabled} onSelect={onFile} />
+            <FileButton label="画像を選択" accept={imageTypes} disabled={disabled} onSelect={onFile} />
             <Button variant="secondary" disabled={disabled || (!image && !url)} onClick={onReset}>
                 Reset Image
             </Button>
@@ -151,7 +151,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
 
     return (
         <section className={cl("section")}>
-            <Heading>{kind === "icon" ? "Icon" : kind === "avatar" ? "Avatar Image" : "Banner Image"}</Heading>
+            <Heading>{kind === "icon" ? "アイコン" : kind === "avatar" ? "アバター画像" : "バナー画像"}</Heading>
             {kind !== "banner" ? (
                 <div className={cl("avatarRow")}>
                     {src && <img key={src} src={src} className={cl("preview", "avatar")} alt={`${kind} preview`} />}
@@ -168,7 +168,7 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
                 </>
             )}
             <TextInput
-                aria-label={`${kind} image URL`}
+                aria-label={`${kind}の画像URL`}
                 placeholder={`Optional ${kind} URL`}
                 value={url}
                 disabled={disabled || Boolean(image)}
@@ -266,7 +266,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             saveUserOverride(user.id, next);
             logEdit("user", user.id, before);
             modalProps.onClose();
-            showToast({ text: "User edits saved.", variant: "success" });
+            showToast({ text: "ユーザーの編集を保存しました", variant: "success" });
             return true;
         } catch (error) {
             logger.error("Could not save user edits", error);
@@ -283,22 +283,22 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Display Name</Heading>
+                            <Heading>表示名</Heading>
                             <TextInput
-                                aria-label="Display name"
+                                aria-label="表示名"
                                 placeholder={user.globalName || user.username}
                                 value={override.username}
                                 onChange={value => setField("username", value)}
                             />
                         </section>
                         <ColorField
-                            label="Username Colour"
+                            label="ユーザー名の色"
                             value={override.usernameColor}
                             disabled={busy}
                             onChange={value => setField("usernameColor", value)}
                         />
                         <FormSwitch
-                            title="Override server role colours"
+                            title="サーバーのロールカラーを上書き"
                             description="Use the custom username colour even when the user has a coloured role."
                             disabled={!override.usernameColor}
                             value={hasFlag(override.flags, OverrideFlags.OverrideRoleColor)}
@@ -322,7 +322,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     <>
                         {useDefault ? (
                             <section className={cl("section")}>
-                                <Heading>Avatar Image</Heading>
+                                <Heading>アバター画像</Heading>
                                 <div className={cl("avatarRow")}>
                                     <img
                                         className={cl("preview", "avatar")}
@@ -354,7 +354,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         )}
                         {tab === "avatar" ? (
                             <FormSwitch
-                                title="Use Discord’s default avatar"
+                                title="Discordのデフォルトアバターを使う"
                                 description="Show the default Discord avatar for this user in every server and DM."
                                 disabled={busy}
                                 value={useDefault}
@@ -366,7 +366,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             />
                         ) : (
                             <ColorField
-                                label="Banner Colour"
+                                label="バナーの色"
                                 value={override.bannerColor}
                                 disabled={busy}
                                 onChange={value => setField("bannerColor", value)}
@@ -382,7 +382,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             <Heading>Pronouns</Heading>
                             <TextInput
                                 aria-label="Pronouns"
-                                placeholder="Enter pronouns"
+                                placeholder="プロノウンを入力"
                                 value={override.pronouns}
                                 onChange={value => setField("pronouns", value)}
                             />
@@ -397,17 +397,17 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             />
                         </section>
                         <section className={cl("section")}>
-                            <Heading>Server Tag</Heading>
+                            <Heading>サーバータグ</Heading>
                             <TextInput
-                                aria-label="Server tag"
+                                aria-label="サーバータグ"
                                 placeholder={user.primaryGuild?.tag ?? "Enter a tag"}
                                 maxLength={4}
                                 value={override.serverTag}
                                 onChange={value => setField("serverTag", value)}
                             />
                             <TextInput
-                                aria-label="Server tag badge URL"
-                                placeholder="Optional badge URL"
+                                aria-label="サーバータグのバッジURL"
+                                placeholder="バッジURL（任意）"
                                 value={override.serverTagBadgeUrl}
                                 onChange={value => setField("serverTagBadgeUrl", value)}
                             />
@@ -429,13 +429,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         </ErrorBoundary>
                         <Divider />
                         <section className={cl("section")}>
-                            <Heading>Message Tag</Heading>
+                            <Heading>メッセージタグ</Heading>
                             <Select
                                 options={tagOptions}
                                 serialize={String}
                                 select={tag => setField("tag", tag)}
                                 isSelected={tag => tag === override.tag}
-                                placeholder="Message tag"
+                                placeholder="メッセージタグ"
                                 closeOnSelect
                             />
                         </section>
@@ -453,7 +453,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
     return (
         <Modal
             {...modalProps}
-            title={`Edit User ${user.username}`}
+            title={`${user.username} を編集`}
             size="lg"
             notice={notice}
             input={
@@ -497,13 +497,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         <Divider />
                         <div className={cl("switches")}>
                             <FormSwitch
-                                title={`Hide server ${guildOption[2]}`}
+                                title={`サーバーの${guildOption[2]}を非表示`}
                                 disabled={disableGuildOptions}
                                 value={hasFlag(override.flags, guildOption[0])}
                                 onChange={value => toggleFlag(guildOption[0], value)}
                             />
                             <FormSwitch
-                                title={`Prefer server ${guildOption[2]} over the override`}
+                                title={`上書きよりサーバーの${guildOption[2]}を優先`}
                                 disabled={disableGuildOptions || hasFlag(override.flags, guildOption[0])}
                                 value={hasFlag(override.flags, guildOption[1])}
                                 onChange={value => toggleFlag(guildOption[1], value)}
@@ -589,7 +589,7 @@ function EntityEditModal({ kind, id, modalProps }: { kind: EntityKind; id: strin
             saveEntityOverride(kind, id, { ...override, name: override.name.trim(), topic: override.topic.trim(), note: override.note.trim(), iconUrl, bannerUrl });
             logEdit(kind, id, before);
             modalProps.onClose();
-            showToast({ text: `${label} edits saved.`, variant: "success" });
+            showToast({ text: `${label}の編集を保存しました`, variant: "success" });
         } catch (error) {
             logger.error("Could not save edits", error);
             setError(errorMessage(error));
@@ -636,9 +636,9 @@ function EntityEditModal({ kind, id, modalProps }: { kind: EntityKind; id: strin
                     />
                 </section>
                 <section className={cl("section")}>
-                    <Heading>Private Note</Heading>
+                    <Heading>プライベートメモ</Heading>
                     <TextArea
-                        aria-label="Private note"
+                        aria-label="プライベートメモ"
                         placeholder="Enter a note"
                         value={override.note}
                         onChange={note => setOverride(override => ({ ...override, note }))}
@@ -646,9 +646,9 @@ function EntityEditModal({ kind, id, modalProps }: { kind: EntityKind; id: strin
                 </section>
                 {hasTopic && (
                     <section className={cl("section")}>
-                        <Heading>Channel Topic</Heading>
+                        <Heading>チャンネルトピック</Heading>
                         <TextArea
-                            aria-label="Channel topic"
+                            aria-label="チャンネルトピック"
                             placeholder={channel?.topic || "Enter a topic"}
                             value={override.topic}
                             onChange={topic => setOverride(override => ({ ...override, topic }))}
@@ -658,14 +658,14 @@ function EntityEditModal({ kind, id, modalProps }: { kind: EntityKind; id: strin
                 {role && (
                     <>
                         <ColorField
-                            label="Role Colour"
+                            label="ロールの色"
                             value={override.color}
                             disabled={busy}
                             onChange={color => setOverride(override => ({ ...override, color }))}
                         />
                         {(override.color || role.color !== 0) && (
                             <ColorField
-                                label="Second Colour"
+                                label="2番目の色"
                                 value={override.secondaryColor}
                                 disabled={busy}
                                 onChange={secondaryColor => setOverride(override => ({ ...override, secondaryColor }))}
@@ -756,15 +756,15 @@ export function ImageBackup() {
 
     return (
         <div className={cl("backup")}>
-            <Paragraph>Back up local avatars, banners and icons. Import replaces matching images by ID.</Paragraph>
+            <Paragraph>ローカルのアバター、バナー、アイコンをバックアップします。インポートすると、IDが一致する画像が置き換えられます。</Paragraph>
             <Flex>
                 <FileButton
-                    label="Import Images"
+                    label="画像をインポート"
                     accept=".json,application/json"
                     disabled={busy}
                     onSelect={file => run(async () => {
                         const count = await importImages(file);
-                        showToast({ text: `Imported images for ${count} ${count === 1 ? "item" : "items"}.`, variant: "success" });
+                        showToast({ text: `${count}件のアイテムの画像をインポートしました`, variant: "success" });
                     })}
                 />
                 <Button

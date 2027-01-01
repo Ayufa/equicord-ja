@@ -16,12 +16,12 @@ const watchStream: (stream: ApplicationStream, options: { forceMultiple: boolean
 const settings = definePluginSettings({
     whitelist: {
         type: OptionType.STRING,
-        description: "Comma separated list of user IDs to watch. Leave empty to watch everyone.",
+        description: "視聴するユーザーIDのカンマ区切りリスト。空欄にすると全員を視聴します",
         default: ""
     },
     blacklist: {
         type: OptionType.STRING,
-        description: "Comma separated list of user IDs to never watch.",
+        description: "絶対に視聴しないユーザーIDのカンマ区切りリスト",
         default: ""
     }
 });
@@ -30,7 +30,7 @@ let knownStreamers = new Set<string>();
 
 export default definePlugin({
     name: "AutoWatchStreams",
-    description: "Automatically watches streams in your voice channel when you join or when someone starts streaming.",
+    description: "ボイスチャンネルに参加したときや誰かが配信を始めたときに、そのチャンネルの配信を自動で視聴します",
     tags: ["Media", "Voice"],
     authors: [Devs.thororen],
     settings,

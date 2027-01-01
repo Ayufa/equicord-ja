@@ -261,7 +261,7 @@ export function SoundOverrideComponent({ type, override, onChange }: {
                             <input
                                 className={cl("file-input")}
                                 ref={fileInputRef}
-                                type="file"
+                                type="ファイル"
                                 accept=".mp3,.wav,.ogg,.m4a,.flac,.aac,.webm,.wma,.mp4"
                                 onChange={uploadFile}
                             />

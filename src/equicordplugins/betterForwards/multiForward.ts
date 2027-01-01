@@ -80,6 +80,6 @@ export async function forwardAll(forwarder: Forwarder, message: Message, channel
         else failed++;
     }
 
-    if (failed) showToast({ text: `Failed to forward ${failed} of ${queue.length} messages.`, variant: "critical" });
+    if (failed) showToast({ text: `${queue.length}件中${failed}件のメッセージを転送できませんでした`, variant: "critical" });
     else showToast({ text: `Forwarded ${queue.length} messages!`, variant: "success" });
 }

@@ -49,7 +49,7 @@ const TEXT_EXTENSIONS = new Set([
     "yml"
 ]);
 
-export type ZipPreviewKind = "image" | "text" | "unsupported";
+export type ZipPreviewKind = "画像" | "text" | "unsupported";
 
 export interface ZipEntry {
     path: string;
@@ -116,7 +116,7 @@ export function clearZipPreviewCache() {
 }
 
 export function makeDownload(entry: ZipEntry) {
-    const type = entry.kind === "image" ? getImageMimeType(entry.extension) : "text/plain;charset=utf-8";
+    const type = entry.kind === "画像" ? getImageMimeType(entry.extension) : "text/plain;charset=utf-8";
     saveFile(new File([entry.data as BlobPart], entry.name, { type }));
 }
 
@@ -232,7 +232,7 @@ function parseZipBuffer(buffer: ArrayBuffer): ZipPreviewResult {
 
 function getPreviewKind(extension: string, size: number): ZipPreviewKind {
     if (size > MAX_PREVIEW_BYTES) return "unsupported";
-    if (IMAGE_EXTENSIONS.has(extension)) return "image";
+    if (IMAGE_EXTENSIONS.has(extension)) return "画像";
     if (TEXT_EXTENSIONS.has(extension)) return "text";
     return "unsupported";
 }

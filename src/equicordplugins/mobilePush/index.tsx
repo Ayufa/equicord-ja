@@ -15,13 +15,13 @@ import type { SVGProps } from "react";
 const settings = definePluginSettings({
     active: {
         type: OptionType.BOOLEAN,
-        description: "Send notifications to your phone while Discord is open on this computer. The title bar button toggles this too.",
+        description: "このコンピューターでDiscordを開いている間、スマートフォンに通知を送ります。タイトルバーのボタンでも切り替えられます",
         default: true,
         onChange: updateAfk
     },
     whileFocused: {
         type: OptionType.BOOLEAN,
-        description: "Also send them while you are looking at Discord.",
+        description: "Discordを見ている間も送信します",
         default: false,
         onChange: updateAfk
     }
@@ -66,7 +66,7 @@ function MobilePushButton() {
 
 export default definePlugin({
     name: "MobilePush",
-    description: "Sends notifications to your phone as soon as you switch away from Discord, even while you are using your computer.",
+    description: "コンピューターを使っている間でも、Discordから離れたらすぐにスマートフォンへ通知を送ります",
     authors: [Devs.thororen],
     tags: ["Notifications", "Utility"],
     searchTerms: ["afk", "phone", "mobile notifications"],

@@ -136,7 +136,7 @@ export function PresetList({
                                         <Menu.Menu navId="preset-options" onClose={ContextMenuApi.closeContextMenu}>
                                             <Menu.MenuItem
                                                 id="rename"
-                                                label="Rename"
+                                                label="名前を変更"
                                                 icon={PencilIcon}
                                                 leadingAccessory={{ type: "icon", icon: PencilIcon }}
                                                 action={() => {
@@ -146,7 +146,7 @@ export function PresetList({
                                             />
                                             <Menu.MenuItem
                                                 id="update"
-                                                label="Update"
+                                                label="更新"
                                                 icon={RestartIcon}
                                                 leadingAccessory={{ type: "icon", icon: RestartIcon }}
                                                 action={async () => {
@@ -158,7 +158,7 @@ export function PresetList({
                                             {actualIndex > 0 && (
                                                 <Menu.MenuItem
                                                     id="move-up"
-                                                    label="Move Up"
+                                                    label="上へ移動"
                                                     icon={ChevronSmallUpIcon}
                                                     leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
                                                     action={() => {
@@ -170,7 +170,7 @@ export function PresetList({
                                             {actualIndex < allPresets.length - 1 && (
                                                 <Menu.MenuItem
                                                     id="move-down"
-                                                    label="Move Down"
+                                                    label="下へ移動"
                                                     icon={ChevronSmallDownIcon}
                                                     leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
                                                     action={() => {
@@ -182,7 +182,7 @@ export function PresetList({
                                             {currentPage > 1 && (
                                                 <Menu.MenuItem
                                                     id="move-to-page-1"
-                                                    label="Move to Page 1"
+                                                    label="1ページ目へ移動"
                                                     icon={ChevronSmallLeftIcon}
                                                     leadingAccessory={{ type: "icon", icon: ChevronSmallLeftIcon }}
                                                     action={() => {
@@ -195,7 +195,7 @@ export function PresetList({
                                             {showMoveOptions && <Menu.MenuSeparator />}
                                             <Menu.MenuItem
                                                 id="delete"
-                                                label="Delete"
+                                                label="削除"
                                                 icon={TrashIcon}
                                                 leadingAccessory={{ type: "icon", icon: TrashIcon }}
                                                 color="danger"

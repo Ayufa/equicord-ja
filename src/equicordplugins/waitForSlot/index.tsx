@@ -22,12 +22,12 @@ const NOTIFICATION_AUDIO_URL = "https://raw.githubusercontent.com/Equicord/Equib
 const settings = definePluginSettings({
     autoJoin: {
         type: OptionType.BOOLEAN,
-        description: "Join the channel immediately instead of showing a notice.",
+        description: "通知を表示せず、すぐにチャンネルに参加します。",
         default: false,
     },
     notificationSound: {
         type: OptionType.BOOLEAN,
-        description: "Play a sound when a slot becomes available.",
+        description: "空き枠が出たときに音を鳴らします。",
         default: true,
     },
 });
@@ -42,7 +42,7 @@ const ChannelContext: NavContextMenuPatchCallback = (children, { channel }) => {
     children.splice(-1, 0,
         <Menu.MenuItem
             id="vc-wait-for-slot"
-            label={isWaiting ? "Leave Queue" : "Join Queue"}
+            label={isWaiting ? "キューを離れる" : "キューに参加"}
             icon={ClockIcon}
             leadingAccessory={{ type: "icon", icon: ClockIcon }}
             action={() => { waitingChannelId = isWaiting ? null : channel.id; }}
@@ -56,7 +56,7 @@ function promptVoiceChannel(channel: Channel | null | undefined): boolean {
     if (Object.keys(VoiceStateStore.getVoiceStatesForChannel(channel.id)).length < channel.userLimit) return false;
     if (waitingChannelId === channel.id) return true;
 
-    showNotice(`Voice channel ${channel.name} is full. Wait for a slot?`, "Wait", () => {
+    showNotice(`Voice channel ${channel.name} is full. Wait for a slot?`, "待つ", () => {
         popNotice();
         waitingChannelId = channel.id;
     });
@@ -66,8 +66,8 @@ function promptVoiceChannel(channel: Channel | null | undefined): boolean {
 
 export default definePlugin({
     name: "WaitForSlot",
-    description: "Automatically join a full voice channel when a slot opens.",
-    tags: ["Servers", "Utility", "Voice"],
+    description: "満員のボイスチャンネルに空きが出たら自動で参加します。",
+    tags: ["サーバー", "Utility", "ボイス"],
     authors: [EquicordDevs.omaw, Devs.prism],
     settings,
     patches: [
@@ -102,7 +102,7 @@ export default definePlugin({
                 if (settings.store.autoJoin) {
                     ChannelActions.selectVoiceChannel(channelId);
                 } else {
-                    showNotice(`Hey, someone just left #${channel.name} and there's a spot for you now!`, "Join", () => {
+                    showNotice(`Hey, someone just left #${channel.name} and there's a spot for you now!`, "参加", () => {
                         popNotice();
                         ChannelActions.selectVoiceChannel(channelId);
                     });

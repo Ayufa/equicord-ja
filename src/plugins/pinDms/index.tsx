@@ -61,11 +61,11 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
             navId="vc-pindms-header-menu"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
             color="danger"
-            aria-label="Pin DMs Category Menu"
+            aria-label="DMピン留めカテゴリー メニュー"
         >
             <Menu.MenuItem
                 id="vc-pindms-edit-category"
-                label="Edit Category"
+                label="カテゴリーを編集"
                 icon={PencilIcon}
                 leadingAccessory={{ type: "icon", icon: PencilIcon }}
                 action={() => openCategoryModal(category.id, null)}
@@ -77,7 +77,7 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
                         {
                             canMoveCategoryInDirection(category.id, -1) && <Menu.MenuItem
                                 id="vc-pindms-move-category-up"
-                                label="Move Up"
+                                label="上へ移動"
                                 icon={ChevronSmallUpIcon}
                                 leadingAccessory={{ type: "icon", icon: ChevronSmallUpIcon }}
                                 action={() => moveCategory(category.id, -1)}
@@ -86,7 +86,7 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
                         {
                             canMoveCategoryInDirection(category.id, 1) && <Menu.MenuItem
                                 id="vc-pindms-move-category-down"
-                                label="Move Down"
+                                label="下へ移動"
                                 icon={ChevronSmallDownIcon}
                                 leadingAccessory={{ type: "icon", icon: ChevronSmallDownIcon }}
                                 action={() => moveCategory(category.id, 1)}
@@ -101,7 +101,7 @@ function openCategoryMenu(e: React.MouseEvent, category: Category) {
             <Menu.MenuItem
                 id="vc-pindms-delete-category"
                 color="danger"
-                label="Delete Category"
+                label="カテゴリーを削除"
                 icon={TrashIcon}
                 leadingAccessory={{ type: "icon", icon: TrashIcon }}
                 action={() => removeCategory(category.id)}
@@ -121,29 +121,29 @@ export const enum PinOrder {
 export const settings = definePluginSettings({
     pinOrder: {
         type: OptionType.SELECT,
-        description: "Which order should pinned DMs be displayed in?",
+        description: "ピン留めした DM をどの順序で表示しますか？",
         options: [
-            { label: "Most recent message", value: PinOrder.LastMessage, default: true },
-            { label: "Custom (right click channels to reorder)", value: PinOrder.Custom }
+            { label: "最新のメッセージ", value: PinOrder.LastMessage, default: true },
+            { label: "カスタム（チャンネルを右クリックして並べ替え）", value: PinOrder.Custom }
         ],
         onChange: () => FluxDispatcher.dispatch({ type: "FRIENDS_LIST_TEAR_DOWN" })
     },
     canCollapseDmSection: {
         type: OptionType.BOOLEAN,
-        displayName: "Can Collapse DM Section",
-        description: "Allow uncategorised DMs section to be collapsable",
+        displayName: "DMセクションを折りたたみ可能にする",
+        description: "カテゴリなし DM セクションを折りたたみ可能にします",
         default: false
     },
     dmSectionCollapsed: {
         type: OptionType.BOOLEAN,
-        displayName: "DM Section Collapsed",
-        description: "Collapse DM section",
+        displayName: "DMセクションを折りたたむ",
+        description: "DM セクションを折りたたみます",
         default: false,
         hidden: true
     },
     friendsSidebarGroupDms: {
         type: OptionType.BOOLEAN,
-        description: "Show pinned group DMs in the friends sidebar.",
+        description: "フレンドサイドバーにピン留めしたグループ DM を表示します。",
         default: true,
         onChange: () => FluxDispatcher.dispatch({ type: "FRIENDS_LIST_TEAR_DOWN" })
     },
@@ -157,7 +157,7 @@ export const settings = definePluginSettings({
 
 export default definePlugin({
     name: "PinDMs",
-    description: "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
+    description: "DMリストの上部にプライベートチャンネルをピン留めできるようにします。ピン留め／解除や並び替えは、DMを右クリックしてください",
     tags: ["Friends", "Organisation"],
     authors: [Devs.Ven, Devs.Aria],
     isModified: true,

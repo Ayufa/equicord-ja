@@ -24,7 +24,7 @@ const cl = classNameFactory("vc-repeat-");
 const settings = definePluginSettings({
     pingMentions: {
         type: OptionType.BOOLEAN,
-        description: "Ping users and roles mentioned in the repeated message.",
+        description: "繰り返し送信するメッセージでメンションされたユーザーとロールにpingします",
         default: false
     }
 });
@@ -142,7 +142,7 @@ export default definePlugin({
     name: "RepeatMessages",
     description: "メッセージを手早く繰り返し送信できるようにします。Shift を押しながら「Repeat」オプションをクリックすると、そのメッセージへの返信として送信されます。",
     dependencies: ["MessagePopoverAPI"],
-    tags: ["Chat"],
+    tags: ["チャット"],
     authors: [EquicordDevs.Tolgchu, Devs.thororen],
     settings,
     contextMenus: {

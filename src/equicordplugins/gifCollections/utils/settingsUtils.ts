@@ -46,7 +46,7 @@ export async function uploadGifCollections(showToast = true): Promise<void> {
     if (IS_DISCORD_DESKTOP) {
         const [file] = await DiscordNative.fileManager.openFiles({
             filters: [
-                { name: "Gif Collections", extensions: ["json"] },
+                { name: "GIFコレクション", extensions: ["json"] },
                 { name: "all", extensions: ["*"] },
             ],
         });

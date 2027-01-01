@@ -101,7 +101,7 @@ const contextMenuPatch: NavContextMenuPatchCallback = (children, props: { guild?
 
         group.push(
             <Menu.MenuItem
-                label="Apply NewGuildSettings"
+                label="NewGuildSettingsを適用"
                 id="vc-newguildsettings-apply"
                 icon={CogWheel}
                 leadingAccessory={{ type: "icon", icon: CogWheel }}
@@ -115,7 +115,7 @@ const contextMenuPatch: NavContextMenuPatchCallback = (children, props: { guild?
 
         children.push(
             <Menu.MenuItem
-                label="Apply NewGuildSettings to Folder"
+                label="フォルダにNewGuildSettingsを適用"
                 id="vc-newguildsettings-apply-folder"
                 icon={CogWheel}
                 leadingAccessory={{ type: "icon", icon: CogWheel }}
@@ -176,8 +176,8 @@ function applyDefaultSettings(guildId: string | null) {
 export default definePlugin({
     name: "NewGuildSettings",
     description: "新しいサーバーへの参加時に自動でミュートし、その他の各種設定も変更します",
-    tags: ["Servers", "Customisation"],
-    searchTerms: ["MuteNewGuild", "mute", "server"],
+    tags: ["サーバー", "Customisation"],
+    searchTerms: ["MuteNewGuild", "mute", "サーバー"],
     authors: [Devs.Glitch, Devs.Nuckyz, Devs.carince, Devs.Mopi, Devs.GabiRP],
     isModified: true,
     contextMenus: {

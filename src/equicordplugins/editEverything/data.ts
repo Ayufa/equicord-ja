@@ -34,8 +34,8 @@ export const tagOptions = [
     { label: "App", value: "BOT" },
     { label: "Official", value: "OFFICIAL" },
     { label: "Server", value: "SERVER" },
-    { label: "Original Poster", value: "ORIGINAL_POSTER" },
-    { label: "Hide tag", value: "NONE" },
+    { label: "元の投稿者", value: "ORIGINAL_POSTER" },
+    { label: "タグを非表示", value: "NONE" },
 ] satisfies { label: string; value: UserTag; }[];
 
 export interface CosmeticOverride {

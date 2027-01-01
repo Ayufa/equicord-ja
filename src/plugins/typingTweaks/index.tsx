@@ -144,7 +144,7 @@ const TypingUser = ErrorBoundary.wrap(function TypingUser({ user, guildId }: Typ
 
     return (
         <strong
-            className={cl("user")}
+            className={cl("ユーザー")}
             role="button"
             onClick={e => {
                 e.stopPropagation();
@@ -207,7 +207,7 @@ migratePluginToSettings(true, "TypingTweaks", "AmITyping", "amITyping");
 export default definePlugin({
     name: "TypingTweaks",
     description: "入力中インジケーターに、アバターとロールの色を表示します",
-    tags: ["Appearance", "Customisation"],
+    tags: ["外観", "Customisation"],
     authors: [Devs.zt, Devs.sadan, EquicordDevs.MrDiamond],
     settings,
     isModified: true,

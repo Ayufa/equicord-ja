@@ -64,7 +64,7 @@ export function BookmarkBarKeybind({ setValue }: { setValue: (value: string[]) =
     return (
         <SettingsSection id="bookmarkBarKeybind" description="Keybind to show or hide the bookmark bar. Press Escape while recording to remove it" inlineSetting>
             <Button variant="secondary" onClick={() => setIsRecording(true)}>
-                {isRecording ? "Press keys..." : formatCombo(bookmarkBarKeybind) || "None"}
+                {isRecording ? "キーを押してください..." : formatCombo(bookmarkBarKeybind) || "なし"}
             </Button>
         </SettingsSection>
     );
@@ -76,7 +76,7 @@ export function StartupTabs({ setValue }: { setValue: (value: Record<string, Sav
 
     return (
         <Flex flexDirection="column" gap="8px">
-            <Heading>Startup tabs</Heading>
+            <Heading>起動時のタブ</Heading>
             {tabSet[id]?.length > 0 && (
                 <Flex flexWrap="wrap" gap="8px">
                     {tabSet[id].map((tab, i) => (
@@ -96,7 +96,7 @@ export function StartupTabs({ setValue }: { setValue: (value: Record<string, Sav
                         compact: tab.compact
                     }))
                 })}
-            >Set to currently open tabs</Button>
+            >現在開いているタブに設定</Button>
         </Flex>
     );
 }

@@ -14,7 +14,7 @@ import { MediaEngineStore } from "@webpack/common";
 const settings = definePluginSettings({
     volume: {
         type: OptionType.SLIDER,
-        description: "Beep volume.",
+        description: "ビープ音の音量",
         markers: makeRange(0, 100, 10),
         default: 50,
         stickToMarkers: false
@@ -39,7 +39,7 @@ function onChange() {
 
 export default definePlugin({
     name: "MuteBeep",
-    description: "Plays a beep when you talk while muted.",
+    description: "ミュート中に話すとビープ音を鳴らします",
     authors: [Devs.thororen],
     tags: ["Voice", "Utility"],
     dependencies: ["AudioPlayerAPI"],

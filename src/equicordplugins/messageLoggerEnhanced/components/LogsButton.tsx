@@ -40,5 +40,5 @@ export function ToolbarLogsButton() {
     const { ShowLogsButton, logsButtonLocation } = settings.use(["ShowLogsButton", "logsButtonLocation"]);
     if (!ShowLogsButton || logsButtonLocation !== "toolbar") return null;
 
-    return <ChannelToolbarButton onClick={() => openLogModal()} tooltip="Open Logs" icon={LogsIcon} />;
+    return <ChannelToolbarButton onClick={() => openLogModal()} tooltip="ログを開く" icon={LogsIcon} />;
 }

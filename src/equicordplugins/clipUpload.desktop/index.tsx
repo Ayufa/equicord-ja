@@ -30,7 +30,7 @@ const ctxMenuPatch: NavContextMenuPatchCallback = (children, props) => {
             id="vc-upload-clip-file"
             iconLeft={CloudUploadIcon}
             leadingAccessory={{ type: "icon", icon: CloudUploadIcon }}
-            label="Upload Clip File"
+            label="クリップファイルをアップロード"
             action={() => openUploadClipFileModal(props.channel.id)}
         />
     );
@@ -40,7 +40,7 @@ export default definePlugin({
     name: "ClipUpload",
     description: "ローカルの動画ファイルを Discord クリップとしてアップロードするボタンを追加します。",
     authors: [EquicordDevs.qdnx, EquicordDevs.BachLe2000, EquicordDevs.pandaptable, EquicordDevs.Nyro, EquicordDevs.Jahsohsani],
-    tags: ["Media", "Utility"],
+    tags: ["メディア", "Utility"],
 
     patches: [
         {
