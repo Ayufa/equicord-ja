@@ -212,7 +212,7 @@ function GameActivityToggleButton(props: UserAreaRenderProps) {
 export default definePlugin({
     name: "GameActivityToggle",
     description: "マイクとスピーカーミュートのボタンの横に、ゲームアクティビティを切り替えるボタンを追加します。右クリックでSpotifyアクティビティの切り替えや、一定時間の無効化ができます",
-    tags: ["アクティビティ", "Shortcuts"],
+    tags: ["Activity", "Shortcuts"],
     authors: [Devs.Nuckyz, Devs.RuukuLada],
     dependencies: ["UserSettingsAPI", "UserAreaAPI"],
     isModified: true,

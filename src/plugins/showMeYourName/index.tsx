@@ -1373,7 +1373,7 @@ export default definePlugin({
     name: "ShowMeYourName",
     description: "カスタムニックネーム、フレンドニックネーム、サーバーニックネーム、表示名、ユーザー名を、任意の組み合わせでチャットに表示します。",
     authors: [EquicordDevs.Etorix, Devs.Rini, Devs.TheKodeToad, Devs.sadan, Devs.prism, EquicordDevs.penguinwokrs],
-    tags: ["外観", "Customisation"],
+    tags: ["Appearance", "Customisation"],
     searchTerms: ["SMYN", "Nicknames", "Custom Nicknames"],
     isModified: true,
     settings,

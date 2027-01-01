@@ -52,7 +52,7 @@ const gifPickerContextMenuPatch: NavContextMenuPatchCallback = (children, props)
 export default definePlugin({
     name: "GifCollections",
     description: "GIF、絵文字、スタンプのコレクションを作れるようにし、Discordの上限を超えてGIFをお気に入り登録し続けられるようにします",
-    tags: ["チャット", "Emotes"],
+    tags: ["Chat", "Emotes"],
     searchTerms: ["folders", "sort", "reorder"],
     authors: [Devs.creations],
     settings,

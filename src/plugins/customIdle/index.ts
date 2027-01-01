@@ -38,7 +38,7 @@ let isOffline = false;
 export default definePlugin({
     name: "CustomIdle",
     description: "Discord が退席中になるまでの時間を設定（または自動退席を無効化）できるようにします",
-    tags: ["アクティビティ", "Customisation"],
+    tags: ["Activity", "Customisation"],
     authors: [Devs.newwares],
     isModified: true,
     settings,

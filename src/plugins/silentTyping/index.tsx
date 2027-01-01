@@ -382,7 +382,7 @@ export default definePlugin({
     authors: [Devs.Ven, Devs.Rini, Devs.ImBanana, EquicordDevs.Etorix],
     description: "入力中であることを隠します",
     dependencies: ["CommandsAPI", "ChatInputButtonAPI"],
-    tags: ["チャット", "Privacy"],
+    tags: ["Chat", "Privacy"],
     isModified: true,
     settings,
 

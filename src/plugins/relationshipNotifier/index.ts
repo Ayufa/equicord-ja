@@ -26,7 +26,7 @@ import { syncAndRunChecks, syncFriends, syncGroups, syncGuilds } from "./utils";
 export default definePlugin({
     name: "RelationshipNotifier",
     description: "フレンド、グループチャット、サーバーから削除されたときや、サーバーでの自分のロールが変わったときに通知します",
-    tags: ["Friends", "通知"],
+    tags: ["Friends", "Notifications"],
     authors: [Devs.nick],
     isModified: true,
     settings,

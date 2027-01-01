@@ -126,7 +126,7 @@ const MessageMenuPatch: NavContextMenuPatchCallback = (children, { message }: { 
 export default definePlugin({
     name: "JumpTo",
     description: "チャンネル/DMの先頭や末尾にジャンプするコンテキストメニュー項目を追加します。",
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     authors: [Devs.Samwich, Devs.thororen],
     contextMenus: {
         "channel-context": ChannelMenuPatch,

@@ -141,7 +141,7 @@ const HighestRoleIndicator = ErrorBoundary.wrap(({ user, channelId, isCompact }:
 export default definePlugin({
     name: "ShowRolesInChat",
     description: "チャットメッセージで、ユーザーの名前の横にそのユーザーの最上位ロールを表示します。特定のロールの表示/非表示はコンテキストメニュー（右クリック）で切り替えられます。",
-    tags: ["外観", "チャット", "ロール", "サーバー"],
+    tags: ["Appearance", "Chat", "Roles", "Servers"],
     authors: [EquicordDevs.lucabeyer],
     settings,
     contextMenus: {

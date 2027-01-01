@@ -36,7 +36,7 @@ migratePluginSettings("FavoriteAnything", "FavouriteAnything");
 export default definePlugin({
     name: "FavoriteAnything",
     description: "画像、動画、ファイルの添付ファイルをお気に入りに登録できます",
-    tags: ["チャット", "メディア", "Utility"],
+    tags: ["Chat", "Media", "Utility"],
     authors: [Devs.Davri, Devs.nin0dev],
     searchTerms: ["favorite"],
     managedStyle,

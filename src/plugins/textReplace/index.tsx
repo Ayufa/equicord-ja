@@ -513,7 +513,7 @@ export default definePlugin({
     name: "TextReplace",
     description: "自分のメッセージ内のテキストを置換します。作成済みのルールは、Vencordのサーバーの #textreplace-rules チャンネルで見つけられます",
     dependencies: ["MessagePopoverAPI", "UserSettingsAPI"],
-    tags: ["チャット", "Customisation", "Utility"],
+    tags: ["Chat", "Customisation", "Utility"],
     authors: [Devs.AutumnVN, Devs.TheKodeToad, EquicordDevs.Etorix, EquicordDevs.Ape, EquicordDevs.rot],
     isModified: true,
     settings,

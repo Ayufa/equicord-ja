@@ -185,7 +185,7 @@ export default definePlugin({
     name: "SplitLargeMessages",
     description: "長すぎるメッセージや添付ファイルが10個を超えるメッセージを、複数のメッセージに分割します",
     dependencies: ["MessageEventsAPI"],
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     authors: [EquicordDevs.Reycko, EquicordDevs.justjxke],
     settings,
     onBeforeMessageSend: listener,

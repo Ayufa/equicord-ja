@@ -72,7 +72,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "AccountPanelServerProfile",
     description: "左下のアカウントパネルを右クリックすると、現在のサーバーでの自分のプロフィールを表示します",
-    tags: ["外観", "サーバー"],
+    tags: ["Appearance", "Servers"],
     authors: [Devs.Nuckyz, Devs.relitrix],
     isModified: true,
     settings,

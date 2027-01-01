@@ -15,7 +15,7 @@ let recoder: MediaRecorder;
 export default definePlugin({
     name: "ScreenRecorder",
     description: "画面を録画して、その録画をチャンネルにアップロードするオプションを追加します",
-    tags: ["チャット"],
+    tags: ["Chat"],
     authors: [Devs.AutumnVN],
     contextMenus: {
         "channel-attach": startRecording

@@ -128,7 +128,7 @@ migratePluginSettings("BetterForwards", "ForwardAnywhere");
 export default definePlugin({
     name: "BetterForwards",
     description: "NSFW 制限の回避や UI の改良を含むメッセージ転送ユーティリティ",
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     searchTerms: ["selfForward", "betterForwardMeta", "multiForward"],
     authors: [Devs.thororen, Devs.sadan, Devs.nin0dev, EquicordDevs.VillainsRule, Devs.Davri, EquicordDevs.ELJoOker],
     settings,

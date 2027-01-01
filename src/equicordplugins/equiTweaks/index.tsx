@@ -256,7 +256,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "EquiTweaks",
     description: "Discord向けの小さな調整と修正を集めたプラグインです。",
-    tags: ["外観", "Commands", "Utility"],
+    tags: ["Appearance", "Commands", "Utility"],
     dependencies: ["CommandsAPI", "HeaderBarAPI"],
     authors: [
         Devs.thororen,

@@ -40,7 +40,7 @@ export default definePlugin({
     name: "ClipUpload",
     description: "ローカルの動画ファイルを Discord クリップとしてアップロードするボタンを追加します。",
     authors: [EquicordDevs.qdnx, EquicordDevs.BachLe2000, EquicordDevs.pandaptable, EquicordDevs.Nyro, EquicordDevs.Jahsohsani],
-    tags: ["メディア", "Utility"],
+    tags: ["Media", "Utility"],
 
     patches: [
         {

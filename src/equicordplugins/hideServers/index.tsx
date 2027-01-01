@@ -76,7 +76,7 @@ export function removeIndicator() {
 export default definePlugin({
     name: "HideServers",
     description: "右クリックでサーバーをギルドリストとクイックスイッチャーから非表示にできます",
-    tags: ["サーバー", "Utility"],
+    tags: ["Servers", "Utility"],
     authors: [EquicordDevs.bep, EquicordDevs.Panniku],
     searchTerms: ["guild", "サーバー", "hide", "folder"],
 

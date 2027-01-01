@@ -439,7 +439,7 @@ export default definePlugin({
     name: "CustomSounds",
     description: "Discord のサウンドをカスタマイズします。",
     dependencies: ["AudioPlayerAPI"],
-    tags: ["Customisation", "通知", "ボイス"],
+    tags: ["Customisation", "Notifications", "Voice"],
     authors: [Devs.ScattrdBlade, Devs.TheKodeToad],
     settings,
     patches: [

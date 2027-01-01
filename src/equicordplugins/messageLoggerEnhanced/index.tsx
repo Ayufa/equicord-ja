@@ -255,7 +255,7 @@ export default definePlugin({
     name: "MessageLoggerEnhanced",
     authors: [Devs.Aria, EquicordDevs.keircn],
     description: "編集されたメッセージの履歴、ゴーストピング検出などを追加して MessageLogger を強化します",
-    tags: ["チャット", "サーバー"],
+    tags: ["Chat", "Servers"],
     dependencies: ["MessageLogger", "HeaderBarAPI"],
 
     patches: [

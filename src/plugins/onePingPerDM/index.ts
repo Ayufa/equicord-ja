@@ -48,7 +48,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "OnePingPerDM",
     description: "DMで同じユーザーから未読メッセージが複数回送られても、通知音は1回だけ鳴ります。メッセージを読むと制限がリセットされます",
-    tags: ["通知", "Customisation"],
+    tags: ["Notifications", "Customisation"],
     authors: [Devs.ProffDea],
     isModified: true,
     settings,

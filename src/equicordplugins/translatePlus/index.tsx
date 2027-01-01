@@ -67,7 +67,7 @@ export default definePlugin({
     name: "Translate+",
     description: "Vencordの翻訳プラグインに、芸術的な言語のサポートを追加したものです！",
     dependencies: ["MessageAccessoriesAPI", "MessagePopoverAPI"],
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     authors: [Devs.Ven, EquicordDevs.Prince527],
     settings,
     contextMenus: {

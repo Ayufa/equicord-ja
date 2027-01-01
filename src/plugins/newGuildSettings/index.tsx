@@ -176,7 +176,7 @@ function applyDefaultSettings(guildId: string | null) {
 export default definePlugin({
     name: "NewGuildSettings",
     description: "新しいサーバーへの参加時に自動でミュートし、その他の各種設定も変更します",
-    tags: ["サーバー", "Customisation"],
+    tags: ["Servers", "Customisation"],
     searchTerms: ["MuteNewGuild", "mute", "サーバー"],
     authors: [Devs.Glitch, Devs.Nuckyz, Devs.carince, Devs.Mopi, Devs.GabiRP],
     isModified: true,

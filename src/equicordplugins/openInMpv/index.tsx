@@ -121,7 +121,7 @@ function contextMenuPatch(groupId: string, keys: string[]): NavContextMenuPatchC
 export default definePlugin({
     name: "OpenInMpv",
     description: "動画の添付ファイルや埋め込みを mpv で開きます",
-    tags: ["メディア"],
+    tags: ["Media"],
     authors: [EquicordDevs.greyxp1],
     settings,
     patches: [

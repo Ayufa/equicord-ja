@@ -129,7 +129,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "StatusPresets",
     description: "ステータスを保存して、後から設定できるようにします",
-    tags: ["アクティビティ", "Utility"],
+    tags: ["Activity", "Utility"],
     authors: [Devs.iamme],
     settings,
     dependencies: ["UserSettingsAPI"],

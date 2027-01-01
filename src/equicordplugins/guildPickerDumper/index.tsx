@@ -110,7 +110,7 @@ async function zipGuildAssets(guild: Guild, type: "emojis" | "stickers") {
 export default definePlugin({
     name: "GuildPickerDumper",
     description: "サーバーの絵文字とスタンプを一括抽出してダウンロードするコンテキストメニューを追加します。",
-    tags: ["Emotes", "サーバー", "Utility"],
+    tags: ["Emotes", "Servers", "Utility"],
     authors: [EquicordDevs.Cortex, Devs.Samwich, EquicordDevs.Synth, Devs.thororen],
     contextMenus: {
         "guild-context": Patch,

@@ -134,7 +134,7 @@ function isStickerBlocked(name) {
 export default definePlugin({
     name: "StickerBlocker",
     description: "スタンプが表示されないようにブロックできます。",
-    tags: ["チャット", "Emotes", "Utility"],
+    tags: ["Chat", "Emotes", "Utility"],
     authors: [Devs.Samwich],
     patches: [
         {

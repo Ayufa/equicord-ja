@@ -100,7 +100,7 @@ function makeSearchItem(src: string) {
                         key={key}
                         id={key}
                         label={engine}
-                        leadingAccessory={{ type: "画像", src: `https://icons.duckduckgo.com/ip3/${new URL(Engines[engine]).hostname}.ico` }}
+                        leadingAccessory={{ type: "image", src: `https://icons.duckduckgo.com/ip3/${new URL(Engines[engine]).hostname}.ico` }}
                         action={() => search(src, Engines[engine])}
                     />
                 );

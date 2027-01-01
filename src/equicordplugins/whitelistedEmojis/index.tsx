@@ -403,7 +403,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "WhitelistedEmojis",
     description: "ホワイトリストに登録した絵文字以外の、すべてのメッセージ絵文字を無効化できるようにします。",
-    tags: ["チャット", "Emotes"],
+    tags: ["Chat", "Emotes"],
     authors: [Devs.creations],
     patches: [
         {

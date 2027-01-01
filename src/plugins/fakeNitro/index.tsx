@@ -327,7 +327,7 @@ export default definePlugin({
     name: "FakeNitro",
     authors: [Devs.Arjix, Devs.D3SOX, Devs.Ven, Devs.fawn, Devs.captain, Devs.Nuckyz, Devs.AutumnVN, Devs.sadan],
     description: "偽の絵文字やステッカーの送信、Nitro テーマの使用、Nitro 画質での配信ができるようにします",
-    tags: ["Emotes", "外観", "Customisation", "チャット"],
+    tags: ["Emotes", "Appearance", "Customisation", "Chat"],
     dependencies: ["MessageEventsAPI"],
     isModified: true,
 
@@ -782,7 +782,7 @@ export default definePlugin({
             if (contentItems.length > 1 && !settings.store.transformCompoundSentence && !hyperLinkOnlyRegex.test(message.content)) return false;
 
             switch (embed.type) {
-                case "画像": {
+                case "image": {
                     const url = embed.url ?? embed.image?.url;
                     if (!url) return false;
                     if (

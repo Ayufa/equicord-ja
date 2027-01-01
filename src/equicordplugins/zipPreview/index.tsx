@@ -37,7 +37,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "ZipPreview",
     description: "ファイル添付内のZIPの中身をプレビューします。",
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     authors: [EquicordDevs.justjxke],
     managedStyle,
     settings,

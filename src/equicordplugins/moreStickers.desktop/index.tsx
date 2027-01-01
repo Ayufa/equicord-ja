@@ -64,7 +64,7 @@ const MoreStickersButton: ChatBarButtonFactory = ({ channel, type }) => {
 export default definePlugin({
     name: "MoreStickers",
     description: "他のSNSプラットフォームのスタンプパックを追加します。（例：LINE）",
-    tags: ["チャット", "Emotes", "メディア"],
+    tags: ["Chat", "Emotes", "Media"],
     authors: [EquicordDevs.Leko, Devs.Arjix],
     settings,
 

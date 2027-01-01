@@ -207,7 +207,7 @@ migratePluginToSettings(true, "TypingTweaks", "AmITyping", "amITyping");
 export default definePlugin({
     name: "TypingTweaks",
     description: "入力中インジケーターに、アバターとロールの色を表示します",
-    tags: ["外観", "Customisation"],
+    tags: ["Appearance", "Customisation"],
     authors: [Devs.zt, Devs.sadan, EquicordDevs.MrDiamond],
     settings,
     isModified: true,

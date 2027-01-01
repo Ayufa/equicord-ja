@@ -416,7 +416,7 @@ const channelAttachMenuPatch: NavContextMenuPatchCallback = (children, props) =>
 export default definePlugin({
     name: "FileUpload",
     description: "Zipline、Nest、S3、WebDAVなどのホスティングサービスにファイルをアップロードします",
-    tags: ["メディア"],
+    tags: ["Media"],
     authors: [Devs.creations, EquicordDevs.keircn, Devs.ScattrdBlade],
     settings,
     patches: [

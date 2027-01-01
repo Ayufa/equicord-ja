@@ -319,7 +319,7 @@ export default definePlugin({
     name: "SidebarChat",
     authors: [Devs.Joona, EquicordDevs.justjxke],
     description: "チャンネルやDMをサイドバーまたはポップアウトとして開きます。",
-    tags: ["外観", "チャット", "サーバー"],
+    tags: ["Appearance", "Chat", "Servers"],
     dependencies: ["HeaderBarAPI"],
     patches: [
         {

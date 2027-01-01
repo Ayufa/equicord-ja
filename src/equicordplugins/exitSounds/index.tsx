@@ -104,7 +104,7 @@ const SoundButtonContext: NavContextMenuPatchCallback = (children, { sound }: { 
 export default definePlugin({
     name: "ExitSounds",
     description: "ボイスチャンネルから切断したときにサウンドボードのサウンドを再生します。",
-    tags: ["Fun", "ボイス"],
+    tags: ["Fun", "Voice"],
     authors: [Devs.prism],
     dependencies: ["AudioPlayerAPI"],
     settings,

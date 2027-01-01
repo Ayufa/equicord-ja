@@ -38,7 +38,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "SpotifyCrack",
     description: "一緒に聴くのSpotify Premiumチェックをスキップし（再生自体にはPremiumが必要）、ボイスチャットでの自動一時停止をなくし、アイドル時もアクティビティの再生を続けられるようにします",
-    tags: ["メディア", "Utility", "アクティビティ"],
+    tags: ["Media", "Utility", "Activity"],
     authors: [Devs.Cyn, Devs.Nuckyz],
     isModified: true,
     settings,

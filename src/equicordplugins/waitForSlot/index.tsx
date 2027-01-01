@@ -67,7 +67,7 @@ function promptVoiceChannel(channel: Channel | null | undefined): boolean {
 export default definePlugin({
     name: "WaitForSlot",
     description: "満員のボイスチャンネルに空きが出たら自動で参加します。",
-    tags: ["サーバー", "Utility", "ボイス"],
+    tags: ["Servers", "Utility", "Voice"],
     authors: [EquicordDevs.omaw, Devs.prism],
     settings,
     patches: [

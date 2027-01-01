@@ -142,7 +142,7 @@ export default definePlugin({
     name: "RepeatMessages",
     description: "メッセージを手早く繰り返し送信できるようにします。Shift を押しながら「Repeat」オプションをクリックすると、そのメッセージへの返信として送信されます。",
     dependencies: ["MessagePopoverAPI"],
-    tags: ["チャット"],
+    tags: ["Chat"],
     authors: [EquicordDevs.Tolgchu, Devs.thororen],
     settings,
     contextMenus: {

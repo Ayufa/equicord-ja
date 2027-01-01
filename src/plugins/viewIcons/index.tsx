@@ -268,7 +268,7 @@ export default definePlugin({
     name: "ViewIcons",
     authors: [Devs.Ven, Devs.TheKodeToad, Devs.Nuckyz, Devs.nyx],
     description: "ユーザープロフィールのアバターやバナーをクリック可能にし、ユーザー・サーバー・グループチャンネルのコンテキストメニューに、アイコン／バナー／アバターデコレーションを表示する項目を追加します。",
-    tags: ["メディア", "サーバー", "外観"],
+    tags: ["Media", "Servers", "Appearance"],
     searchTerms: ["ImageUtilities"],
     isModified: true,
     dependencies: ["DynamicImageModalAPI"],

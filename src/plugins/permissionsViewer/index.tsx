@@ -163,7 +163,7 @@ function makeContextMenuPatch(childId: string | string[], type?: MenuItemParentT
 export default definePlugin({
     name: "PermissionsViewer",
     description: "ユーザーやチャンネルが持つ権限と、サーバーのロールを表示します",
-    tags: ["サーバー", "ロール", "Utility"],
+    tags: ["Servers", "Roles", "Utility"],
     authors: [Devs.Nuckyz, Devs.Ven],
     isModified: true,
     settings,

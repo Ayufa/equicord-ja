@@ -148,7 +148,7 @@ function makeContextItem(props) {
 export default definePlugin({
     name: "Ghosted",
     description: "DMに返信しないと、かわいいゴーストが現れます",
-    tags: ["チャット", "Utility"],
+    tags: ["Chat", "Utility"],
     authors: [EquicordDevs.vei, Devs.sadan, EquicordDevs.justjxke, Devs.iamme],
     settings,
     dependencies: ["AudioPlayerAPI", "ServerListAPI"],

@@ -292,7 +292,7 @@ export default definePlugin({
     name: "タイムゾーン",
     authors: [Devs.Aria, Devs.creations],
     description: "プロフィールとメッセージヘッダーにユーザーの現地時刻を表示します",
-    tags: ["外観", "チャット", "Utility"],
+    tags: ["Appearance", "Chat", "Utility"],
     contextMenus: {
         "user-context": userContextMenuPatch
     },
